@@ -1,0 +1,8 @@
+services:
+  api:
+    image: project-if-api:test
+    build:
+      target: build
+    ports: !reset []
+    volumes:
+      - ./data:/app/data:ro

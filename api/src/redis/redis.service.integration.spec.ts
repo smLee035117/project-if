@@ -21,7 +21,7 @@ const service = new RedisService();
 
 // 테스트 데이터 삭제용 연결
 const cleanupClient = createClient({
-  url: 'redis://127.0.0.1:6379',
+  url: process.env.REDIS_URL ?? 'redis://127.0.0.1:6379',
 });
 
 //const playId = `test-${randomUUID()}`;

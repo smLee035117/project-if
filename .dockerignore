@@ -1,0 +1,14 @@
+.git
+
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+
+**/.env
+**/.env.*
+**/*cookies.txt
+
+references/
+api/practice/
+web/

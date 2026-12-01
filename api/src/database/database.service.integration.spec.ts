@@ -30,6 +30,7 @@ interface GuestSessionExpiryRow extends RowDataPacket {
 let moduleRef: TestingModule;
 let service: DatabaseService;
 let verifyConnection: Connection;
+let playTestUserId: number;
 
 beforeAll(async () => {
   moduleRef = await Test.createTestingModule({
@@ -52,12 +53,33 @@ beforeAll(async () => {
     database: process.env.DB_NAME,
   });
 
+  playTestUserId = await service.createGuestUser();
 });
 
 afterAll(async () => {
-    await moduleRef.close();
+    try {
+        if (verifyConnection && playTestUserId !== undefined) {
+            await verifyConnection.execute(
+                'DELETE FROM user_play_log WHERE user_no = ?',
+                [playTestUserId],
+            );
 
-    await verifyConnection.end();
+            await verifyConnection.execute(
+                'DELETE FROM users WHERE user_no = ?',
+                [playTestUserId],
+            );
+        }
+    } finally {
+        try {
+            if (verifyConnection) {
+                await verifyConnection.end();
+            }
+        } finally {
+            if (moduleRef) {
+                await moduleRef.close();
+            }
+        }
+    }
 });
 
 
@@ -65,7 +87,7 @@ test('종료된 플레이 결과를 MySQL에 저장한다', async () => {
     const playId = `test-result-${randomUUID()}`;
 
     const playData: PlayData = {
-        userId: 4,
+        userId: playTestUserId,
         userType: 0,
         score: 85,
         state: 'CLEARED',
@@ -108,7 +130,7 @@ test('진행 중인 플레이 결과는 저장하지 않는다', async () => {
     const playId = `test-playing-${randomUUID()}`;
 
     const playData: PlayData = {
-        userId: 4,
+        userId: playTestUserId,
         userType: 0,
         score: 85,
         state: 'PLAYING',
@@ -140,7 +162,7 @@ test('동일한 playId와 동일한 결과를 재저장하면 성공하고, DB�
     const playId = `test-duplicate-${randomUUID()}`;
 
     const playData: PlayData = {
-      userId: 4,
+      userId: playTestUserId,
       userType: 0,
       score: 85,
       state: 'CLEARED',
@@ -183,7 +205,7 @@ test('동일한 playId에 서로 다른 결과를 저장하면 거절한다', as
     const playId = `test-duplicate-${randomUUID()}`;
 
     const playData: PlayData = {
-      userId: 4,
+      userId: playTestUserId,
       userType: 0,
       score: 85,
       state: 'CLEARED',
@@ -233,7 +255,7 @@ test('GIVEN_UP 상태의 플레이 결과는 MySQL에 저장하지 않는다', a
     const playId = `test-givenup-${randomUUID()}`;
 
     const playData: PlayData = {
-      userId: 4,
+      userId: playTestUserId,
       userType: 0,
       score: 100,
       state: 'GIVEN_UP',
