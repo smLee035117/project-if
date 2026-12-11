@@ -1,0 +1,6 @@
+leave:
+  text: "소지품을 챙겨 건물 밖으로 나간다."
+  duration: 0
+  outcomes:
+    - text: "유라와 밖으로 나온다."
+      end: E_LEFT

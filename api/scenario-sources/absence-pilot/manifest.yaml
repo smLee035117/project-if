@@ -1,0 +1,19 @@
+format: scenario-v2
+scenarioId: absence_authoring_pilot
+version: 1.0.0
+title: "부재중 제작 파일럿"
+initialSceneId: counter
+autoTrack:
+  endMinutePath: player.minute
+  fromScenePath: player.previousScene
+files:
+  state: state.yaml
+  conditions: conditions.yaml
+  sharedActions: actions.yaml
+  timeline: timeline.yaml
+  scenes:
+    - scenes/counter.yaml
+    - scenes/sing-loop.yaml
+    - scenes/north.yaml
+  endings:
+    - endings/left.yaml

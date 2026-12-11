@@ -1,0 +1,8 @@
+id: E_LEFT
+state: CLEARED
+title: "건물 밖"
+description: "유라와 건물 밖으로 나왔다."
+fragments:
+  - text: "길가에 서서 돌아온 길을 바라본다."
+  - text: "유라가 먼저 입을 연다."
+    when: [service]

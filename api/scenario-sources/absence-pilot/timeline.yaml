@@ -1,0 +1,8 @@
+- eventId: alarm
+  description: "37분에 경보 작동"
+  atMinute: 37
+  effects:
+    - { type: SET, path: world.alarm, value: true }
+  narration:
+    text: "경보음이 들리기 시작한다."
+    when: [in_room]

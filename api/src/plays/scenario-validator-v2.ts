@@ -23,6 +23,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 type ReferenceScopeV2 = 'NONE' | 'START' | 'ACTION';
 type ConditionScopeV2 = ReferenceScopeV2 | 'VIEW';
 
+export class ScenarioValidationError extends Error {
+    constructor(readonly scenarioPath: string, cause: unknown) {
+        super(cause instanceof Error ? cause.message : String(cause), { cause });
+    }
+}
+
+function validateAt<T>(label: string, check: () => T): T {
+    try {
+        return check();
+    } catch (error) {
+        if (error instanceof ScenarioValidationError) throw error;
+        throw new ScenarioValidationError(label, error);
+    }
+}
+
 function validateValueReference(
     reference: unknown,
     label: string,
@@ -72,7 +87,8 @@ function validateValueReference(
             );
         }
 
-        return getStateValue(initialState, reference.path);
+        const path = reference.path;
+        return validateAt(`${label}.path`, () => getStateValue(initialState, path));
     }
 
     throw new Error(`${label}.kind가 올바르지 않습니다.`);
@@ -169,10 +185,8 @@ function validateCondition(
             throw new Error(`${label}.path: 비공개 world 상태는 표시 조건에 사용할 수 없습니다.`);
         }
 
-        leftValue = getStateValue(
-            initialState,
-            condition.path,
-        );
+        const path = condition.path;
+        leftValue = validateAt(`${label}.path`, () => getStateValue(initialState, path));
 
         if (!isStateValue(condition.value)) {
             throw new Error(
@@ -260,6 +274,10 @@ function validateCondition(
                 `${label}.op가 올바르지 않습니다.`,
             );
     }
+
+    if (scope === 'START') {
+        validateAt(label, () => assertActionConditionVisibleV2(condition as ConditionV2));
+    }
 }
 
 
@@ -316,8 +334,8 @@ function validateActionDuration(
             throw new Error(`${targetLabel}.when은 배열이어야 합니다.`);
         }
         for (const [i, condition] of target.when.entries()) {
-            validateCondition(condition, `${targetLabel}.when[${i}]`, initialState, 'START');
-            assertActionConditionVisibleV2(condition as ConditionV2);
+            const conditionLabel = `${targetLabel}.when[${i}]`;
+            validateCondition(condition, conditionLabel, initialState, 'START');
         }
 
         const minuteLabel = `${targetLabel}.minute`;
@@ -354,7 +372,7 @@ function validateAutoTrack(value: unknown, initialState: ScenarioState): Set<str
         if (paths.has(path)) {
             throw new Error(`autoTrack의 기록 경로 ${path}가 중복되었습니다.`);
         }
-        if (typeof getStateValue(initialState, path) !== expectedType) {
+        if (typeof validateAt(`autoTrack.${field}`, () => getStateValue(initialState, path)) !== expectedType) {
             throw new Error(`autoTrack.${field}의 상태는 ${expectedType} 형식이어야 합니다.`);
         }
         paths.add(path);
@@ -433,14 +451,11 @@ function validateEffect(
     if (trackedPaths.has(effect.path)) {
         throw new Error(`${label}.path: 자동 기록 경로 ${effect.path}에 효과를 적용할 수 없습니다.`);
     }
+    const path = effect.path;
 
     switch (effect.type) {
         case 'SET': {
-            validateStateValueType(
-                initialState,
-                effect.path,
-                effect.value,
-            );
+            validateAt(label, () => validateStateValueType(initialState, path, effect.value));
             break;
         }
         case 'SET_FROM': {
@@ -460,11 +475,7 @@ function validateEffect(
                 scope,
             );
 
-            validateStateValueType(
-                initialState,
-                effect.path,
-                referencedValue,
-            );
+            validateAt(label, () => validateStateValueType(initialState, path, referencedValue));
 
             break;
         }
@@ -477,10 +488,7 @@ function validateEffect(
                 throw new Error(`${label}.value는 유한한 숫자여야 합니다.`);
             }
 
-            const currentValue = getStateValue(
-                initialState,
-                effect.path,
-            );
+            const currentValue = validateAt(`${label}.path`, () => getStateValue(initialState, path));
 
             if (typeof currentValue !== 'number') {
                 throw new Error(`${label}.ADD 대상은 숫자여야 합니다.`);
@@ -667,7 +675,7 @@ export function validateScenarioV2(value: unknown): asserts value is ScenarioV2 
             for (const [i, condition] of conditions.entries()) {
                 validateCondition(
                     condition,
-                    `${label}.when[${i}]`,
+                    `${label}.${hasAtMinute ? 'when' : 'after.when'}[${i}]`,
                     value.initialState,
                 );
             }
@@ -928,10 +936,6 @@ if (value.timeEvents !== undefined) {
                     conditionLabel,
                     value.initialState,
                     'START',
-                );
-
-                assertActionConditionVisibleV2(
-                    condition as ConditionV2,
                 );
             }
 

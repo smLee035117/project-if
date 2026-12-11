@@ -1,0 +1,6 @@
+service: { path: player.service, op: EQ, value: true }
+regular: { op: NOT, condition: service }
+heard_alarm: { path: player.knowsAlarm, op: EQ, value: true }
+alarm_active: { path: world.alarm, op: EQ, value: true }
+no_alarm: { op: NOT, condition: alarm_active }
+in_room: { path: player.location, op: EQ, value: 2층 · 9번 방 }

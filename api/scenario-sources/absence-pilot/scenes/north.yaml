@@ -1,0 +1,11 @@
+id: north
+location: "2층 · 북쪽 계단문"
+fragments:
+  - text: "북쪽 계단문 앞에 선다."
+  - extraParagraphBreak: true
+    when: [heard_alarm]
+  - text: "유라가 곁에서 계단문을 살핀다."
+    when: [heard_alarm]
+actions:
+  - use: leave
+    text: "유라와 건물 밖으로 나간다."

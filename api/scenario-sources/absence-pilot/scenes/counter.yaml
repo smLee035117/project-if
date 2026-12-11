@@ -1,0 +1,16 @@
+id: counter
+location: "2층 · 카운터"
+description: "유라와 노래방 카운터 앞에 서 있다."
+actions:
+  - id: regular_session
+    text: "기본 이용시간을 결제하고 노래한다."
+    duration: 27.5
+    outcomes:
+      - goto: sing_loop
+  - id: service_session
+    text: "추가 이용시간을 받고 노래한다."
+    duration: 27.5
+    outcomes:
+      - effects:
+          - { type: SET, path: player.service, value: true }
+        goto: sing_loop

@@ -1,0 +1,306 @@
+{
+  "autoTrack": {
+    "endMinutePath": "player.minute",
+    "fromScenePath": "player.previousScene"
+  },
+  "endings": [
+    {
+      "description": "유라와 건물 밖으로 나왔다.",
+      "fragments": [
+        {
+          "text": "길가에 서서 돌아온 길을 바라본다.",
+          "when": []
+        },
+        {
+          "text": "유라가 먼저 입을 연다.",
+          "when": [
+            {
+              "op": "EQ",
+              "path": "player.service",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "id": "E_LEFT",
+      "requirements": [],
+      "state": "CLEARED",
+      "title": "건물 밖"
+    }
+  ],
+  "initialSceneId": "counter",
+  "initialState": {
+    "knowledge": {
+      "knownFacts": []
+    },
+    "player": {
+      "knowsAlarm": false,
+      "location": "2층 · 카운터",
+      "minute": 0,
+      "playedSong": false,
+      "previousScene": "",
+      "service": false
+    },
+    "world": {
+      "alarm": false
+    }
+  },
+  "scenarioId": "absence_authoring_pilot",
+  "scenes": [
+    {
+      "actions": [
+        {
+          "durationMinutes": 27.5,
+          "id": "regular_session",
+          "outcomes": [
+            {
+              "effects": [],
+              "resultText": "",
+              "transition": {
+                "sceneId": "sing_loop",
+                "type": "GOTO"
+              },
+              "when": []
+            }
+          ],
+          "text": "기본 이용시간을 결제하고 노래한다.",
+          "when": []
+        },
+        {
+          "durationMinutes": 27.5,
+          "id": "service_session",
+          "outcomes": [
+            {
+              "effects": [
+                {
+                  "path": "player.service",
+                  "type": "SET",
+                  "value": true
+                }
+              ],
+              "resultText": "",
+              "transition": {
+                "sceneId": "sing_loop",
+                "type": "GOTO"
+              },
+              "when": []
+            }
+          ],
+          "text": "추가 이용시간을 받고 노래한다.",
+          "when": []
+        }
+      ],
+      "description": "유라와 노래방 카운터 앞에 서 있다.",
+      "id": "counter",
+      "location": "2층 · 카운터"
+    },
+    {
+      "actions": [
+        {
+          "duration": {
+            "kind": "UNTIL",
+            "targets": [
+              {
+                "minute": 30,
+                "when": [
+                  {
+                    "condition": {
+                      "op": "EQ",
+                      "path": "player.service",
+                      "value": true
+                    },
+                    "op": "NOT"
+                  }
+                ]
+              },
+              {
+                "minute": 37,
+                "when": [
+                  {
+                    "op": "EQ",
+                    "path": "player.service",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "id": "song_until",
+          "outcomes": [
+            {
+              "effects": [
+                {
+                  "path": "player.playedSong",
+                  "type": "SET",
+                  "value": true
+                },
+                {
+                  "path": "player.knowsAlarm",
+                  "type": "SET",
+                  "value": true,
+                  "when": [
+                    {
+                      "op": "EQ",
+                      "path": "world.alarm",
+                      "value": true
+                    }
+                  ]
+                }
+              ],
+              "resultText": "남은 이용시간을 쓰고 마이크를 내려놓는다.",
+              "transition": {
+                "sceneId": "north",
+                "type": "GOTO"
+              },
+              "when": [
+                {
+                  "condition": {
+                    "op": "EQ",
+                    "path": "world.alarm",
+                    "value": true
+                  },
+                  "op": "NOT"
+                }
+              ]
+            },
+            {
+              "effects": [
+                {
+                  "path": "player.playedSong",
+                  "type": "SET",
+                  "value": true
+                },
+                {
+                  "path": "player.knowsAlarm",
+                  "type": "SET",
+                  "value": true,
+                  "when": [
+                    {
+                      "op": "EQ",
+                      "path": "world.alarm",
+                      "value": true
+                    }
+                  ]
+                }
+              ],
+              "narrateEvents": [
+                "alarm"
+              ],
+              "resultText": "가방을 챙겨 유라와 공용홀로 나온다.",
+              "transition": {
+                "sceneId": "north",
+                "type": "GOTO"
+              },
+              "when": [
+                {
+                  "op": "EQ",
+                  "path": "world.alarm",
+                  "value": true
+                }
+              ]
+            }
+          ],
+          "text": "계속 노래를 부른다.",
+          "when": []
+        },
+        {
+          "durationMinutes": 0,
+          "id": "leave",
+          "outcomes": [
+            {
+              "effects": [],
+              "resultText": "유라와 밖으로 나온다.",
+              "transition": {
+                "endingId": "E_LEFT",
+                "type": "END"
+              },
+              "when": []
+            }
+          ],
+          "text": "소지품을 챙겨 건물 밖으로 나간다.",
+          "when": []
+        }
+      ],
+      "description": "마이크를 든 채 다음 노래를 고른다.",
+      "id": "sing_loop",
+      "location": "2층 · 9번 방"
+    },
+    {
+      "actions": [
+        {
+          "durationMinutes": 0,
+          "id": "leave",
+          "outcomes": [
+            {
+              "effects": [],
+              "resultText": "유라와 밖으로 나온다.",
+              "transition": {
+                "endingId": "E_LEFT",
+                "type": "END"
+              },
+              "when": []
+            }
+          ],
+          "text": "유라와 건물 밖으로 나간다.",
+          "when": []
+        }
+      ],
+      "fragments": [
+        {
+          "text": "북쪽 계단문 앞에 선다.",
+          "when": []
+        },
+        {
+          "extraParagraphBreak": true,
+          "when": [
+            {
+              "op": "EQ",
+              "path": "player.knowsAlarm",
+              "value": true
+            }
+          ]
+        },
+        {
+          "text": "유라가 곁에서 계단문을 살핀다.",
+          "when": [
+            {
+              "op": "EQ",
+              "path": "player.knowsAlarm",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "id": "north",
+      "location": "2층 · 북쪽 계단문"
+    }
+  ],
+  "schemaVersion": 2,
+  "timeline": [
+    {
+      "atMinute": 37,
+      "description": "37분에 경보 작동",
+      "effects": [
+        {
+          "path": "world.alarm",
+          "type": "SET",
+          "value": true
+        }
+      ],
+      "eventId": "alarm",
+      "narration": {
+        "text": "경보음이 들리기 시작한다.",
+        "when": [
+          {
+            "op": "EQ",
+            "path": "player.location",
+            "value": "2층 · 9번 방"
+          }
+        ]
+      },
+      "when": []
+    }
+  ],
+  "title": "부재중 제작 파일럿",
+  "version": "1.0.0"
+}

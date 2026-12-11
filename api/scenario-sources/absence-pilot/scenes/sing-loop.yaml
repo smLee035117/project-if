@@ -1,0 +1,22 @@
+id: sing_loop
+location: "2층 · 9번 방"
+description: "마이크를 든 채 다음 노래를 고른다."
+actions:
+  - id: song_until
+    text: "계속 노래를 부른다."
+    duration:
+      until:
+        - { minute: 30, when: [regular] }
+        - { minute: 37, when: [service] }
+    effects:
+      - { type: SET, path: player.playedSong, value: true }
+      - { type: SET, path: player.knowsAlarm, value: true, when: [alarm_active] }
+    outcomes:
+      - when: [no_alarm]
+        text: "남은 이용시간을 쓰고 마이크를 내려놓는다."
+        goto: north
+      - when: [alarm_active]
+        text: "가방을 챙겨 유라와 공용홀로 나온다."
+        narrateEvents: [alarm]
+        goto: north
+  - use: leave

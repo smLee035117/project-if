@@ -1,0 +1,4 @@
+id: north
+fragments:
+  - text: "북쪽 계단문 앞에 선다."
+    when: [heard_alram]

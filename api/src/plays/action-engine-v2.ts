@@ -137,6 +137,7 @@ export function executeActionV2(
     playData: PlayDataV2,
     scenario: ScenarioV2,
     actionId: string,
+    observeOutcomeIndex?: (index: number) => void,
 ): ExecuteActionResultV2  {
 
     //현재 플레이가 PLAYING 상태인지
@@ -324,6 +325,7 @@ export function executeActionV2(
 
 
     const resultText = composeResultText(outcome, timeResult.appliedEvents, nextScenarioState, nextScene, completedEnding);
+    observeOutcomeIndex?.(action.outcomes.indexOf(outcome));
 
     return {
         playData : {

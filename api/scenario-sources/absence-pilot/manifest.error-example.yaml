@@ -1,0 +1,10 @@
+format: scenario-v2
+scenarioId: absence_invalid_example
+version: 1.0.0
+title: "원본 진단 예제"
+initialSceneId: north
+files:
+  state: state.yaml
+  conditions: conditions.yaml
+  scenes: [diagnostics/north.yaml]
+  endings: [endings/left.yaml]

@@ -1,0 +1,11 @@
+world:
+  alarm: false
+player:
+  location: "2층 · 카운터"
+  minute: 0
+  previousScene: ''
+  service: false
+  knowsAlarm: false
+  playedSong: false
+knowledge:
+  knownFacts: []
