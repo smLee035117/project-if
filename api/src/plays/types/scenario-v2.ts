@@ -20,7 +20,7 @@ export type TimelineEventV2 =
       description: string;
       atMinute: number;
       when: ConditionV2[];
-      effects: EffectV2[];
+      effects: TimeEffectV2[];
       after?: never;
     }
   | {
@@ -31,7 +31,7 @@ export type TimelineEventV2 =
         delayMinutes: number;
         when: ConditionV2[];
       };
-      effects: EffectV2[];
+      effects: TimeEffectV2[];
       atMinute?: never;
     };
 
@@ -41,7 +41,7 @@ export type TimeEventV2 = {
     id: string;
     atMinute: number;
     when: ConditionV2[];
-    effects: EffectV2[];
+    effects: TimeEffectV2[];
 };
 
 
@@ -91,7 +91,7 @@ export type ActionV2 = {
 export type OutcomeV2 = {
     resultText: string;
     when: ConditionV2[];
-    effects: EffectV2[];
+    effects: OutcomeEffectV2[];
     transition: TransitionV2;
 }
 export type ValueReferenceV2 =
@@ -169,6 +169,11 @@ export type EffectV2 =
       path: string;
       from: ValueReferenceV2;
     };
+
+type TimeEffectV2 = EffectV2 & { when?: never };
+
+/** Conditions use the same pre-effect snapshots as the selected outcome. */
+export type OutcomeEffectV2 = EffectV2 & { when?: ConditionV2[] };
 
 export type TransitionV2 =
   | { type: 'STAY' }

@@ -11,7 +11,7 @@ import type { ScenarioV2, OutcomeV2, TimeEventV2, ActionEvaluationContextV2,} fr
 
 import {
     evaluateConditions,
-    applyEffect,
+    applyOutcomeEffects,
     assertActionConditionVisibleV2,
 } from './state-engine-v2.js';
 
@@ -157,11 +157,7 @@ export function executeActionV2(
 
 
 
-    const nextScenarioState = applyEffect(
-        timeResult.scenarioState,
-        outcome.effects,
-        actionContext
-    );
+    const nextScenarioState = applyOutcomeEffects(actionContext, outcome.effects);
 
 
      let nextStageId = playData.currentStageId;

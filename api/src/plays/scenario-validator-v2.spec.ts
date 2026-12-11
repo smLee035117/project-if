@@ -322,6 +322,52 @@ describe('validateScenarioV2', () => {
 
 
 
+    describe('조건부 효과 검증', () => {
+        it.each([
+            { when: null, error: 'effects[0].when은 배열' },
+            { when: {}, error: 'effects[0].when은 배열' },
+            { when: [null], error: 'effects[0].when[0]는 객체' },
+            {
+                when: [{ path: 'world.fireFloor', op: 'EQ', value: '10' }],
+                error: 'effects[0].when[0]의 값 형식',
+            },
+            {
+                when: [{ op: 'NOT', condition: { path: 'player.missing', op: 'EQ', value: true } }],
+                error: '존재하지 않는 값',
+            },
+            {
+                when: [{ left: { kind: 'TIME', at: 'NOW' }, op: 'GT', value: 0 }],
+                error: 'effects[0].when[0].left.at',
+            },
+        ])('잘못된 조건을 거부한다 ($error)', ({ when, error }) => {
+            expect(() => validateWithEffect({ type: 'ADD', path: 'world.fireFloor', value: 1, when }))
+                .toThrow(error);
+        });
+
+        it('조건이 거짓이어도 효과 자체를 검증한다', () => {
+            expect(() => validateWithEffect({
+                type: 'ADD', path: 'player.reported119', value: 1,
+                when: [{ path: 'player.reported119', op: 'EQ', value: true }],
+            })).toThrow('ADD 대상은 숫자');
+        });
+
+        const effects = [{ type: 'SET', path: 'world.insideSmoke', value: true, when: [] }];
+        it.each([
+            { timeEvents: [{ id: 'legacy', atMinute: 1, when: [], effects }] },
+            { timeline: [{ eventId: 'absolute', description: '절대 사건', atMinute: 1, when: [], effects }] },
+            { timeline: [{
+                eventId: 'relative', description: '상대 사건', effects,
+                after: {
+                    trigger: 'WHEN_BECOMES_TRUE', delayMinutes: 1,
+                    when: [{ path: 'player.reported119', op: 'EQ', value: true }],
+                },
+            }] },
+        ])('시간 사건의 효과는 자체 조건을 거부한다 (%j)', (events) => {
+            expect(() => validateScenarioV2({ ...loadTestScenario(), ...events }))
+                .toThrow('effects[0].when은 행동 결과의 효과에만');
+        });
+    });
+
     // 시간 이벤트 검증용 시나리오
     function createTimeEventScenario(): ScenarioV2 {
         const scenario = loadTestScenario() as ScenarioV2;

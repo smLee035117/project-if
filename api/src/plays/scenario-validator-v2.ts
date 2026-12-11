@@ -297,6 +297,18 @@ function validateEffect(
         throw new Error(`${label}는 객체여야 합니다.`);
     }
 
+    if (effect.when !== undefined) {
+        if (scope !== 'ACTION') {
+            throw new Error(`${label}.when은 행동 결과의 효과에만 사용할 수 있습니다.`);
+        }
+        if (!Array.isArray(effect.when)) {
+            throw new Error(`${label}.when은 배열이어야 합니다.`);
+        }
+        for (const [index, condition] of effect.when.entries()) {
+            validateCondition(condition, `${label}.when[${index}]`, initialState, scope);
+        }
+    }
+
     if (!isNonEmptyString(effect.path)) {
         throw new Error(`${label}.path가 올바르지 않습니다.`);
     }

@@ -1,6 +1,6 @@
 
 import type { ScenarioState } from './types/play-v2.js';
-import type { ConditionV2, EffectV2, ValueReferenceV2, ActionEvaluationContextV2, } from './types/scenario-v2.js';
+import type { ConditionV2, EffectV2, OutcomeEffectV2, ValueReferenceV2, ActionEvaluationContextV2, } from './types/scenario-v2.js';
 import { getStateValue } from './state-access-v2.js';
 
 
@@ -151,6 +151,16 @@ export function evaluateConditions(
 }
 
 
+
+export function applyOutcomeEffects(
+    context: ActionEvaluationContextV2,
+    effects: OutcomeEffectV2[],
+): ScenarioState {
+    const selected = effects.filter(({ when }) =>
+        when === undefined || evaluateConditions(context.endState, when, context),
+    );
+    return applyEffect(context.endState, selected, context);
+}
 
 export function applyEffect(
     state: ScenarioState,

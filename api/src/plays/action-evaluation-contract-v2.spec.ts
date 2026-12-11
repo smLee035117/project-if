@@ -5,40 +5,19 @@ import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
 import { advanceTimeV2 } from './time-engine-v2.js';
-import type { StateValue } from './types/play-v2.js';
 import type {
   ConditionV2,
-  EffectV2,
+  OutcomeEffectV2,
   OutcomeV2,
   ScenarioV2,
+  ValueReferenceV2,
 } from './types/scenario-v2.js';
 
-// 제안된 데이터 형태를 테스트에서만 선언합니다.
-// 구현 후 엔진의 실제 타입으로 교체할 수 있습니다.
-type Moment = 'ACTION_START' | 'ACTION_END';
+type Moment = ValueReferenceV2['at'];
 type StatePath = `player.${string}` | `world.${string}`;
-type ValueRef =
-  | { kind: 'TIME'; at: Moment }
-  | { kind: 'STATE'; at: Moment; path: StatePath };
-type ContractCondition =
-  | ConditionV2
-  | {
-      left: ValueRef;
-      op: Exclude<ConditionV2['op'], 'INCLUDES'>;
-      value: StateValue | ValueRef;
-    }
-  | { op: 'AND' | 'OR'; conditions: ContractCondition[] }
-  | { op: 'NOT'; condition: ContractCondition };
-type ContractEffect =
-  | EffectV2
-  | { type: 'SET_FROM'; path: StatePath; from: ValueRef };
-type ContractOutcome = Omit<OutcomeV2, 'when' | 'effects'> & {
-  when: ContractCondition[];
-  effects: ContractEffect[];
-};
 
-const time = (at: Moment): ValueRef => ({ kind: 'TIME', at });
-const state = (at: Moment, path: StatePath): ValueRef => ({
+const time = (at: Moment): ValueReferenceV2 => ({ kind: 'TIME', at });
+const state = (at: Moment, path: StatePath): ValueReferenceV2 => ({
   kind: 'STATE',
   at,
   path,
@@ -46,17 +25,17 @@ const state = (at: Moment, path: StatePath): ValueRef => ({
 
 function outcome(
   resultText: string,
-  when: ContractCondition[] = [],
-  effects: ContractEffect[] = [],
-): ContractOutcome {
+  when: ConditionV2[] = [],
+  effects: OutcomeEffectV2[] = [],
+): OutcomeV2 {
   return { resultText, when, effects, transition: { type: 'STAY' } };
 }
 
 function reportScenario(
-  when: ContractCondition[],
-  outcomes: ContractOutcome[],
+  when: ConditionV2[],
+  outcomes: OutcomeV2[],
 ): ScenarioV2 {
-  const scenario = {
+  return {
     schemaVersion: 2,
     scenarioId: 'action_contract_test',
     version: '1.0.0',
@@ -102,10 +81,7 @@ function reportScenario(
         { type: 'SET', path: 'world.alarmActive', value: true },
       ],
     }],
-  } as const;
-
-  // JSON 로더가 받는 형태를 현행 엔진에도 전달해 동작 수준에서 검증합니다.
-  return scenario as unknown as ScenarioV2;
+  };
 }
 
 function playAt(scenario: ScenarioV2, minute: number) {
@@ -113,7 +89,7 @@ function playAt(scenario: ScenarioV2, minute: number) {
 }
 
 const canReport: ConditionV2 = { path: 'player.canReport', op: 'EQ', value: true };
-const hasNewPhase: ContractCondition = {
+const hasNewPhase: ConditionV2 = {
   left: state('ACTION_START', 'player.smokePhase'),
   op: 'GT',
   value: state('ACTION_START', 'player.lastReportPhase'),
@@ -265,12 +241,12 @@ describe('행동 시작·종료 평가 확장 계약', () => {
   });
 
   test.each([
-    { path: 'world.alarmActive', op: 'EQ', value: true } satisfies ContractCondition,
+    { path: 'world.alarmActive', op: 'EQ', value: true } satisfies ConditionV2,
     {
       left: state('ACTION_START', 'player.canReport'),
       op: 'EQ',
       value: state('ACTION_START', 'world.alarmActive'),
-    } satisfies ContractCondition,
+    } satisfies ConditionV2,
   ])('행동 노출 검증은 중첩 조건의 비공개 world 참조를 거절한다 (%j)', (hidden) => {
     const scenario = reportScenario([{
       op: 'OR',
@@ -293,5 +269,99 @@ describe('행동 시작·종료 평가 확장 계약', () => {
       from: time('ACTION_START'),
     }])]);
     expect(() => validateScenarioV2(wrongType)).toThrow();
+  });
+});
+
+describe('행동 결과의 조건부 효과', () => {
+  test('모든 조건은 시간 사건을 반영한 불변 스냅샷으로 평가하고 적용 순서를 유지한다', () => {
+    const phaseAfterEvent: ConditionV2 = { path: 'player.smokePhase', op: 'EQ', value: 3 };
+    const scenario = reportScenario([canReport], [outcome('통화 완료', [], [
+      {
+        type: 'SET', path: 'player.smokePhase', value: 10,
+        when: [
+          { left: time('ACTION_START'), op: 'EQ', value: 9 },
+          { left: time('ACTION_END'), op: 'EQ', value: 10 },
+          { left: state('ACTION_START', 'player.smokePhase'), op: 'EQ', value: 2 },
+          { left: state('ACTION_END', 'player.smokePhase'), op: 'EQ', value: 3 },
+          { path: 'world.alarmActive', op: 'EQ', value: true },
+        ],
+      },
+      { type: 'ADD', path: 'player.smokePhase', value: 2, when: [phaseAfterEvent] },
+      { type: 'ADD', path: 'player.smokePhase', value: 1 },
+      {
+        type: 'SET_FROM', path: 'player.phaseAtCompletion', from: state('ACTION_END', 'player.smokePhase'),
+        when: [phaseAfterEvent],
+      },
+      {
+        type: 'SET_FROM', path: 'player.lastReportPhase', from: state('ACTION_START', 'player.smokePhase'),
+        when: [phaseAfterEvent],
+      },
+      { type: 'SET_FROM', path: 'player.reportStartedAt', from: time('ACTION_START'), when: [] },
+      {
+        type: 'SET_FROM', path: 'player.reportEndedAt', from: time('ACTION_END'),
+        when: [{ path: 'player.smokePhase', op: 'EQ', value: 10 }],
+      },
+    ])]);
+    validateScenarioV2(scenario);
+    const before = playAt(scenario, 9);
+    const { playData, resultText } = executeActionV2(before, scenario, 'REPORT');
+
+    expect(resultText).toBe('통화 완료');
+    expect(playData.scenarioState.player).toMatchObject({
+      smokePhase: 13, phaseAtCompletion: 3, lastReportPhase: 2,
+      reportStartedAt: 9, reportEndedAt: 0,
+    });
+    expect(playData.timelineProgress.processed).toEqual(['smoke-worsens']);
+    expect(before.scenarioState).toEqual(scenario.initialState);
+  });
+
+  test('지식 조건은 기존 배열을 읽고 선택된 추가·제거는 순서대로 적용한다', () => {
+    const knewOld: ConditionV2 = { path: 'knowledge.knownFacts', op: 'INCLUDES', value: 'old' };
+    const knewNew: ConditionV2 = { path: 'knowledge.knownFacts', op: 'INCLUDES', value: 'new' };
+    const scenario = reportScenario([], [outcome('기록 완료', [], [
+      { type: 'REMOVE', path: 'knowledge.knownFacts', value: 'old', when: [knewOld] },
+      { type: 'APPEND_UNIQUE', path: 'knowledge.knownFacts', value: 'new', when: [knewOld] },
+      { type: 'APPEND_UNIQUE', path: 'knowledge.knownFacts', value: 'new' },
+      { type: 'APPEND_UNIQUE', path: 'knowledge.knownFacts', value: 'old', when: [knewOld] },
+      { type: 'REMOVE', path: 'knowledge.knownFacts', value: 'new', when: [knewNew] },
+    ])]);
+    scenario.initialState.knowledge.knownFacts = ['old', 'kept'];
+    validateScenarioV2(scenario);
+    const before = playAt(scenario, 0);
+
+    const { playData } = executeActionV2(before, scenario, 'REPORT');
+
+    expect(playData.scenarioState.knowledge.knownFacts).toEqual(['kept', 'new', 'old']);
+    expect(before.scenarioState.knowledge.knownFacts).toEqual(['old', 'kept']);
+  });
+
+  test('일치하는 효과가 없어도 선택된 결과의 엔딩 전이를 실행한다', () => {
+    const scenario = reportScenario([], [{
+      ...outcome('종료', [], [{
+        type: 'SET', path: 'player.canReport', value: false,
+        when: [{ path: 'player.smokePhase', op: 'EQ', value: 3 }],
+      }]),
+      transition: { type: 'END', endingId: 'DONE' },
+    }]);
+    scenario.endings[0].requirements = [canReport];
+    validateScenarioV2(scenario);
+
+    const { playData, resultText } = executeActionV2(playAt(scenario, 0), scenario, 'REPORT');
+
+    expect(playData).toMatchObject({ state: 'CLEARED', endingId: 'DONE', scenarioState: scenario.initialState });
+    expect(resultText).toBe('종료');
+  });
+
+  test.each([0, 2])('효과 조건은 결과 매칭 %i개의 오류를 우회하지 않는다', (matches) => {
+    const effect: OutcomeEffectV2 = { type: 'SET', path: 'player.canReport', value: false, when: [] };
+    const scenario = reportScenario([], [
+      outcome('첫 번째', matches === 0 ? [{ op: 'NOT', condition: canReport }] : [], [effect]),
+      outcome('두 번째', matches === 0 ? [{ op: 'NOT', condition: canReport }] : [], [
+        { ...effect, when: [{ op: 'NOT', condition: canReport }] },
+      ]),
+    ]);
+    validateScenarioV2(scenario);
+
+    expect(() => executeActionV2(playAt(scenario, 0), scenario, 'REPORT')).toThrow('잘못된 진행입니다.');
   });
 });
