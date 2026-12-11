@@ -597,6 +597,96 @@ describe('validateScenarioV2', () => {
         });
     });
 
+    describe.each(['scenes', 'endings'] as const)('%s의 fragments 검증', (collection) => {
+        function withFragments(fragments: unknown, overrides = {}) {
+            const scenario = loadTestScenario();
+            return {
+                ...scenario,
+                [collection]: [{
+                    ...scenario[collection][0],
+                    ...(collection === 'scenes' ? { description: undefined } : {}),
+                    fragments,
+                    ...overrides,
+                }],
+            };
+        }
+
+        it('관찰 상태 조건과 명시적인 문단 간격을 허용한다', () => {
+            const scenario = withFragments([
+                { when: [], text: '첫 문단' },
+                { when: [], extraParagraphBreak: true },
+                {
+                    when: [{ path: 'knowledge.knownFacts', op: 'INCLUDES', value: 'alarm_heard' }],
+                    text: '  둘째 문단\n',
+                },
+            ]);
+
+            expect(() => validateScenarioV2(scenario)).not.toThrow();
+        });
+
+        it.each([
+            { fragments: null, error: 'fragments' },
+            { fragments: [], error: 'fragments' },
+            { fragments: [null], error: 'fragments[0]' },
+            { fragments: [{ when: [], text: '' }], error: 'fragments[0].text' },
+            { fragments: [{ when: [], text: ' \n\t' }], error: 'fragments[0].text' },
+            { fragments: [{ text: '본문' }], error: 'fragments[0].when' },
+            { fragments: [{ when: {}, text: '본문' }], error: 'fragments[0].when' },
+            { fragments: [{ when: [], extraParagraphBreak: false }], error: 'fragments[0].extraParagraphBreak' },
+            { fragments: [{ when: [], extraParagraphBreak: true, text: '본문' }], error: 'fragments[0].extraParagraphBreak' },
+            { fragments: [{ when: [], extraParagraphBreak: true }], error: 'fragments에는 text' },
+        ])('잘못된 문단을 거부한다 ($error)', ({ fragments, error }) => {
+            expect(() => validateScenarioV2(withFragments(fragments)))
+                .toThrow(`${collection}[0].${error}`);
+        });
+
+        it.each([
+            { condition: { path: 'player.missing', op: 'EQ', value: true }, error: '존재하지 않는 값' },
+            { condition: { path: 'player.reported119', op: 'EQ', value: 'true' }, error: '값 형식이 다릅니다' },
+            {
+                condition: {
+                    op: 'NOT',
+                    condition: { path: 'world.insideSmoke', op: 'EQ', value: true },
+                },
+                error: '비공개 world 상태',
+            },
+            {
+                condition: { left: { kind: 'TIME', at: 'ACTION_END' }, op: 'GT', value: 0 },
+                error: '행동 평가 참조',
+            },
+        ])('잘못된 문단 조건을 거부한다 ($error)', ({ condition, error }) => {
+            expect(() => validateScenarioV2(withFragments([{ when: [condition], text: '본문' }])))
+                .toThrow(error);
+        });
+
+        it('fragments와 narratives를 함께 지정하면 거부한다', () => {
+            const paragraphs = [{ when: [], text: '본문' }];
+            const scenario = withFragments(paragraphs, { narratives: paragraphs });
+
+            expect(() => validateScenarioV2(scenario)).toThrow('fragments와 narratives');
+        });
+    });
+
+    it('장면 fragments와 기본 설명을 함께 지정하면 거부한다', () => {
+        const scenario = loadTestScenario();
+        const scenes = [{ ...scenario.scenes[0], fragments: [{ when: [], text: '본문' }] }];
+
+        expect(() => validateScenarioV2({ ...scenario, scenes }))
+            .toThrow('scenes[0].fragments와 description');
+    });
+
+    it('엔딩 fragments에도 기본 설명이 필요하다', () => {
+        const scenario = loadTestScenario();
+        const endings = [{
+            ...scenario.endings[0],
+            description: undefined,
+            fragments: [{ when: [], text: '본문' }],
+        }];
+
+        expect(() => validateScenarioV2({ ...scenario, endings }))
+            .toThrow('endings[0].description');
+    });
+
     describe('시간 정밀도 검증', () => {
         it('소수점 둘째 자리까지의 행동 시간을 허용한다', () => {
             const scenario = loadTestScenario();

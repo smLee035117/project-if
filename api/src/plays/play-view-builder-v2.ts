@@ -7,6 +7,7 @@ import type {
     ScenarioV2,
     SceneV2,
     EndingV2,
+    NarrativeFragmentV2,
     ActionEvaluationContextV2,
 } from './types/scenario-v2.js';
 import type {
@@ -119,6 +120,14 @@ function resolveSceneDescription(
   scene: SceneV2,
   state: ScenarioState,
 ): string {
+  if (scene.fragments !== undefined) {
+    const description = composeNarrativeFragments(scene.fragments, state);
+    if (description === undefined) {
+      throw new Error(`장면 ${scene.id}: 일치하는 텍스트 문단이 없습니다.`);
+    }
+    return description;
+  }
+
   // 1. narratives가 있다면 when 조건에 맞는 서술 검색
   // 2. 일치하는 서술은 정확히 하나여야 함
   // 3. narratives가 없다면 기존 description 사용
@@ -157,7 +166,9 @@ function resolveEndingDescription(
     ending: EndingV2,
     state: ScenarioState,
 ): string {
-
+    if (ending.fragments !== undefined) {
+        return composeNarrativeFragments(ending.fragments, state) ?? ending.description;
+    }
 
     const matchedNarratives = ending.narratives?.filter(
         (narrative) => evaluateConditions(state, narrative.when),
@@ -176,4 +187,30 @@ function resolveEndingDescription(
         throw new Error(`엔딩 ${ending.id}: 일치하는 서술 ${matchedNarratives.length}개`);
     }
 
+}
+
+function composeNarrativeFragments(
+    fragments: NarrativeFragmentV2[],
+    state: ScenarioState,
+): string | undefined {
+    const paragraphBreak = '\n\n';
+    let description: string | undefined;
+    let extraBreaks = '';
+
+    for (const fragment of fragments) {
+        if (!evaluateConditions(state, fragment.when)) {
+            continue;
+        }
+        if (fragment.extraParagraphBreak) {
+            extraBreaks += paragraphBreak;
+            continue;
+        }
+
+        description = description === undefined
+            ? fragment.text
+            : description + paragraphBreak + extraBreaks + fragment.text;
+        extraBreaks = '';
+    }
+
+    return description;
 }

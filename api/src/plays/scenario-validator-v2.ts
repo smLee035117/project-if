@@ -20,6 +20,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
     );
 }
 type ReferenceScopeV2 = 'NONE' | 'START' | 'ACTION';
+type ConditionScopeV2 = ReferenceScopeV2 | 'VIEW';
 
 function validateValueReference(
     reference: unknown,
@@ -105,7 +106,7 @@ function validateCondition(
     condition: unknown,
     label: string,
     initialState: ScenarioState,
-    scope: ReferenceScopeV2 = 'NONE',
+    scope: ConditionScopeV2 = 'NONE',
 ): void {
     if (!isRecord(condition)) {
         throw new Error(`${label}는 객체여야 합니다.`);
@@ -163,6 +164,10 @@ function validateCondition(
             );
         }
 
+        if (scope === 'VIEW' && condition.path.startsWith('world.')) {
+            throw new Error(`${label}.path: 비공개 world 상태는 문단 조건에 사용할 수 없습니다.`);
+        }
+
         leftValue = getStateValue(
             initialState,
             condition.path,
@@ -177,6 +182,9 @@ function validateCondition(
         rightValue = condition.value;
 
     } else {
+        if (scope === 'VIEW') {
+            throw new Error(`${label}.left: 문단 조건에 행동 평가 참조를 사용할 수 없습니다.`);
+        }
         // 동적 참조 조건
         leftValue = validateValueReference(
             condition.left,
@@ -654,11 +662,11 @@ if (value.timeEvents !== undefined) {
             throw new Error(`${label}.description이 올바르지 않습니다.`);
         }
 
-        validateNarratives(
-            ending.narratives,
-            label,
-            value.initialState,
-        );
+        if (ending.fragments !== undefined) {
+            validateFragments(ending, label, value.initialState);
+        } else {
+            validateNarratives(ending.narratives, label, value.initialState);
+        }
 
 
         if (!Array.isArray(ending.requirements)) {
@@ -714,17 +722,16 @@ if (value.timeEvents !== undefined) {
         throw new Error(`${sceneLabel}.description이 올바르지 않습니다.`);
         }
 
-        validateNarratives(
-            scene.narratives,
-            sceneLabel,
-            value.initialState,
-        );
-
-        if (
-        !isNonEmptyString(scene.description) &&
-        scene.narratives === undefined
-        ) {
-        throw new Error(`${sceneLabel}에 장면 서술이 없습니다.`);
+        if (scene.fragments !== undefined) {
+            if (scene.description !== undefined) {
+                throw new Error(`${sceneLabel}.fragments와 description을 함께 사용할 수 없습니다.`);
+            }
+            validateFragments(scene, sceneLabel, value.initialState);
+        } else {
+            validateNarratives(scene.narratives, sceneLabel, value.initialState);
+            if (scene.description === undefined && scene.narratives === undefined) {
+                throw new Error(`${sceneLabel}에 장면 서술이 없습니다.`);
+            }
         }
 
 
@@ -909,6 +916,51 @@ if (value.timeEvents !== undefined) {
 }
 
 
+
+function validateFragments(
+    parent: Record<string, unknown>,
+    parentLabel: string,
+    initialState: ScenarioState,
+): void {
+    const { fragments, narratives } = parent;
+    const fragmentsLabel = `${parentLabel}.fragments`;
+    if (narratives !== undefined) {
+        throw new Error(`${fragmentsLabel}와 narratives를 함께 사용할 수 없습니다.`);
+    }
+    if (!Array.isArray(fragments) || fragments.length === 0) {
+        throw new Error(`${fragmentsLabel}는 비어 있지 않은 배열이어야 합니다.`);
+    }
+
+    let hasText = false;
+    for (const [index, fragment] of fragments.entries()) {
+        const label = `${fragmentsLabel}[${index}]`;
+        if (!isRecord(fragment)) {
+            throw new Error(`${label}은 객체여야 합니다.`);
+        }
+
+        if (fragment.extraParagraphBreak !== undefined) {
+            if (fragment.extraParagraphBreak !== true || fragment.text !== undefined) {
+                throw new Error(`${label}.extraParagraphBreak는 text 없이 true여야 합니다.`);
+            }
+        } else {
+            if (!isNonEmptyString(fragment.text)) {
+                throw new Error(`${label}.text는 공백이 아닌 내용을 포함해야 합니다.`);
+            }
+            hasText = true;
+        }
+
+        if (!Array.isArray(fragment.when)) {
+            throw new Error(`${label}.when은 배열이어야 합니다.`);
+        }
+        for (const [i, condition] of fragment.when.entries()) {
+            validateCondition(condition, `${label}.when[${i}]`, initialState, 'VIEW');
+        }
+    }
+
+    if (!hasText) {
+        throw new Error(`${fragmentsLabel}에는 text가 있는 문단이 필요합니다.`);
+    }
+}
 
 function validateNarratives(
     narratives: unknown,

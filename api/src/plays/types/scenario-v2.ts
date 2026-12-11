@@ -52,9 +52,10 @@ export type EndingV2 = {
     title: string;
     description: string;
     requirements : ConditionV2[];
-    narratives?: NarrativeV2[];
-
-}
+} & (
+    | { narratives?: NarrativeV2[]; fragments?: never }
+    | { narratives?: never; fragments: NarrativeFragmentV2[] }
+);
 
 
 
@@ -63,13 +64,20 @@ export type NarrativeV2 = {
   text: string;
 };
 
+/** An extra paragraph break applies only between matching text fragments. */
+export type NarrativeFragmentV2 = { when: ConditionV2[] } & (
+  | { text: string; extraParagraphBreak?: never }
+  | { text?: never; extraParagraphBreak: true }
+);
+
 export type SceneV2 = {
   id: string;
   location?: string;
-  description?: string;
-  narratives?: NarrativeV2[];
   actions: ActionV2[];
-};
+} & (
+  | { description?: string; narratives?: NarrativeV2[]; fragments?: never }
+  | { description?: never; narratives?: never; fragments: NarrativeFragmentV2[] }
+);
 
 
 export type ActionV2 = {

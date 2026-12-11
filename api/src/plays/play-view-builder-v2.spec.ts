@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 
-import type { ScenarioV2 } from './types/scenario-v2.js';
+import type { ConditionV2, NarrativeFragmentV2, ScenarioV2 } from './types/scenario-v2.js';
 
 const scenario: ScenarioV2 = {
     schemaVersion: 2,
@@ -306,5 +306,89 @@ describe('조건부 엔딩 서술', () => {
 
         expect(secondView.ending?.description)
             .toBe('신고했습니다.');
+    });
+});
+
+describe('장면 narratives 호환성', () => {
+    it.each([0, 1, 2])('일치하는 서술이 %i개일 때 정확히 하나를 요구한다', (count) => {
+        const testScenario = structuredClone(scenario);
+        testScenario.scenes[0].narratives = Array.from({ length: Math.max(1, count) }, () => ({
+            when: [{ path: 'player.reported119', op: 'EQ', value: count === 0 }],
+            text: '일치한 서술',
+        }));
+        const playData = createInitialPlayDataV2(testScenario, 1, 0);
+
+        if (count === 1) {
+            expect(buildPlayViewV2(playData, testScenario).sceneDescription).toBe('일치한 서술');
+        } else {
+            expect(() => buildPlayViewV2(playData, testScenario))
+                .toThrow(`장면 E01: 일치하는 서술 ${count}개`);
+        }
+    });
+});
+
+describe('조건부 문단', () => {
+    const afterReport: ConditionV2 = { path: 'player.reported119', op: 'EQ', value: true };
+
+    function withSceneFragments(fragments: NarrativeFragmentV2[]): ScenarioV2 {
+        return {
+            ...scenario,
+            scenes: [{ ...scenario.scenes[0], description: undefined, narratives: undefined, fragments }],
+        };
+    }
+
+    it('현재 플레이에서 일치한 장면 문단을 순서대로 합치고 원문 공백을 보존한다', () => {
+        const testScenario = withSceneFragments([
+            { when: [], extraParagraphBreak: true },
+            { when: [], text: ' 첫 문단 ' },
+            { when: [afterReport], extraParagraphBreak: true },
+            { when: [afterReport], text: '신고 확인' },
+            { when: [], text: '끝 문단\n' },
+            { when: [], extraParagraphBreak: true },
+        ]);
+        const playData = createInitialPlayDataV2(testScenario, 1, 0);
+
+        expect(buildPlayViewV2(playData, testScenario).sceneDescription)
+            .toBe(' 첫 문단 \n\n끝 문단\n');
+
+        playData.scenarioState.player.reported119 = true;
+        expect(buildPlayViewV2(playData, testScenario).sceneDescription)
+            .toBe(' 첫 문단 \n\n\n\n신고 확인\n\n끝 문단\n');
+    });
+
+    it('일치한 장면 문단이 간격뿐이면 오류를 반환한다', () => {
+        const testScenario = withSceneFragments([
+            { when: [], extraParagraphBreak: true },
+            { when: [afterReport], text: '신고 확인' },
+        ]);
+        const playData = createInitialPlayDataV2(testScenario, 1, 0);
+
+        expect(() => buildPlayViewV2(playData, testScenario))
+            .toThrow('장면 E01: 일치하는 텍스트 문단이 없습니다.');
+    });
+
+    it('엔딩은 최종 상태의 문단을 합치고 일치한 텍스트가 없으면 기본 설명을 사용한다', () => {
+        const testScenario: ScenarioV2 = {
+            ...scenario,
+            endings: [{
+                ...scenario.endings[0],
+                narratives: undefined,
+                fragments: [
+                    { when: [], extraParagraphBreak: true },
+                    { when: [afterReport], text: '신고했습니다.' },
+                    { when: [afterReport], text: '구조되었습니다.' },
+                ],
+            }],
+        };
+        const playData = createInitialPlayDataV2(testScenario, 1, 0);
+        playData.state = 'CLEARED';
+        playData.endingId = 'TEST_END';
+
+        expect(buildPlayViewV2(playData, testScenario).ending?.description)
+            .toBe('상황이 종료되었습니다.');
+
+        playData.scenarioState.player.reported119 = true;
+        expect(buildPlayViewV2(playData, testScenario).ending?.description)
+            .toBe('신고했습니다.\n\n구조되었습니다.');
     });
 });
