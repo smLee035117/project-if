@@ -6915,3 +6915,11 @@
   "op": "EQ"
   "path": "world.visitor"
   "value": true
+"legacy_explain_fire_source":
+  "op": "OR"
+  "conditions":
+    - {"path": "player.fireSource", "op": "EQ", "value": "none"}
+    - {"path": "player.fireSource", "op": "EQ", "value": "rumor"}
+    - {"path": "player.fireSource", "op": "EQ", "value": "hearsay"}
+    - {"path": "player.fireSource", "op": "EQ", "value": "witness"}
+    - {"path": "player.fireSource", "op": "EQ", "value": "direct"}

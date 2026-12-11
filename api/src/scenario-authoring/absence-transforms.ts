@@ -1,6 +1,6 @@
 import { deepStrictEqual, ok } from 'node:assert/strict';
 
-import { explainFireOutcomes, normalExitAskOutcomes } from '../plays/test-fixtures/absence-conditional-effects-v2.js';
+import { explainFireOutcomes, normalExitAskOutcomes } from './absence-outcome-rules.js';
 import type {
     ActionV2, AutoTrackV2, ConditionV2, NarrativeFragmentV2, NarrativeV2, OutcomeEffectV2, OutcomeV2, ScenarioV2,
 } from '../plays/types/scenario-v2.js';

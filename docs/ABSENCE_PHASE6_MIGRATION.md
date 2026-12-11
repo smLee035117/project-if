@@ -1,5 +1,7 @@
 # 부재중 Phase 6 이관 후보
 
+이 문서는 Phase 6A의 이관 결과와 당시 검토용 버전을 기록한다. 현재 후보와 운영 전환 절차는 [Phase 6B 운영 전환 준비](ABSENCE_PHASE6_RELEASE.md)를 참고한다.
+
 운영 `absence_01`의 버전은 `0.6.0-candidate.8.1`이다. 기준 JSON의 SHA-256은 `3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add`이고 Git 객체는 `bd21501719e54e9b79b167649f8230f7a7a05892`다. 자동 가져오기와 재컴파일 후 객체 순서만 제외한 전체 JSON의 구조가 일치했다. 이관 후보는 운영과 같은 시나리오 ID 및 엔진 스키마를 사용하며 검토에만 쓰는 별도 버전 `0.6.0-authoring-review.1`을 갖는다. [운영 JSON](../data/absence_01.json) · [이관 후보 매니페스트](../api/scenario-sources/absence/manifest.yaml)
 
 ## 작성 및 재현

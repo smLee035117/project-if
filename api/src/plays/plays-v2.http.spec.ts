@@ -38,13 +38,13 @@ vi.mock('./scenario-loader-v2.js', async (importOriginal) => {
 
   return {
     ...original,
-    loadScenarioV2: async (scenarioId: string) => {
+    loadScenarioV2: async (scenarioId: string, version?: string) => {
       if (scenarioId === 'v2_test_01') {
         const { createV2TestScenario } =
           await import('./test-fixtures/v2-test-scenario.js');
         return createV2TestScenario();
       }
-      return original.loadScenarioV2(scenarioId);
+      return original.loadScenarioV2(scenarioId, version);
     },
   };
 });

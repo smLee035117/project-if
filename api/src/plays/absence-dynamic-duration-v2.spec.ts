@@ -4,6 +4,7 @@ import { executeActionV2 } from './action-engine-v2.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { baselineVersion } from '../scenario-authoring/absence-migration.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
 import { advanceTimeV2, buildScheduledTimeEventsV2, completeHandledEventsV2 } from './time-engine-v2.js';
 import type { ActionHistoryEntryV2, PlayDataV2 } from './types/play-v2.js';
@@ -97,7 +98,7 @@ describe('부재중 시간별 행동을 동적 소요시간으로 변환', () =>
     let converted: ScenarioV2;
 
     beforeAll(async () => {
-        baseline = await loadScenarioV2('absence_01');
+        baseline = await loadScenarioV2('absence_01', baselineVersion);
         converted = {
             ...baseline,
             scenes: baseline.scenes.map((scene) => {

@@ -15,7 +15,7 @@ import {
 import { createPlayId } from './play-id.js';
 
 
-import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { loadScenarioV2, ScenarioVersionNotFoundError } from './scenario-loader-v2.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { selectFireVariantV2 } from './fire-variant-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
@@ -278,10 +278,14 @@ export class PlaysService {
 
     private async loadScenarioV2ForApi(
     scenarioId: string,
+    scenarioVersion?: string,
   ): Promise<ScenarioV2> {
     try {
-      return await loadScenarioV2(scenarioId);
+      return await loadScenarioV2(scenarioId, scenarioVersion);
     } catch (error: unknown) {
+      if (error instanceof ScenarioVersionNotFoundError && scenarioVersion !== undefined) {
+        throw new ConflictException('저장된 시나리오 버전을 사용할 수 없습니다.');
+      }
       if (error instanceof ScenarioNotFoundError) {
         throw new NotFoundException(
           'V2 시나리오를 찾을 수 없습니다.',
@@ -290,6 +294,13 @@ export class PlaysService {
 
       throw error;
     }
+  }
+
+  private loadStoredScenarioV2({ scenarioId, scenarioVersion }: PlayDataV2): Promise<ScenarioV2> {
+    if (typeof scenarioVersion !== 'string' || scenarioVersion.length === 0) {
+      throw new ConflictException('저장된 시나리오 버전을 사용할 수 없습니다.');
+    }
+    return this.loadScenarioV2ForApi(scenarioId, scenarioVersion);
   }
 
   async startPlayV2(
@@ -402,10 +413,7 @@ export class PlaysService {
 
 
 
-        const scenario =
-            await this.loadScenarioV2ForApi(
-                playData.scenarioId,
-            );
+        const scenario = await this.loadStoredScenarioV2(playData);
 
         const view = buildPlayViewV2(
             playData,
@@ -456,10 +464,7 @@ export class PlaysService {
         guestToken,
       );
 
-    const scenario =
-      await this.loadScenarioV2ForApi(
-        playData.scenarioId,
-      );
+    const scenario = await this.loadStoredScenarioV2(playData);
 
     return buildPlayViewV2(
       playData,
@@ -491,10 +496,7 @@ export class PlaysService {
       );
     }
 
-    const scenario =
-      await this.loadScenarioV2ForApi(
-        playData.scenarioId,
-      );
+    const scenario = await this.loadStoredScenarioV2(playData);
 
     // 공개 조회 결과를 이용해 행동 존재 여부와
     // 실행 가능 여부를 먼저 검사합니다.
@@ -592,10 +594,7 @@ export class PlaysService {
             state: 'GIVEN_UP',
         };
 
-        const scenario =
-            await this.loadScenarioV2ForApi(
-                playData.scenarioId,
-            );
+        const scenario = await this.loadStoredScenarioV2(playData);
 
         const nextView = buildPlayViewV2(
             nextData,

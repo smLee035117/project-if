@@ -5,9 +5,10 @@ import { executeActionV2, selectOutcome } from './action-engine-v2.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { baselineVersion } from '../scenario-authoring/absence-migration.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
 import { applyEffect, applyOutcomeEffects, evaluateConditions } from './state-engine-v2.js';
-import { explainFireOutcomes, normalExitAskOutcomes } from './test-fixtures/absence-conditional-effects-v2.js';
+import { explainFireOutcomes, normalExitAskOutcomes } from '../scenario-authoring/absence-outcome-rules.js';
 import type { ScenarioState, StateMap, StateValue } from './types/play-v2.js';
 import type { ActionV2, ScenarioV2 } from './types/scenario-v2.js';
 
@@ -60,7 +61,7 @@ describe('부재중 조건부 효과 동등성', () => {
     let converted: ScenarioV2;
 
     beforeAll(async () => {
-        baseline = await loadScenarioV2('absence_01');
+        baseline = await loadScenarioV2('absence_01', baselineVersion);
         converted = {
             ...baseline,
             scenes: baseline.scenes.map((scene) => {

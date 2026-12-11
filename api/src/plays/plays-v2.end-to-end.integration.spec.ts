@@ -26,29 +26,32 @@ import { DatabaseService } from '../database/database.service.js';
 
 import { loadScenarioV2 } from './scenario-loader-v2.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
+import { scenarioRegistry } from './scenario-registry-v2.js';
 
 import type { ScenarioV2 } from './types/scenario-v2.js';
 
 // 실제 시나리오 파일을 변경하지 않고,
 // 이 테스트에서만 종료 가능한 시나리오를 제공합니다.
-vi.mock('./scenario-loader-v2.js', async (importOriginal) => {
+vi.mock('node:fs/promises', async (importOriginal) => {
     const original =
         await importOriginal<
-            typeof import('./scenario-loader-v2.js')
+            typeof import('node:fs/promises')
         >();
 
     return {
         ...original,
 
-        loadScenarioV2: async (scenarioId: string) => {
-            if (scenarioId !== 'e4_api_test_01') {
-                return original.loadScenarioV2(scenarioId);
+        readFile: async (file: string, encoding?: BufferEncoding) => {
+            const name = String(file).split(/[\\/]/).at(-1);
+            if (name !== 'e4-v1.json' && name !== 'e4-v2.json') {
+                return original.readFile(file, encoding ?? null);
             }
+            const isNew = name === 'e4-v2.json';
 
             const scenario: ScenarioV2 = {
                 schemaVersion: 2,
                 scenarioId: 'e4_api_test_01',
-                version: '1.0.0',
+                version: isNew ? '2.0.0' : '1.0.0',
                 title: 'E4 API 종료 검증',
                 initialSceneId: 'E01',
 
@@ -68,7 +71,7 @@ vi.mock('./scenario-loader-v2.js', async (importOriginal) => {
                         description: '테스트 장면입니다.',
                         actions: [
                             {
-                                id: 'CLEAR',
+                                id: isNew ? 'NEW_CLEAR' : 'CLEAR',
                                 text: '성공으로 종료한다',
                                 when: [],
                                 durationMinutes: 1,
@@ -91,7 +94,7 @@ vi.mock('./scenario-loader-v2.js', async (importOriginal) => {
                                 ],
                             },
                             {
-                                id: 'FAIL',
+                                id: isNew ? 'NEW_FAIL' : 'FAIL',
                                 text: '실패로 종료한다',
                                 when: [],
                                 durationMinutes: 2,
@@ -147,7 +150,7 @@ vi.mock('./scenario-loader-v2.js', async (importOriginal) => {
                 ],
             };
 
-            return structuredClone(scenario);
+            return JSON.stringify(scenario);
         },
     };
 });
@@ -157,6 +160,8 @@ interface ResultRow extends RowDataPacket {
     ending_id: string;
     play_version: number;
     story_time_minutes: number;
+    scenario_version: string;
+    action_history: { actionId: string; actionText: string }[] | string;
 }
 
 let app: INestApplication;
@@ -209,7 +214,9 @@ async function getSavedResults(
             result_state,
             ending_id,
             play_version,
-            story_time_minutes
+            story_time_minutes,
+            scenario_version,
+            action_history
          FROM user_play_log_v2
          WHERE play_id = ?`,
         [playId],
@@ -220,6 +227,11 @@ async function getSavedResults(
 
 beforeAll(async () => {
     vi.stubEnv('NODE_ENV', 'test');
+    scenarioRegistry.e4_api_test_01 = {
+        published: true,
+        currentVersion: '1.0.0',
+        versions: { '1.0.0': 'e4-v1.json', '2.0.0': 'e4-v2.json' },
+    };
 
     const scenario =
         await loadScenarioV2('e4_api_test_01');
@@ -306,7 +318,99 @@ afterAll(async () => {
         }
         if (app) await app.close();
 
+        delete scenarioRegistry.e4_api_test_01;
         vi.unstubAllEnvs();
+    }
+});
+
+test('공개 버전 전환과 롤백 이후에도 각 플레이는 저장된 버전을 사용한다', async () => {
+    const old = await startTestPlay();
+    const toAbandon = await startTestPlay();
+    const registration = scenarioRegistry.e4_api_test_01;
+    registration.currentVersion = '2.0.0';
+    try {
+        const server = app.getHttpServer();
+        const published = await request(server).get('/v2/scenarios').expect(200);
+        expect(published.body).toEqual(expect.arrayContaining([expect.objectContaining({ scenarioId: 'e4_api_test_01', version: '2.0.0' })]));
+        const fresh = await startTestPlay();
+        expect((await redisService.getPlayV2(fresh.playId))?.scenarioVersion).toBe('2.0.0');
+        const newView = await request(server).get(`/v2/plays/${fresh.playId}`).set('Cookie', fresh.cookie).expect(200);
+        expect(newView.body.actions.map(({ id }: { id: string }) => id)).toEqual(['NEW_CLEAR', 'NEW_FAIL']);
+
+        const list = await request(server).get('/v2/plays/active/e4_api_test_01').set('Cookie', old.cookie).expect(200);
+        expect(list.body.activePlay.playId).toBe(old.playId);
+        const oldView = await request(server).get(`/v2/plays/${old.playId}`).set('Cookie', old.cookie).expect(200);
+        expect(oldView.body).toEqual(list.body.activePlay.view);
+        expect(oldView.body.actions.map(({ id }: { id: string }) => id)).toEqual(['CLEAR', 'FAIL']);
+        await request(server).post(`/v2/plays/${old.playId}/actions`).set('Cookie', old.cookie)
+            .send({ actionId: 'NEW_CLEAR', expectedVersion: 0 }).expect(400);
+
+        const save = vi.spyOn(databaseService, 'savePlayResultV2').mockRejectedValueOnce(new Error('versioned result recovery test'));
+        try {
+            await request(server).post(`/v2/plays/${old.playId}/actions`).set('Cookie', old.cookie)
+                .send({ actionId: 'CLEAR', expectedVersion: 0 }).expect(500);
+        } finally {
+            save.mockRestore();
+        }
+        const pending = await redisService.getPendingPlayResultV2(old.playId);
+        expect(pending).toMatchObject({ scenarioVersion: '1.0.0', state: 'CLEARED', actionHistory: [{ actionId: 'CLEAR' }] });
+        const scan = vi.spyOn(redisService, 'scanPendingPlayIdsV2').mockResolvedValue([old.playId]);
+        try {
+            await playsService.recoverPendingPlayResultsV2();
+        } finally {
+            scan.mockRestore();
+        }
+        expect(await redisService.getPendingPlayResultV2(old.playId)).toBeNull();
+        const [result] = await getSavedResults(old.playId);
+        expect(result.scenario_version).toBe('1.0.0');
+        const history = typeof result.action_history === 'string' ? JSON.parse(result.action_history) : result.action_history;
+        expect(history).toEqual([expect.objectContaining({ actionId: 'CLEAR', actionText: '성공으로 종료한다' })]);
+        const ended = await request(server).get(`/v2/plays/${old.playId}`).set('Cookie', old.cookie).expect(200);
+        expect(ended.body.ending.id).toBe('E_CLEAR');
+
+        await request(server).post(`/v2/plays/${toAbandon.playId}/give-up`).set('Cookie', toAbandon.cookie)
+            .send({ expectedVersion: 0 }).expect(200);
+        expect(await redisService.getPlayV2(toAbandon.playId)).toMatchObject({ state: 'GIVEN_UP', scenarioVersion: '1.0.0' });
+        expect(await getSavedResults(toAbandon.playId)).toEqual([]);
+
+        registration.currentVersion = '1.0.0';
+        const rollbackList = await request(server).get('/v2/scenarios').expect(200);
+        expect(rollbackList.body).toEqual(expect.arrayContaining([expect.objectContaining({ scenarioId: 'e4_api_test_01', version: '1.0.0' })]));
+        const afterRollback = await startTestPlay();
+        expect((await redisService.getPlayV2(afterRollback.playId))?.scenarioVersion).toBe('1.0.0');
+        const retained = await request(server).get('/v2/plays/active/e4_api_test_01').set('Cookie', fresh.cookie).expect(200);
+        expect(retained.body.activePlay).toEqual({ playId: fresh.playId, view: newView.body });
+        expect((await redisService.getPlayV2(fresh.playId))?.scenarioVersion).toBe('2.0.0');
+        await request(server).post(`/v2/plays/${fresh.playId}/actions`).set('Cookie', fresh.cookie)
+            .send({ actionId: 'NEW_CLEAR', expectedVersion: 0 }).expect(200);
+        expect((await getSavedResults(fresh.playId))[0].scenario_version).toBe('2.0.0');
+    } finally {
+        registration.currentVersion = '1.0.0';
+    }
+});
+
+test('저장된 버전이 사라지면 조회·행동·포기가 409로 실패하고 저장 데이터는 유지된다', async () => {
+    const { playId, cookie } = await startTestPlay();
+    const original = await redisService.getPlayV2(playId);
+    const registration = scenarioRegistry.e4_api_test_01;
+    scenarioRegistry.e4_api_test_01 = { ...registration, currentVersion: '2.0.0', versions: { '2.0.0': 'e4-v2.json' } };
+    try {
+        const server = app.getHttpServer();
+        await request(server).get(`/v2/plays/${playId}`).set('Cookie', cookie).expect(409);
+        await request(server).get('/v2/plays/active/e4_api_test_01').set('Cookie', cookie).expect(409);
+        await request(server).post(`/v2/plays/${playId}/actions`).set('Cookie', cookie)
+            .send({ actionId: 'NEW_CLEAR', expectedVersion: 0 }).expect(409);
+        await request(server).post(`/v2/plays/${playId}/give-up`).set('Cookie', cookie)
+            .send({ expectedVersion: 0 }).expect(409);
+        expect(await redisService.getPlayV2(playId)).toEqual(original);
+        expect(await getSavedResults(playId)).toEqual([]);
+        const key = `play:v2:${playId}`;
+        const missingVersion = JSON.stringify({ ...original, scenarioVersion: undefined });
+        await cleanupClient.set(key, missingVersion);
+        await request(server).get(`/v2/plays/${playId}`).set('Cookie', cookie).expect(409);
+        expect(await cleanupClient.get(key)).toBe(missingVersion);
+    } finally {
+        scenarioRegistry.e4_api_test_01 = registration;
     }
 });
 

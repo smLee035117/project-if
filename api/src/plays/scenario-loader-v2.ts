@@ -14,6 +14,12 @@ export interface ScenarioSummaryV2 {
     version: string;
 }
 
+export class ScenarioVersionNotFoundError extends Error {
+    constructor(readonly scenarioId: string, readonly version: string, cause?: unknown) {
+        super(`시나리오 버전을 찾을 수 없습니다: ${scenarioId}@${version}`, { cause });
+    }
+}
+
 export async function listScenariosV2(
     includeUnpublished: boolean = false,
 ): Promise<ScenarioSummaryV2[]> {
@@ -38,26 +44,30 @@ export async function listScenariosV2(
 
 export async function loadScenarioV2(
     scenarioId: string,
+    version?: string,
 ): Promise<ScenarioV2> {
 
     if (!Object.hasOwn(scenarioRegistry, scenarioId)) {
         throw new ScenarioNotFoundError(scenarioId);
     }
 
-    const fileName = scenarioRegistry[scenarioId]?.fileName;
-
-    if (!fileName) {
-        throw new Error(`시나리오 파일 경로가 없습니다: ${scenarioId}`);
+    const registration = scenarioRegistry[scenarioId];
+    const selected = version ?? registration.currentVersion;
+    if (!Object.hasOwn(registration.versions, selected)) {
+        throw new ScenarioVersionNotFoundError(scenarioId, selected);
     }
 
     const filePath = resolve(
         process.cwd(),
         '..',
         'data',
-        fileName,
+        registration.versions[selected],
     );
 
-    const jsonText = await readFile(filePath, 'utf-8');
+    const jsonText = await readFile(filePath, 'utf-8').catch((error: NodeJS.ErrnoException) => {
+        if (error.code === 'ENOENT') throw new ScenarioVersionNotFoundError(scenarioId, selected, error);
+        throw error;
+    });
     const scenario: unknown = JSON.parse(jsonText);
 
     validateScenarioV2(scenario);
@@ -68,5 +78,8 @@ export async function loadScenarioV2(
         );
     }
 
+    if (scenario.version !== selected) {
+        throw new Error(`시나리오 버전이 일치하지 않습니다: ${scenarioId}, 요청=${selected}, 파일=${scenario.version}`);
+    }
     return scenario;
 }

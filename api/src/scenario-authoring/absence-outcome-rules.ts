@@ -1,5 +1,5 @@
-import type { StateValue } from '../types/play-v2.js';
-import type { ConditionV2, OutcomeEffectV2, OutcomeV2 } from '../types/scenario-v2.js';
+import type { StateValue } from '../plays/types/play-v2.js';
+import type { ConditionV2, OutcomeEffectV2, OutcomeV2 } from '../plays/types/scenario-v2.js';
 
 const playerIs = (key: string, value: StateValue = true): ConditionV2 => ({ path: `player.${key}`, op: 'EQ', value });
 const worldIs = (key: string): ConditionV2 => ({ path: `world.${key}`, op: 'EQ', value: true });
@@ -55,9 +55,10 @@ function departureOutcomes(text: string, when: ConditionV2[], effects: OutcomeEf
     ];
 }
 
-// These test-only conversions retain the original text and explicit state records.
+// The legacy rows cover only these sources. Other values must still select no result.
+const explainableSource = any(...['none', 'rumor', 'hearsay', 'witness', 'direct'].map((value) => playerIs('fireSource', value)));
 const friendLearnsLocation = any(knowsLocation, hasAmbientLocation);
-export const explainFireOutcomes = departureOutcomes('유라가 소지품을 챙긴다. “그래, 일단 나가자.”', [], [
+export const explainFireOutcomes = departureOutcomes('유라가 소지품을 챙긴다. “그래, 일단 나가자.”', [explainableSource], [
     setPlayer('friendKnows', true),
     setPlayer('mood', '수긍'),
     setPlayer('friendLocation', true, friendLearnsLocation),

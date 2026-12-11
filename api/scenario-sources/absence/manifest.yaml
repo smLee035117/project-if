@@ -2,7 +2,7 @@
 "initialSceneId": "building_entry"
 "scenarioId": "absence_01"
 "title": "부재중"
-"version": "0.6.0-authoring-review.1"
+"version": "0.6.0"
 "autoTrack":
   "endMinutePath": "player.minute"
   "fromScenePath": "player.previousScene"

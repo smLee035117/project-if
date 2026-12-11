@@ -5,6 +5,7 @@ import { executeActionV2 } from './action-engine-v2.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { baselineVersion } from '../scenario-authoring/absence-migration.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
 import type { PlayDataV2 } from './types/play-v2.js';
 import type { ActionV2, AutoTrackV2, OutcomeEffectV2, OutcomeV2, ScenarioV2 } from './types/scenario-v2.js';
@@ -77,7 +78,7 @@ describe('부재중 자동 기록과 관찰 서술의 실행 동등성', () => {
     let converted: ScenarioV2;
 
     beforeAll(async () => {
-        baseline = await loadScenarioV2('absence_01');
+        baseline = await loadScenarioV2('absence_01', baselineVersion);
         converted = convertForComparison(baseline);
     });
 

@@ -50,6 +50,9 @@ jobs:
       - name: Build API image
         run: docker compose build api
 
+      - name: Check generated absence JSON and run bounded path regression
+        run: docker compose run --rm --no-deps api npm run scenario:check-absence
+
       - name: Start dependencies
         run: docker compose up -d --wait --wait-timeout 300 redis mysql
 

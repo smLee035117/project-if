@@ -44,6 +44,21 @@ describe('작성 원본 컴파일', () => {
         expect(b.scenario.schemaVersion).toBe(2);
     });
 
+    it('UTF-8 디코딩 결과가 같아도 생성 JSON의 바이트가 다르면 거부한다', async () => {
+        const copy = await copySources();
+        const manifest = join(copy, 'manifest.yaml');
+        await edit(copy, 'manifest.yaml', (text) => text.replace(/^title:.*$/m, 'title: "\uFFFD"'));
+        const compiled = await compileScenario(manifest);
+        const output = join(copy, 'generated.json');
+        const bytes = Buffer.from(compiled.json);
+        const offset = bytes.indexOf(Buffer.from('\uFFFD'));
+        expect(offset).toBeGreaterThan(0);
+        const invalid = Buffer.concat([bytes.subarray(0, offset), Buffer.from([0xff]), bytes.subarray(offset + 3)]);
+        expect(invalid.toString('utf8')).toBe(compiled.json);
+        await writeFile(output, invalid);
+        await expect(runCompilerCli([manifest, output, '--check'])).rejects.toThrow('[GENERATED_DRIFT]');
+    });
+
     it('실제 엔진에서 동적 시간, 조건부 효과, 문단 조합, 사건 서술 및 자동 기록을 실행한다', async () => {
         const compiled = await compileScenario(join(source, 'manifest.yaml'));
         const { scenario } = compiled;

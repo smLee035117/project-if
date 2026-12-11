@@ -24,6 +24,7 @@
     "scenario:import": "node dist/scenario-authoring/import-cli.js",
     "scenario:migrate-absence": "node dist/scenario-authoring/absence-migration.js",
     "scenario:verify-absence": "node dist/scenario-authoring/absence-parity.js",
+    "scenario:check-absence": "npm run scenario:compile -- scenario-sources/absence/manifest.yaml scenario-examples/absence-release.json --check --explore --max-states 5000 --max-depth 40",
     "scenario:check-pilot": "npm run scenario:compile -- scenario-sources/absence-pilot/manifest.yaml scenario-examples/absence-pilot.json --check --strict --explore"
   },
   "dependencies": {

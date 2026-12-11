@@ -44,8 +44,8 @@ export async function runCompilerCli(args: string[]): Promise<void> {
     }
     const destination = resolve(output);
     if (values.check) {
-        const existing = await readFile(destination, 'utf8').catch(() => undefined);
-        if (existing !== compiled.json) throw new Error(`${destination} [GENERATED_DRIFT] 원본에서 JSON을 다시 생성하세요.`);
+        const existing = await readFile(destination).catch(() => undefined);
+        if (!existing?.equals(Buffer.from(compiled.json, 'utf8'))) throw new Error(`${destination} [GENERATED_DRIFT] 원본에서 JSON을 다시 생성하세요.`);
         console.log(`생성물 일치 ${destination}`);
         return;
     }

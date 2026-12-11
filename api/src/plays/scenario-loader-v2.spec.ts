@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest';
 import {
     loadScenarioV2,
     listScenariosV2,
+    ScenarioVersionNotFoundError,
  } from './scenario-loader-v2.js';
 import { ScenarioNotFoundError } from './scenario-loader.js';
+import { scenarioRegistry } from './scenario-registry-v2.js';
 
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
@@ -21,6 +23,26 @@ describe('loadScenarioV2', () => {
         await expect(
             loadScenarioV2('unknown_scenario'),
         ).rejects.toBeInstanceOf(ScenarioNotFoundError);
+    });
+
+    it('명시한 미등록 버전은 현재 파일로 대체하지 않는다', async () => {
+        await expect(loadScenarioV2('absence_01', 'missing-version')).rejects.toMatchObject({
+            scenarioId: 'absence_01', version: 'missing-version',
+        });
+        await expect(loadScenarioV2('absence_01', 'constructor')).rejects.toBeInstanceOf(ScenarioVersionNotFoundError);
+    });
+
+    it('등록한 파일에 버전이 일치하지 않거나 파일이 없으면 거부한다', async () => {
+        const saved = scenarioRegistry.absence_01;
+        scenarioRegistry.absence_01 = { ...saved, versions: { ...saved.versions,
+            'wrong-header': 'absence_01.json', 'missing-file': 'absence-phase6-missing.json' } };
+        try {
+            await expect(loadScenarioV2('absence_01', 'wrong-header')).rejects.toThrow(/시나리오 버전이 일치하지 않습니다/);
+            await expect(loadScenarioV2('absence_01', 'missing-file')).rejects.toBeInstanceOf(ScenarioVersionNotFoundError);
+            await expect(loadScenarioV2('absence_01')).resolves.toMatchObject({ version: saved.currentVersion });
+        } finally {
+            scenarioRegistry.absence_01 = saved;
+        }
     });
 
 

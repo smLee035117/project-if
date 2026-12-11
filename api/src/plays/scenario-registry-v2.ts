@@ -1,31 +1,38 @@
-interface ScenarioRegistrationV2 {
-    fileName: string;
+export interface ScenarioRegistrationV2 {
+    currentVersion: string;
+    versions: Readonly<Record<string, string>>;
     published: boolean;
 }
 
 export const scenarioRegistry: Record<string, ScenarioRegistrationV2> = {
     apartment_fire_01: {
-        fileName: 'apartment_fire_01.json',
+        currentVersion: '1.3.0-content.4',
+        versions: { '1.3.0-content.4': 'apartment_fire_01.json' },
         published: false,
     },
     blackout_resource_01: {
-        fileName: 'blackout_resource_01.json',
+        currentVersion: '0.3.0-content.3',
+        versions: { '0.3.0-content.3': 'blackout_resource_01.json' },
         published: false,
     },
     lost_hiking_01: {
-        fileName: 'lost_hiking_01.json',
+        currentVersion: '0.3.0-content.3',
+        versions: { '0.3.0-content.3': 'lost_hiking_01.json' },
         published: false,
     },
     basement_flood_01: {
-        fileName: 'basement_flood_01.json',
+        currentVersion: '0.3.0-content.3',
+        versions: { '0.3.0-content.3': 'basement_flood_01.json' },
         published: false,
     },
     office_fire_01: {
-        fileName: 'office_fire_01.json',
+        currentVersion: '0.6.4-v2-candidate.1',
+        versions: { '0.6.4-v2-candidate.1': 'office_fire_01.json' },
         published: true,
     },
     absence_01: {
-        fileName: 'absence_01.json',
+        currentVersion: '0.6.0-candidate.8.1',
+        versions: { '0.6.0-candidate.8.1': 'absence_01.json' },
         published: true,
     },
 };

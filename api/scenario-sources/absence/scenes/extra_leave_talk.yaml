@@ -1857,11 +1857,13 @@
     "outcomes":
       - "text": "유라가 소지품을 챙긴다. “그래, 일단 나가자.”"
         "when":
+          - "legacy_explain_fire_source"
           - "not_world_alarm_eq_true_198c1c7037"
         "effects": []
         "goto": "early_hall"
       - "text": "유라가 소지품을 챙긴다. “그래, 일단 나가자.”\n경보음이 들리기 시작한다."
         "when":
+          - "legacy_explain_fire_source"
           - "world_alarm_eq_true_2ebce18142"
         "effects": []
         "goto": "alarm_hall"

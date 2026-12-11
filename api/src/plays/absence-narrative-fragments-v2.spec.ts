@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { baselineVersion } from '../scenario-authoring/absence-migration.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
 import type { StateValue } from './types/play-v2.js';
 import type { ConditionV2, NarrativeFragmentV2, ScenarioV2 } from './types/scenario-v2.js';
@@ -93,7 +94,7 @@ describe('부재중 조건부 문단 동등성', () => {
     let converted: ScenarioV2;
 
     beforeAll(async () => {
-        baseline = await loadScenarioV2('absence_01');
+        baseline = await loadScenarioV2('absence_01', baselineVersion);
         converted = {
             ...baseline,
             scenes: baseline.scenes.map((scene) => scene.id === 'north'

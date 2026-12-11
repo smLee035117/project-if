@@ -11,9 +11,9 @@ import { automateTracking, composeParagraphs, computeDurations, factorEffects, g
 import { compileScenario, stringifyScenarioJson } from './compiler.js';
 import { importScenario } from './importer.js';
 
-const baselineSha256 = '3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add';
-const baselineVersion = '0.6.0-candidate.8.1';
-export const reviewVersion = '0.6.0-authoring-review.1';
+export const baselineSha256 = '3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add';
+export const baselineVersion = '0.6.0-candidate.8.1';
+export const candidateVersion = '0.6.0';
 
 function repeated(keys: string[]) {
     const unique = new Set(keys).size;
@@ -91,7 +91,7 @@ export async function migrateAbsence(baselinePath: string, sourceDirectory: stri
     await checkpoint('03-durations', dynamic);
     const tracking = await checkpoint('04-automatic-tracking', automateTracking(dynamic));
     const observed = await checkpoint('05-observed-events', narrateObservedAlarm(tracking, mappings));
-    const candidate = { ...observed, version: reviewVersion };
+    const candidate = { ...observed, version: candidateVersion };
     const source = await writeAbsenceSource(candidate, resolve(sourceDirectory));
     const start = performance.now();
     const compiled = await compileScenario(source.manifestPath);
