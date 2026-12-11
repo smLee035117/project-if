@@ -1,0 +1,125 @@
+"description": "유라와 함께 새벽 길을 걷는다."
+"id": "E_EARLY"
+"requirements": []
+"state": "CLEARED"
+"title": "새벽의 귀갓길"
+"fragments":
+  - "text": "유라와 함께 새벽 길을 걷는다."
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "player_seenfire_eq_true_8bb8a99011"
+              - "op": "OR"
+                "conditions":
+                  - "player_finishedregularsession_eq_false_6c1d94a9a7"
+                  - "op": "EQ"
+                    "path": "player.knewLocationBeforeExit"
+                    "value": true
+                  - "op": "AND"
+                    "conditions":
+                      - "player_finishedregularsession_eq_true_1deeeb5454"
+                      - "op": "EQ"
+                        "path": "player.knewLocationBeforeExit"
+                        "value": false
+          - "player_seenfire_eq_false_14a58cc095"
+  - "text": "“다음에 또 오면 되지.” 유라가 말한다."
+    "when":
+      - "player_finishedregularsession_eq_false_6c1d94a9a7"
+      - "player_seenfire_eq_false_14a58cc095"
+      - "player_locationheard_eq_false_89befb0c8f"
+      - "player_heard_eq_false_ccc36373f4"
+      - "player_exitrumoroverheard_eq_false_f13a4f9a84"
+  - "text": "들었던 화재 이야기가 마음에 걸린다. 어디서 무슨 일이 있었는지는 아직 모르겠다."
+    "when":
+      - "player_seenfire_eq_false_14a58cc095"
+      - "player_locationheard_eq_false_89befb0c8f"
+      - "or_and_player_heard_eq_false_player_exitrumoroverheard_e_d310ee9b30"
+  - "text": "유라가 걸음을 옮기며 말한다. “일단 건물에서 멀어지자.”"
+    "when":
+      - "player_seenfire_eq_false_14a58cc095"
+      - "player_locationheard_eq_true_b500ef109f"
+  - "text": "유라가 건물 쪽을 한 번 돌아본다. “나와서 보니까 진짜 불이 났네.”"
+    "when":
+      - "player_seenfire_eq_true_8bb8a99011"
+      - "op": "EQ"
+        "path": "player.knewLocationBeforeExit"
+        "value": false
+      - "op": "OR"
+        "conditions":
+          - "player_finishedregularsession_eq_false_6c1d94a9a7"
+          - "op": "AND"
+            "conditions":
+              - "player_finishedregularsession_eq_true_1deeeb5454"
+              - "player_service_eq_true_850cc1b865"
+  - "text": "안에서 들었던 카페 화재 소식이 사실이었다. 유라가 건물 쪽을 돌아본다."
+    "when":
+      - "player_seenfire_eq_true_8bb8a99011"
+      - "op": "EQ"
+        "path": "player.knewLocationBeforeExit"
+        "value": true
+  - "text": "이용시간을 다 쓰고 나왔다."
+    "when":
+      - "player_finishedregularsession_eq_true_1deeeb5454"
+      - "player_seenfire_eq_false_14a58cc095"
+      - "player_locationheard_eq_false_89befb0c8f"
+      - "player_heard_eq_false_ccc36373f4"
+      - "player_exitrumoroverheard_eq_false_f13a4f9a84"
+  - "text": "유라가 건물 쪽을 한 번 돌아본다. “서비스 받았으면 우리 아직 저기 있었겠네.”"
+    "when":
+      - "player_finishedregularsession_eq_true_1deeeb5454"
+      - "player_seenfire_eq_true_8bb8a99011"
+      - "op": "EQ"
+        "path": "player.knewLocationBeforeExit"
+        "value": false
+      - "player_service_eq_false_725de15ee9"
+  - "text": "“다음에 또 오면 되지.” 유라가 말한다."
+    "when":
+      - "player_finishedregularsession_eq_false_6c1d94a9a7"
+      - "player_seenfire_eq_false_14a58cc095"
+      - "or_and_player_locationheard_eq_false_or_player_locationh_a58528c19d"
+  - "text": "이용시간을 다 쓰고 나왔다."
+    "when":
+      - "player_finishedregularsession_eq_true_1deeeb5454"
+      - "op": "OR"
+        "conditions":
+          - "and_player_seenfire_eq_false_or_and_player_locationheard_c546c5c919"
+          - "player_seenfire_eq_true_8bb8a99011"
+  - "text": "남은 이용시간에 대해서는 연락처를 남겼다."
+    "when":
+      - "player_stafftold_eq_false_70f66ea22a"
+      - "op": "EQ"
+        "path": "player.refundRecorded"
+        "value": true
+      - "or_and_player_seenfire_eq_false_player_locationheard_eq__b955647fc7"
+  - "text": "카페에서 본 상황은 노래방 직원에게 알렸다."
+    "when":
+      - "player_stafftold_eq_true_e918ae774d"
+      - "or_and_player_seenfire_eq_false_player_locationheard_eq__b955647fc7"
+  - "text": "남은 이용시간에 대해서는 연락처를 남겼다."
+    "when":
+      - "op": "EQ"
+        "path": "player.refundRecorded"
+        "value": true
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "player_stafftold_eq_false_70f66ea22a"
+              - "or_and_player_seenfire_eq_false_or_and_player_finishedre_54cb956cda"
+          - "op": "AND"
+            "conditions":
+              - "player_stafftold_eq_true_e918ae774d"
+              - "or_and_player_seenfire_eq_false_player_locationheard_eq__b955647fc7"
+  - "text": "카페에서 본 상황은 노래방 직원에게 알렸다."
+    "when":
+      - "player_stafftold_eq_true_e918ae774d"
+      - "or_and_player_seenfire_eq_false_or_and_player_finishedre_54cb956cda"
+  - "text": "남은 이용시간에 대해서는 연락처를 남겼다."
+    "when":
+      - "player_stafftold_eq_true_e918ae774d"
+      - "op": "EQ"
+        "path": "player.refundRecorded"
+        "value": true
+      - "or_and_player_seenfire_eq_false_or_and_player_finishedre_54cb956cda"

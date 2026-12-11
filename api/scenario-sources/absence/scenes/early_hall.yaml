@@ -1,0 +1,370 @@
+"id": "early_hall"
+"location": "2층 · 공용홀"
+"narratives":
+  - "text": "유라와 공용홀로 나온다."
+    "when":
+      - "conditions":
+          - "not_and_world_visitor_eq_true_not_6c8b080915"
+          - "not_world_visitor_eq_false_db34d63e09"
+          - "not_player_mood_eq_f2eb7c2f98"
+          - "not_player_mood_eq_725e06c01c"
+          - "not_and_player_minute_gte_34_player_ambientlocationheard_5ceeda3d58"
+        "op": "AND"
+  - "text": "유라와 공용홀로 나온다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "conditions":
+          - "not_and_world_visitor_eq_true_not_6c8b080915"
+          - "not_world_visitor_eq_false_db34d63e09"
+          - "not_player_mood_eq_f2eb7c2f98"
+          - "not_player_mood_eq_725e06c01c"
+          - "player_minute_gte_34_fce02cae3f"
+          - "player_ambientlocationheard_eq_true_e758a5e8cf"
+        "op": "AND"
+  - "text": "유라와 공용홀로 나온다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+    "when":
+      - "conditions":
+          - "not_and_world_visitor_eq_true_not_6c8b080915"
+          - "not_world_visitor_eq_false_db34d63e09"
+          - "not_player_mood_eq_f2eb7c2f98"
+          - "player_mood_eq_f0bd8875bb"
+          - "not_and_player_minute_gte_34_player_ambientlocationheard_5ceeda3d58"
+        "op": "AND"
+  - "text": "유라와 공용홀로 나온다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "conditions":
+          - "not_and_world_visitor_eq_true_not_6c8b080915"
+          - "not_world_visitor_eq_false_db34d63e09"
+          - "not_player_mood_eq_f2eb7c2f98"
+          - "player_mood_eq_f0bd8875bb"
+          - "player_minute_gte_34_fce02cae3f"
+          - "player_ambientlocationheard_eq_true_e758a5e8cf"
+        "op": "AND"
+  - "text": "유라와 공용홀로 나온다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+    "when":
+      - "conditions":
+          - "not_and_world_visitor_eq_true_not_6c8b080915"
+          - "not_world_visitor_eq_false_db34d63e09"
+          - "player_mood_eq_abe0ac2d67"
+          - "not_player_mood_eq_725e06c01c"
+          - "not_and_player_minute_gte_34_player_ambientlocationheard_5ceeda3d58"
+        "op": "AND"
+  - "text": "유라와 공용홀로 나온다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "conditions":
+          - "not_and_world_visitor_eq_true_not_6c8b080915"
+          - "not_world_visitor_eq_false_db34d63e09"
+          - "player_mood_eq_abe0ac2d67"
+          - "not_player_mood_eq_725e06c01c"
+          - "player_minute_gte_34_fce02cae3f"
+          - "player_ambientlocationheard_eq_true_e758a5e8cf"
+        "op": "AND"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_f954a817ad"
+      - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_f954a817ad"
+      - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_89b1e502ee"
+      - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_89b1e502ee"
+      - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+    "when":
+      - "and_not_and_world_visitor_eq_false_17edbf3111"
+      - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+    "when":
+      - "and_not_and_world_visitor_eq_false_17edbf3111"
+      - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_2959e4417f"
+      - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_2959e4417f"
+      - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+    "when":
+      - "and_not_and_world_visitor_eq_false_477aa8445d"
+      - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+    "when":
+      - "and_not_and_world_visitor_eq_false_477aa8445d"
+      - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_dc799a7d47"
+      - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
+  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+    "when":
+      - "and_not_and_world_visitor_eq_false_dc799a7d47"
+      - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
+  - "text": "유라와 공용홀로 나온다.\n\n남쪽 계단에서 올라온 사람이 마주치는 사람들에게 말한다. “지금 아래에 불 났어요!” 그러고는 PC방에 있는 친구에게도 알리러 간다."
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_a74849262f"
+      - "player_witnessarrivalseen_eq_false_468249e935"
+  - "text": "유라와 공용홀로 나온다.\n\n아까 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다."
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_a74849262f"
+      - "player_witnessarrivalseen_eq_true_a71ece8f25"
+  - "text": "유라와 공용홀로 나온다.\n\n남쪽 계단에서 올라온 사람이 마주치는 사람들에게 말한다. “지금 아래에 불 났어요!” 그러고는 PC방에 있는 친구에게도 알리러 간다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_081098e505"
+      - "player_witnessarrivalseen_eq_false_468249e935"
+  - "text": "유라와 공용홀로 나온다.\n\n아까 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_081098e505"
+      - "player_witnessarrivalseen_eq_true_a71ece8f25"
+  - "text": "유라와 공용홀로 나온다.\n\n남쪽 계단에서 올라온 사람이 마주치는 사람들에게 말한다. “지금 아래에 불 났어요!” 그러고는 PC방에 있는 친구에게도 알리러 간다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_6c7beb131f"
+      - "player_witnessarrivalseen_eq_false_468249e935"
+  - "text": "유라와 공용홀로 나온다.\n\n아까 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_6c7beb131f"
+      - "player_witnessarrivalseen_eq_true_a71ece8f25"
+"actions":
+  - "id": "witness"
+    "text": "방금 올라온 사람에게 어디에서 불이 났는지 물어본다."
+    "when":
+      - "and_player_obs_visitor_eq_true_not_player_minute_gte_34_4880f24630"
+    "duration": 0.25
+    "effects":
+      - "path": "player.locationHeard"
+        "type": "SET"
+        "value": true
+      - "path": "player.heard"
+        "type": "SET"
+        "value": true
+      - "path": "player.witnessAsked"
+        "type": "SET"
+        "value": true
+      - "path": "player.fireSource"
+        "type": "SET"
+        "value": "witness"
+      - "path": "player.friendKnows"
+        "type": "SET"
+        "value": true
+      - "path": "player.friendLocation"
+        "type": "SET"
+        "value": true
+      - "path": "player.friendSource"
+        "type": "SET"
+        "value": "witness"
+    "outcomes":
+      - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "or_and_world_alarm_eq_true_or_and_world_alarm_eq_true_no_021e613d13"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "alarm_hall"
+      - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_world_alarm_eq_true_or_and_world_alarm_eq_true_no_021e613d13"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "alarm_hall"
+      - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”"
+        "effects":
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "witness_info"
+      - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”"
+        "effects":
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "witness_info"
+  - "id": "leave"
+    "text": "유라와 함께 나갈 길을 정한다."
+    "when": []
+    "duration": 0.25
+    "effects":
+      - "from":
+          "at": "ACTION_END"
+          "kind": "STATE"
+          "path": "world.alarm"
+        "path": "player.obs_alarm"
+        "type": "SET_FROM"
+      - "from":
+          "at": "ACTION_END"
+          "kind": "STATE"
+          "path": "world.hallSmoke"
+        "path": "player.obs_hallSmoke"
+        "type": "SET_FROM"
+    "outcomes":
+      - "text": "유라가 고개를 끄덕인다."
+        "effects":
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "escape_hall"
+      - "text": "유라가 고개를 끄덕인다."
+        "effects": []
+        "when":
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "escape_hall"
+  - "id": "back"
+    "text": "객실로 돌아간다."
+    "when":
+      - "player_expired_eq_false_4cab22e735"
+    "duration": 0.25
+    "outcomes":
+      - "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "alarm_room"
+      - "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "alarm_room"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "normal_exit"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "normal_exit"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "normal_exit"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "normal_exit"
+      - "effects":
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "sing_loop"
+      - "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "sing_loop"

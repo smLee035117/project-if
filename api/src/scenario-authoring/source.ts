@@ -3,7 +3,7 @@ import { isAlias, isMap, isScalar, isSeq, LineCounter, parseDocument, type Node 
 
 export type SourceLocation = { file: string; line: number; col: number };
 export type SourceReference = {
-    kind: 'condition' | 'action';
+    kind: 'condition' | 'action' | 'outcomes';
     name: string;
     use: SourceLocation;
     definition: SourceLocation;
@@ -47,7 +47,7 @@ export function formatDiagnostic({ code, message, location, related, status, con
         context?.sceneId && `장면 ${context.sceneId}`,
         context?.actionId && `행동 ${context.actionId}`,
         context?.fieldPath && `필드 ${context.fieldPath}`,
-        context?.references?.map(({ kind, name }) => `${kind === 'condition' ? '조건' : '공통 행동'} ${name}`).join(' → '),
+        context?.references?.map(({ kind, name }) => `${kind === 'condition' ? '조건' : kind === 'action' ? '공통 행동' : '공통 결과'} ${name}`).join(' → '),
     ].filter(Boolean);
     const qualifier = status && status !== 'confirmed' ? ` [${status}]` : '';
     return `${position(location)} [${code}]${qualifier} ${message}${details.length ? ` (${details.join(' · ')})` : ''}${related ? ` (관련 정의 ${position(related)})` : ''}`;

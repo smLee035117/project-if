@@ -1,0 +1,534 @@
+"id": "escape_hall"
+"location": "2층 · 공용홀"
+"narratives":
+  - "text": "남쪽 계단으로는 내려가기 어렵다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_9daaea47b1"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_9daaea47b1"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d7b37fd382"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d7b37fd382"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_7499d33704"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_7499d33704"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_bfe4c9cd63"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_bfe4c9cd63"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_daeecb0e25"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_daeecb0e25"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_c594be47b6"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_c594be47b6"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_d65e0d0559"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_d65e0d0559"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_a191af9c8f"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_a191af9c8f"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_e9edf64e96"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_e9edf64e96"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_e48fe331c9"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_e48fe331c9"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_2910ea79dd"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_2910ea79dd"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_f16c969be3"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_f16c969be3"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_37e9cb9a85"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_37e9cb9a85"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_5e17f9f0ad"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_5e17f9f0ad"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_3691018267"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_3691018267"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_9f279d34a6"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_9f279d34a6"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7e212e830c"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7e212e830c"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_92acd0432f"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_92acd0432f"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_2f20bd47f2"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_2f20bd47f2"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_caf1107cc5"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_caf1107cc5"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_a0b618bf14"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_a0b618bf14"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_eba42b02ee"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_eba42b02ee"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_99b8d0a9de"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_99b8d0a9de"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_dd97d3bc86"
+      - "player_southobserved_eq_true_e222921177"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_dd97d3bc86"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
+      - "player_southobserved_eq_true_e222921177"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
+  - "text": "공용홀 왼편에 엘리베이터, 정면에 남쪽 계단문, 오른편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n유라가 곁에 있다."
+    "when":
+      - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_and_player_previousscene_eq_south_player_southobserv_c9f8fc46f8"
+"actions":
+  - "use": "south_914a0e3ff4"
+    "id": "south"
+  - "use": "north_66ad7b466f"
+    "id": "north"
+  - "use": "lift_dfa7f4f90c"
+    "id": "lift"
+  - "id": "ask"
+    "text": "주변 이용객에게 다른 출구가 있는지 묻는다."
+    "when":
+      - "and_player_exitasked_eq_false_player_obs_alarm_eq_true_103f8780c4"
+      - "condition": "player_northknown_eq_true_9179a6ac8a"
+        "op": "NOT"
+    "duration": 0.5
+    "outcomes":
+      - "text": "“PC방 쪽 계단이 안 열린대요. 그쪽 말고는 저도 다른 출구를 모르겠어요.”"
+        "effects":
+          - "path": "player.northKnown"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitAsked"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+        "when": []
+        "goto": "exit_info"
+  - "id": "ask_known"
+    "text": "주변 이용객에게 다른 출구가 있는지 묻는다."
+    "when":
+      - "and_player_exitasked_eq_false_player_obs_alarm_eq_true_103f8780c4"
+      - "player_northknown_eq_true_9179a6ac8a"
+    "duration": 0.5
+    "outcomes":
+      - "text": "“저도 다른 출구가 있는지는 모르겠어요.”"
+        "effects":
+          - "path": "player.northKnown"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitAsked"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+        "when": []
+        "goto": "exit_info"
+  - "use": "room_47875af6f0"
+    "id": "room"
+  - "id": "split"
+    "text": "유라에게 먼저 남쪽 출입구로 가라고 한다."
+    "when":
+      - "conditions":
+          - "player_obs_alarm_eq_true_c432fe2d3c"
+          - "player_obs_hallsmoke_eq_false_18ac1a3a28"
+          - "player_separated_eq_false_d54977b804"
+          - "condition":
+              "op": "GTE"
+              "path": "player.minute"
+              "value": 38
+            "op": "NOT"
+          - "player_southobserved_eq_false_04fbc32f0f"
+        "op": "AND"
+    "duration": 0.25
+    "outcomes":
+      - "text": "유라가 고개를 끄덕인다. “그럼 밖에서 보자.”"
+        "effects":
+          - "path": "player.jeongSeen"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "split_check"
+  - "id": "observe7"
+    "text": "노래방 복도 쪽으로 돌아가 상황을 확인한다."
+    "when":
+      - "conditions":
+          - "player_obs_alarm_eq_true_c432fe2d3c"
+          - "op": "EQ"
+            "path": "player.jeongSeen"
+            "value": false
+        "op": "AND"
+    "duration": 0.75
+    "outcomes":
+      - "text": "“저도 뭘 어떻게 해야 할지 모르겠어요.”"
+        "effects":
+          - "path": "player.jeongSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "seen7"
+  - "use": "room_smoke_9e7a838673"
+    "id": "room_smoke"

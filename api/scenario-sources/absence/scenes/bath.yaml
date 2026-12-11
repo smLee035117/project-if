@@ -1,0 +1,175 @@
+"id": "bath"
+"description": "공용홀 오른편 화장실에서 용변을 보고 손을 씻는다. 화장실에서 나와 공용홀에 선다."
+"location": "2층 · 공용홀"
+"actions":
+  - "use": "drink_4573fff529"
+    "id": "drink"
+  - "id": "back"
+    "text": "객실로 돌아간다."
+    "when":
+      - "player_errand_eq_bath_1c0bb056ec"
+    "duration": 0.25
+    "effects":
+      - "path": "player.errand"
+        "type": "SET"
+        "value": "none"
+    "outcomes":
+      - "text": "9번 방으로 돌아온다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "text": "9번 방으로 돌아온다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+        "goto": "normal_exit"
+      - "text": "9번 방으로 돌아온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+        "goto": "normal_exit"
+      - "text": "9번 방으로 돌아온다."
+        "effects": []
+        "when":
+          - "or_and_not_not_and_not_not_d38b32f8a9"
+        "goto": "sing_loop"
+      - "text": "9번 방으로 돌아온다."
+        "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_and_416cee4067"
+        "goto": "room_return"
+  - "id": "skip"
+    "text": "음료는 나중에 사고 객실로 돌아간다."
+    "when":
+      - "and_player_errand_eq_both_player_drank_eq_false_5cfad1230a"
+    "duration": 0.25
+    "effects":
+      - "path": "player.errand"
+        "type": "SET"
+        "value": "none"
+    "outcomes":
+      - "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+        "goto": "normal_exit"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+        "goto": "normal_exit"
+      - "effects": []
+        "when":
+          - "or_and_not_not_and_not_not_d38b32f8a9"
+        "goto": "sing_loop"
+      - "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_and_416cee4067"
+        "goto": "room_return"
+  - "id": "check"
+    "text": "공용홀을 잠깐 둘러본다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.postBathChecked"
+            "value": false
+          - "op": "EQ"
+            "path": "player.hallChecked"
+            "value": false
+        "op": "AND"
+    "duration": 0.25
+    "effects":
+      - "path": "player.postBathChecked"
+        "type": "SET"
+        "value": true
+      - "path": "player.hallChecked"
+        "type": "SET"
+        "value": true
+      - "path": "player.surveyed"
+        "type": "SET"
+        "value": true
+      - "path": "player.bathDone"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "post_bath_check"

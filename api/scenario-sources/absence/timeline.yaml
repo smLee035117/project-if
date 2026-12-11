@@ -1,0 +1,136 @@
+- "atMinute": 24
+  "description": "1층 카페 발화"
+  "effects":
+    - "path": "world.ignited"
+      "type": "SET"
+      "value": true
+  "eventId": "ignited"
+  "when": []
+- "atMinute": 27
+  "description": "외부에서 선행 119 신고"
+  "effects":
+    - "path": "world.initialReport"
+      "type": "SET"
+      "value": true
+  "eventId": "initialReport"
+  "when": []
+- "atMinute": 29
+  "description": "전해 들은 소문이 2층 공용홀에 도달"
+  "effects":
+    - "path": "world.rumorAvailable"
+      "type": "SET"
+      "value": true
+  "eventId": "rumorAvailable"
+  "when": []
+- "atMinute": 31.5
+  "description": "PC방 약속 방문객이 독립적으로 직접 목격한 내용을 전함"
+  "effects":
+    - "path": "world.visitor"
+      "type": "SET"
+      "value": true
+  "eventId": "visitor"
+  "when": []
+- "atMinute": 31.5
+  "description": "건물 밖에서 카페 화재를 관찰할 수 있는 가상 시점 (잠정)"
+  "effects":
+    - "path": "world.fireVisible"
+      "type": "SET"
+      "value": true
+  "eventId": "fireVisible"
+  "when": []
+- "atMinute": 32
+  "description": "일부 이용객 이동 시작"
+  "effects":
+    - "path": "world.movement"
+      "type": "SET"
+      "value": true
+  "eventId": "movement"
+  "when": []
+- "atMinute": 34
+  "description": "소방대 현장 도착"
+  "effects":
+    - "path": "world.fireArrival"
+      "type": "SET"
+      "value": true
+  "eventId": "fireArrival"
+  "when": []
+- "atMinute": 37
+  "description": "화재경보 및 영상음향 차단 동시 발생"
+  "effects":
+    - "path": "world.alarm"
+      "type": "SET"
+      "value": true
+  "eventId": "alarm"
+  "when": []
+  "narration":
+    "text": "경보음이 들리기 시작한다."
+    "when":
+      - "path": "player.location"
+        "op": "EQ"
+        "value": "2층 · 공용홀"
+- "atMinute": 37
+  "description": "화재 신호 연동으로 일반 엘리베이터 운행 중단 (가상 건물의 잠정 설정)"
+  "effects":
+    - "path": "world.liftStopped"
+      "type": "SET"
+      "value": true
+  "eventId": "liftStopped"
+  "when": []
+- "atMinute": 38.5
+  "description": "다른 연락을 통해 직원이 화재 사실 확인"
+  "effects":
+    - "path": "world.staffConfirmed"
+      "type": "SET"
+      "value": true
+  "eventId": "staffConfirmed"
+  "when": []
+- "atMinute": 39
+  "description": "남쪽 계단 통행이 안전하지 않은 상태"
+  "effects":
+    - "path": "world.southBlocked"
+      "type": "SET"
+      "value": true
+  "eventId": "southBlocked"
+  "when": []
+- "atMinute": 40.5
+  "description": "2층 공용홀에 일부 연기 유입 (시야 및 이동 가능)"
+  "effects":
+    - "path": "world.hallSmoke"
+      "type": "SET"
+      "value": true
+  "eventId": "hallSmoke"
+  "when": []
+- "atMinute": 44
+  "description": "소방대 객실 수색 진행"
+  "effects":
+    - "path": "world.rescueSearch"
+      "type": "SET"
+      "value": true
+  "eventId": "rescueSearch"
+  "when": []
+- "atMinute": 42
+  "description": "직원도 카운터에서 대피한다 (잠정)"
+  "effects":
+    - "path": "world.staffEvacuated"
+      "type": "SET"
+      "value": true
+  "eventId": "staffEvacuated"
+  "when": []
+- "atMinute": 30
+  "description": "이용시간 종료"
+  "effects":
+    - "path": "player.expired"
+      "type": "SET"
+      "value": true
+  "eventId": "expiry_30"
+  "when":
+    - "player_service_eq_false_725de15ee9"
+- "atMinute": 60
+  "description": "이용시간 종료"
+  "effects":
+    - "path": "player.expired"
+      "type": "SET"
+      "value": true
+  "eventId": "expiry_60"
+  "when":
+    - "player_service_eq_true_850cc1b865"

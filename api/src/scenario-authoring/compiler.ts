@@ -24,8 +24,13 @@ class Definitions {
     private readonly conditions = new Map<string, SourceNode>();
     private readonly actions = new Map<string, SourceNode>();
 
-    constructor(private readonly predicates: ReadonlyMap<string, SourceNode>, private readonly shared: ReadonlyMap<string, SourceNode>) {
+    constructor(
+        private readonly predicates: ReadonlyMap<string, SourceNode>,
+        private readonly shared: ReadonlyMap<string, SourceNode>,
+        private readonly outcomeSets: ReadonlyMap<string, SourceNode>,
+    ) {
         for (const [name, node] of predicates) this.resolveCondition(name, node, []);
+        for (const [, node] of outcomeSets) for (const outcome of items(node)) this.outcome(outcome, []);
         for (const [name, node] of shared) this.actions.set(name, this.action(node, name));
     }
 
@@ -124,9 +129,16 @@ class Definitions {
         if (!value.has('id') && templateName !== undefined) value.set('id', { ...node, value: templateName });
         this.conditionsAt(value, 'when', node);
         this.duration(value, node);
-        const commonEffects = this.effects(value.get('effects') ?? { ...node, value: [] });
+        const actionEffects = value.get('effects');
+        const commonEffects = this.effects(actionEffects ?? { ...node, value: [] });
         value.delete('effects');
-        const outcomes = required(value, 'outcomes', node);
+        let outcomes = required(value, 'outcomes', node);
+        if (typeof outcomes.value === 'string') {
+            const name = outcomes.value;
+            if (actionEffects) fail(actionEffects, 'OUTCOME_REFERENCE', '공통 결과 목록은 행동 수준의 효과와 함께 사용할 수 없습니다.');
+            const definition = this.outcomeSets.get(name) ?? fail(outcomes, 'OUTCOME_REFERENCE', `정의되지 않은 공통 결과 ${name}`);
+            outcomes = useDefinition(definition, outcomes, { kind: 'outcomes', name, definition: definition.location });
+        }
         value.set('outcomes', { ...outcomes, value: items(outcomes).map((outcome) => this.outcome(outcome, commonEffects)) });
         return { ...node, value };
     }
@@ -198,15 +210,16 @@ class Definitions {
     }
 
     unused(usages: Iterable<readonly SourceReference[]>): AuthoringDiagnostic[] {
-        const used = { condition: new Set<string>(), action: new Set<string>() };
+        const used = { condition: new Set<string>(), action: new Set<string>(), outcomes: new Set<string>() };
         for (const references of new Set(usages)) {
             for (const { kind, name } of references) used[kind].add(name);
         }
         const diagnostics: AuthoringDiagnostic[] = [];
-        for (const [kind, definitions] of [['condition', this.predicates], ['action', this.shared]] as const) {
+        for (const [kind, definitions, label] of [['condition', this.predicates, '조건'], ['action', this.shared, '공통 행동'],
+            ['outcomes', this.outcomeSets, '공통 결과']] as const) {
             for (const [name, definition] of definitions) {
                 if (!used[kind].has(name)) diagnostics.push({ code: 'UNUSED_DEFINITION', status: 'notice',
-                    message: `사용되지 않는 ${kind === 'condition' ? '조건' : '공통 행동'} ${name}`, location: definition.location });
+                    message: `사용되지 않는 ${label} ${name}`, location: definition.location });
             }
         }
         return diagnostics;
@@ -243,7 +256,7 @@ export async function compileScenario(manifestPath: string): Promise<CompiledSce
     if (format.value !== 'scenario-v2' && !lossless) fail(format, 'SOURCE_FORMAT', 'format은 scenario-v2 또는 scenario-v2-lossless여야 합니다.');
     const header = fields(manifest, lossless ? ['format', 'runtime', 'files'] : ['format', 'scenarioId', 'version', 'title', 'initialSceneId', 'files', 'autoTrack']);
     const includes = required(header, 'files', manifest);
-    const fileFields = fields(includes, ['state', 'scenes', 'endings', 'timeline', 'timeEvents', ...(lossless ? [] : ['conditions', 'sharedActions'])]);
+    const fileFields = fields(includes, ['state', 'scenes', 'endings', 'timeline', 'timeEvents', ...(lossless ? [] : ['conditions', 'sharedActions', 'outcomeSets'])]);
 
     async function include(reference: SourceNode): Promise<SourceNode> {
         const name = string(reference);
@@ -265,7 +278,7 @@ export async function compileScenario(manifestPath: string): Promise<CompiledSce
         return reference ? fields(await include(reference)) : new Map();
     }
 
-    const symbols = lossless ? undefined : new Definitions(await definitions('conditions'), await definitions('sharedActions'));
+    const symbols = lossless ? undefined : new Definitions(await definitions('conditions'), await definitions('sharedActions'), await definitions('outcomeSets'));
     const output = lossless ? fields(required(header, 'runtime', manifest)) : new Map<string, SourceNode>([['schemaVersion', { ...format, value: 2 }]]);
     if (lossless) {
         for (const key of ['initialState', 'scenes', 'endings', 'timeline', 'timeEvents']) {

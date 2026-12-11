@@ -1,0 +1,289 @@
+"id": "rumor"
+"description": "“불 났다던데.”\n“어디서?”\n“나도 들은 거라 모르지.”\n두 사람은 휴대전화를 보다가 이야기를 바꾼다."
+"location": "2층 · 공용홀"
+"actions":
+  - "id": "investigate"
+    "text": "무슨 상황인지 파악한다."
+    "when": []
+    "duration": 0
+    "effects":
+      - "path": "player.rumorSeen"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "player_firesource_eq_none_b67510d194"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                  - "player_locationheard_eq_true_b500ef109f"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_world_visitor_eq_true_not_c6b873f8f7"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                  - "player_locationheard_eq_true_b500ef109f"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "player_firesource_eq_none_b67510d194"
+                "op": "AND"
+            "op": "OR"
+        "goto": "info_result"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                  - "player_locationheard_eq_true_b500ef109f"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_world_visitor_eq_true_not_c6b873f8f7"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                  - "player_locationheard_eq_true_b500ef109f"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                "op": "AND"
+            "op": "OR"
+        "goto": "info_result"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_c6b873f8f7"
+              - "end_minute_gte_34_f6a936e05b"
+              - "player_locationheard_eq_false_89befb0c8f"
+            "op": "AND"
+        "goto": "info_result"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_c6b873f8f7"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+              - "player_locationheard_eq_true_b500ef109f"
+            "op": "AND"
+        "goto": "info_result"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "player_heard_eq_false_ccc36373f4"
+              - "player_firesource_eq_none_b67510d194"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+              - "condition": "player_locationheard_eq_true_b500ef109f"
+                "op": "NOT"
+            "op": "AND"
+        "goto": "info"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "player_heard_eq_false_ccc36373f4"
+              - "not_player_firesource_eq_none_0063e1c40b"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+              - "condition": "player_locationheard_eq_true_b500ef109f"
+                "op": "NOT"
+            "op": "AND"
+        "goto": "info"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_c6b873f8f7"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+              - "condition": "player_locationheard_eq_true_b500ef109f"
+                "op": "NOT"
+            "op": "AND"
+        "goto": "info"
+  - "id": "back"
+    "text": "객실로 돌아간다."
+    "when": []
+    "duration": 0.25
+    "effects":
+      - "path": "player.errand"
+        "type": "SET"
+        "value": "none"
+      - "path": "player.soloReturn"
+        "type": "SET"
+        "value": false
+    "outcomes":
+      - "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+        "goto": "normal_exit"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+        "goto": "normal_exit"
+      - "effects": []
+        "when":
+          - "or_and_not_not_and_not_not_d38b32f8a9"
+        "goto": "sing_loop"
+      - "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_and_416cee4067"
+        "goto": "room_return"
+  - "id": "bath_continue"
+    "text": "원래 가려던 화장실에 다녀온다."
+    "when":
+      - "conditions":
+          - "player_bathdone_eq_false_ba613bb7fb"
+          - "condition":
+              "op": "EQ"
+              "path": "player.errand"
+              "value": "none"
+            "op": "NOT"
+        "op": "AND"
+    "duration": 0.5
+    "effects":
+      - "path": "player.bathDone"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "용변을 보고 손을 씻은 뒤 공용홀로 나온다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "effects": []
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "bath"

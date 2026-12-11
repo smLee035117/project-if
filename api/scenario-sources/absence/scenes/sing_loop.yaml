@@ -1,0 +1,251 @@
+"id": "sing_loop"
+"location": "2층 · 9번 방"
+"fragments":
+  - "text": "유라와 다시 노래를 부를 준비를 한다. 들었던 화재 소식이 마음에 걸린다."
+    "when":
+      - "player_heard_eq_true_291b782dcd"
+      - "player_friendknows_eq_true_35ab6b4a28"
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "not_and_player_service_eq_true_player_minute_gte_30_d7be71e720"
+              - "or_not_and_player_friendknows_eq_false_4d75ca7962"
+          - "op": "AND"
+            "conditions":
+              - "player_service_eq_true_850cc1b865"
+              - "player_minute_gte_30_8cb969aeff"
+              - "or_not_and_player_friendknows_eq_false_4d75ca7962"
+  - "text": "유라와 다시 노래를 부를 준비를 한다."
+    "when":
+      - "not_and_player_heard_eq_true_player_friendknows_eq_true_1d0122b243"
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "not_and_player_service_eq_true_player_minute_gte_30_d7be71e720"
+              - "or_not_and_and_player_heard_eq_true_player_friendknows_e_eedcd58a07"
+          - "op": "AND"
+            "conditions":
+              - "player_service_eq_true_850cc1b865"
+              - "player_minute_gte_30_8cb969aeff"
+              - "or_not_and_and_player_heard_eq_true_player_friendknows_e_eedcd58a07"
+  - "text": "아까 들은 화재 이야기가 잠깐 떠오른다."
+    "when":
+      - "not_and_player_service_eq_true_player_minute_gte_30_d7be71e720"
+      - "player_heard_eq_true_291b782dcd"
+      - "player_friendknows_eq_false_beb69a565d"
+      - "or_player_friendknows_eq_true_not_and_e9333b8878"
+  - "text": "기본 이용시간은 지났다. 서비스 시간이 남아 있다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "player_minute_gte_30_8cb969aeff"
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "player_heard_eq_true_291b782dcd"
+              - "op": "OR"
+                "conditions":
+                  - "op": "AND"
+                    "conditions":
+                      - "player_friendknows_eq_true_35ab6b4a28"
+                      - "or_not_and_player_friendknows_eq_false_4d75ca7962"
+                  - "op": "AND"
+                    "conditions":
+                      - "player_friendknows_eq_false_beb69a565d"
+                      - "not_and_player_heard_eq_true_player_friendknows_eq_true_1d0122b243"
+          - "op": "AND"
+            "conditions":
+              - "not_and_player_heard_eq_true_player_friendknows_eq_false_43e837cc97"
+              - "not_and_player_heard_eq_true_player_friendknows_eq_true_1d0122b243"
+  - "text": "아까 들은 화재 이야기가 잠깐 떠오른다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "player_minute_gte_30_8cb969aeff"
+      - "player_heard_eq_true_291b782dcd"
+      - "player_friendknows_eq_false_beb69a565d"
+      - "or_player_friendknows_eq_true_not_and_e9333b8878"
+"actions":
+  - "use": "sing_until_0aa7def2cd"
+    "id": "song_until"
+    "text": "계속 노래를 부른다."
+  - "id": "end"
+    "text": "남은 시간은 포기하고 퇴실한다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_world_movement_eq_true_world_alarm_eq_true_and_wo_7926ac4611"
+        "goto": "alarm_hall"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_world_movement_eq_true_world_alarm_eq_true_2bb3f27184"
+        "goto": "alarm_hall"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_world_alarm_eq_true_39a0ce3c91"
+        "goto": "alarm_hall"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_not_world_alarm_eq_true_and_not_world_alarm_eq_tr_7e78c90da8"
+        "goto": "alarm_hall"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_world_movement_eq_true_world_alarm_eq_true_31398849ab"
+        "goto": "alarm_hall"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_movement_eq_true_world_alarm_eq_true_f04083ba6a"
+        "goto": "alarm_hall"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+        "goto": "normal_exit"
+      - "text": "마이크를 내려놓는다. 유라가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+        "goto": "normal_exit"
+  - "use": "tell_1e8b03781d"
+    "id": "tell"

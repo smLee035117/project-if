@@ -223,6 +223,37 @@ describe('텍스트 표기 보존', () => {
     });
 });
 
+describe('공통 결과 목록', () => {
+    async function useSharedExit() {
+        const copy = await copySources();
+        await edit(copy, 'manifest.yaml', (text) => text.replace('  sharedActions:', '  outcomeSets: outcomes.yaml\n  sharedActions:'));
+        await edit(copy, 'actions.yaml', (text) => text.replace(/  outcomes:[\s\S]+/, '  outcomes: common_exit\n'));
+        await writeFile(join(copy, 'outcomes.yaml'), 'common_exit:\n  - text: "유라와 밖으로 나온다."\n    end: E_LEFT\n');
+        return copy;
+    }
+
+    it('기존 인라인 결과와 같은 JSON을 만들고 공통 행동에서도 참조할 수 있다', async () => {
+        const copy = await useSharedExit();
+        const compiled = await compileScenario(join(copy, 'manifest.yaml'));
+        expect(compiled.json).toBe(await readFile(generated, 'utf8'));
+        expect(compiled.diagnostics).toEqual([]);
+    });
+
+    it('사용 위치와 공통 결과의 정의 위치를 함께 표시하고 부분 변경을 거부한다', async () => {
+        const copy = await useSharedExit();
+        await edit(copy, 'outcomes.yaml', (text) => text.replace('end: E_LEFT', 'end: E_UNKNOWN'));
+        await expect(compileScenario(join(copy, 'manifest.yaml'))).rejects.toMatchObject({ diagnostic: {
+            code: 'SCENARIO_V2', location: { file: join(copy, 'scenes', 'sing-loop.yaml') },
+            related: { file: join(copy, 'outcomes.yaml'), line: 3 },
+            context: { sceneId: 'sing_loop', actionId: 'leave', references: [
+                { kind: 'action', name: 'leave' }, { kind: 'outcomes', name: 'common_exit' },
+            ] },
+        } });
+        await edit(copy, 'actions.yaml', (text) => text.replace('  outcomes:', '  effects: []\n  outcomes:'));
+        await expect(compileScenario(join(copy, 'manifest.yaml'))).rejects.toMatchObject({ diagnostic: { code: 'OUTCOME_REFERENCE' } });
+    });
+});
+
 describe('정적 진단과 실제 경로 검증', () => {
     it('문단 누락의 모델 입력과 실제 재현 경로를 각각 보고한다', async () => {
         const copy = await copySources();

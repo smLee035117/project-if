@@ -1,0 +1,1272 @@
+"id": "solo_hall"
+"location": "2층 · 공용홀"
+"narratives":
+  - "text": "노래방 출입문을 지나 혼자 공용홀에 나온다."
+    "when":
+      - "and_not_and_not_and_36de92d5b9"
+      - "player_solowaiting_eq_false_8900cb5d00"
+  - "text": "공용홀에 서 있다."
+    "when":
+      - "and_not_and_not_and_36de92d5b9"
+      - "player_solowaiting_eq_true_8cb5b80d13"
+  - "text": "노래방 출입문을 지나 혼자 공용홀에 나온다.\n\n사람들이 공용홀을 오간다."
+    "when":
+      - "and_not_and_not_and_c92e094055"
+      - "player_solowaiting_eq_false_8900cb5d00"
+  - "text": "공용홀에 서 있다.\n\n사람들이 공용홀을 오간다."
+    "when":
+      - "and_not_and_not_and_c92e094055"
+      - "player_solowaiting_eq_true_8cb5b80d13"
+  - "text": "노래방 출입문을 지나 혼자 공용홀에 나온다.\n\nPC방 앞에서 아래층 카페에 불이 났다는 이야기가 들린다."
+    "when":
+      - "and_not_and_player_minute_gte_34_f4643f8b8d"
+      - "player_solowaiting_eq_false_8900cb5d00"
+  - "text": "공용홀에 서 있다.\n\nPC방 앞에서 아래층 카페에 불이 났다는 이야기가 들린다."
+    "when":
+      - "and_not_and_player_minute_gte_34_f4643f8b8d"
+      - "player_solowaiting_eq_true_8cb5b80d13"
+  - "text": "노래방 출입문을 지나 혼자 공용홀에 나온다.\n\nPC방 앞에서 아래층 카페에 불이 났다는 이야기가 들린다.\n\n사람들이 공용홀을 오간다."
+    "when":
+      - "and_not_and_player_minute_gte_34_c9e225d29e"
+      - "player_solowaiting_eq_false_8900cb5d00"
+  - "text": "공용홀에 서 있다.\n\nPC방 앞에서 아래층 카페에 불이 났다는 이야기가 들린다.\n\n사람들이 공용홀을 오간다."
+    "when":
+      - "and_not_and_player_minute_gte_34_c9e225d29e"
+      - "player_solowaiting_eq_true_8cb5b80d13"
+  - "text": "노래방 출입문을 지나 혼자 공용홀에 나온다.\n\n남쪽 계단에서 올라온 사람이 마주치는 사람들에게 말한다. “지금 아래에 불 났어요!” 그러고는 PC방에 있는 친구에게도 알리러 간다."
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_6ccbd13b98"
+      - "player_witnessarrivalseen_eq_false_468249e935"
+      - "player_solowaiting_eq_false_8900cb5d00"
+  - "text": "공용홀에 서 있다.\n\n남쪽 계단에서 올라온 사람이 마주치는 사람들에게 말한다. “지금 아래에 불 났어요!” 그러고는 PC방에 있는 친구에게도 알리러 간다."
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_6ccbd13b98"
+      - "player_witnessarrivalseen_eq_false_468249e935"
+      - "player_solowaiting_eq_true_8cb5b80d13"
+  - "text": "노래방 출입문을 지나 혼자 공용홀에 나온다.\n\n아까 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다."
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_6ccbd13b98"
+      - "player_witnessarrivalseen_eq_true_a71ece8f25"
+      - "player_solowaiting_eq_false_8900cb5d00"
+  - "text": "공용홀에 서 있다.\n\n아까 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다."
+    "when":
+      - "and_world_visitor_eq_true_not_player_minute_gte_34_6ccbd13b98"
+      - "player_witnessarrivalseen_eq_true_a71ece8f25"
+      - "player_solowaiting_eq_true_8cb5b80d13"
+"actions":
+  - "id": "witness"
+    "text": "남쪽 계단에서 올라온 사람에게 무슨 일인지 묻는다."
+    "when":
+      - "and_player_obs_visitor_eq_true_not_player_minute_gte_34_4880f24630"
+    "duration": 0.25
+    "effects":
+      - "path": "player.witnessAsked"
+        "type": "SET"
+        "value": true
+      - "path": "player.heard"
+        "type": "SET"
+        "value": true
+      - "path": "player.locationHeard"
+        "type": "SET"
+        "value": true
+      - "path": "player.fireSource"
+        "type": "SET"
+        "value": "witness"
+    "outcomes":
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_movement_eq_true_world_alarm_eq_true_cfefa9aa44"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_world_movement_eq_true_world_alarm_eq_true_cfefa9aa44"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_not_world_movement_eq_true_world_alarm_eq_true_c7eb652cae"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_world_movement_eq_true_world_alarm_eq_true_c7eb652cae"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”"
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”"
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“1층 카페에 불 났어요. 친구 만나러 왔다가 봤어요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+  - "id": "ask"
+    "text": "주변 이용객에게 무슨 일인지 물어본다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.soloPeopleAsked"
+            "value": false
+          - "player_locationheard_eq_false_89befb0c8f"
+        "op": "AND"
+    "duration": 0.5
+    "effects":
+      - "path": "player.soloPeopleAsked"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_world_movement_eq_true_fb5160373f"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_world_movement_eq_true_fb5160373f"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_not_world_movement_eq_true_0d4bf3d1e0"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_not_world_movement_eq_true_0d4bf3d1e0"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_world_movement_eq_true_c864e57a16"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_world_movement_eq_true_c864e57a16"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_world_movement_eq_true_c3bc13ce4d"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_world_movement_eq_true_c3bc13ce4d"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_not_world_movement_eq_true_9953342d50"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_not_world_movement_eq_true_9953342d50"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_not_world_movement_eq_true_9f41905a34"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_false_not_world_movement_eq_true_9f41905a34"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_true_world_movement_eq_true_5f4acb8318"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_world_visitor_eq_true_world_movement_eq_true_5f4acb8318"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_true_not_world_movement_eq_true_1969534c5c"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_world_visitor_eq_true_not_world_movement_eq_true_1969534c5c"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_true_world_movement_eq_true_bd47a7cf46"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_true_world_movement_eq_true_bd47a7cf46"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_true_not_world_movement_eq_true_37520c2177"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "“아래층 카페에 불이 났다고 하던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_world_visitor_eq_true_not_world_movement_eq_true_37520c2177"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+  - "id": "back"
+    "text": "객실로 돌아가 유라와 이야기한다."
+    "when": []
+    "duration": 0.25
+    "effects":
+      - "path": "player.soloReturn"
+        "type": "SET"
+        "value": false
+    "outcomes":
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "alarm_room"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "alarm_room"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다."
+        "effects":
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_return"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다."
+        "effects": []
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_return"
+  - "use": "notify_18cb93b889"
+    "id": "notify"
+  - "id": "wait_until"
+    "text": "공용홀에서 조금 더 상황을 지켜본다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "op": "OR"
+        "conditions":
+          - "or_player_minute_eq_27_5_player_minute_eq_27_75_ed3091cc92"
+          - "or_player_minute_eq_29_player_minute_eq_29_25_2e23f203cd"
+    "duration":
+      "until":
+        - "minute": 29
+          "when":
+            - "player_service_eq_true_850cc1b865"
+            - "or_player_minute_eq_27_5_player_minute_eq_27_75_ed3091cc92"
+        - "minute": 31.5
+          "when":
+            - "player_service_eq_true_850cc1b865"
+            - "or_player_minute_eq_29_player_minute_eq_29_25_2e23f203cd"
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+  - "id": "wait_until_from_31_5"
+    "text": "공용홀에서 조금 더 상황을 지켜본다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "or_player_minute_eq_31_5_player_minute_eq_31_75_8ea9d98428"
+    "duration":
+      "until":
+        - "minute": 32
+          "when":
+            - "player_service_eq_true_850cc1b865"
+            - "or_player_minute_eq_31_5_player_minute_eq_31_75_8ea9d98428"
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+  - "id": "wait_until_from_32"
+    "text": "공용홀에서 조금 더 상황을 지켜본다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "or_player_minute_eq_32_player_minute_eq_32_25_bf6514539d"
+    "duration":
+      "until":
+        - "minute": 34
+          "when":
+            - "player_service_eq_true_850cc1b865"
+            - "or_player_minute_eq_32_player_minute_eq_32_25_bf6514539d"
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_alarm"
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_alarm"
+      - "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_false_89befb0c8f"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_false_89befb0c8f"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "건물 밖에서 사이렌 소리가 들린다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_true_b500ef109f"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "건물 밖에서 사이렌 소리가 들린다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_true_b500ef109f"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+  - "id": "wait_until_from_34"
+    "text": "공용홀에서 조금 더 상황을 지켜본다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "or_player_minute_eq_34_player_minute_eq_34_25_3cba845222"
+    "duration":
+      "until":
+        - "minute": 37
+          "when":
+            - "player_service_eq_true_850cc1b865"
+            - "or_player_minute_eq_34_player_minute_eq_34_25_3cba845222"
+    "outcomes":
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "narrateEvents":
+          - "alarm"
+        "goto": "solo_alarm"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": false
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "narrateEvents":
+          - "alarm"
+        "goto": "solo_alarm"
+      - "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_false_89befb0c8f"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_false_89befb0c8f"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.witnessArrivalSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_true_b500ef109f"
+          - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+        "goto": "solo_hall"
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.soloWaiting"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_false_b466a894a5"
+          - "player_locationheard_eq_true_b500ef109f"
+          - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+        "goto": "solo_hall"

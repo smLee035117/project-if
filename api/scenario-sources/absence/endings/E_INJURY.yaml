@@ -1,0 +1,26 @@
+"description": "구급대원의 처치를 받는다. 기침이 가라앉지 않는다. 지금은 치료와 상태 확인이 필요하다."
+"id": "E_INJURY"
+"requirements": []
+"state": "CLEARED"
+"title": "새벽의 구급차"
+"fragments":
+  - "text": "구급대원의 처치를 받는다. 기침이 가라앉지 않는다. 지금은 치료와 상태 확인이 필요하다."
+    "when": []
+  - "text": "유라도 구급대원의 도움을 받는다. 서로의 상태를 확인한다."
+    "when":
+      - "player_separated_eq_false_d54977b804"
+  - "text": "유라의 위치와 상태를 아직 확인하지 못했다. 대원에게 떨어진 상황을 알린다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "op": "OR"
+        "conditions":
+          - "player_yuracontact_eq_false_a50f570fc0"
+          - "op": "AND"
+            "conditions":
+              - "player_yuracontact_eq_true_7d0b45d1bd"
+              - "player_yuraoutside_eq_false_f9510938c5"
+  - "text": "밖으로 나온 유라의 연락이 떠오른다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"

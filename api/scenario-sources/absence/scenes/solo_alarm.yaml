@@ -1,0 +1,142 @@
+"id": "solo_alarm"
+"description": "경보음이 멈추지 않는다. 유라는 아직 9번 방에 있다."
+"location": "2층 · 공용홀"
+"actions":
+  - "id": "back"
+    "text": "노래방으로 돌아가 유라와 함께 나온다."
+    "when": []
+    "duration": 0.5
+    "effects":
+      - "path": "player.soloReturn"
+        "type": "SET"
+        "value": false
+      - "path": "player.errand"
+        "type": "SET"
+        "value": "none"
+      - "path": "player.knowsAlarm"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다. 유라가 꺼진 반주기 앞에서 일어나 나를 따라 나온다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_or_or_and_or_not_2b8279249b"
+        "goto": "alarm_hall"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다. 유라가 꺼진 반주기 앞에서 일어나 나를 따라 나온다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
+        "goto": "alarm_hall"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아간다. 유라가 꺼진 반주기 앞에서 일어나 나를 따라 나온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_or_not_and_067ca7d37e"
+        "goto": "alarm_hall"
+  - "id": "call"
+    "text": "유라에게 전화해 객실에서 만나자고 말하고 돌아간다."
+    "when": []
+    "duration": 0.75
+    "effects":
+      - "path": "player.soloReturn"
+        "type": "SET"
+        "value": false
+      - "path": "player.errand"
+        "type": "SET"
+        "value": "none"
+      - "path": "player.knowsAlarm"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "유라가 전화를 받는다. “너 어디야? 기계가 꺼졌어.” 9번 방 앞에서 만나 함께 카운터 쪽으로 나온다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_or_or_and_or_not_2b8279249b"
+        "goto": "alarm_hall"
+      - "text": "유라가 전화를 받는다. “너 어디야? 기계가 꺼졌어.” 9번 방 앞에서 만나 함께 카운터 쪽으로 나온다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
+        "goto": "alarm_hall"
+      - "text": "유라가 전화를 받는다. “너 어디야? 기계가 꺼졌어.” 9번 방 앞에서 만나 함께 카운터 쪽으로 나온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_or_not_and_067ca7d37e"
+        "goto": "alarm_hall"

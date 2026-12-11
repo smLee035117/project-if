@@ -1,0 +1,21 @@
+"id": "normal_counter"
+"description": "직원이 공용홀 쪽을 바라보고 있다. 몇몇 손님이 무슨 일이냐고 묻는다."
+"location": "2층 · 카운터"
+"actions":
+  - "id": "ask"
+    "text": "무슨 일이 있는지 물어보고 출입구 쪽으로 향한다."
+    "when":
+      - "player_locationheard_eq_false_89befb0c8f"
+      - "not_player_heard_eq_true_032b19a4f6"
+    "duration": 0.25
+    "outcomes": "ask_counter_about_fire"
+  - "id": "ask_known"
+    "text": "직원에게 화재 위치를 확인했는지 물어보고 출입구 쪽으로 향한다."
+    "when":
+      - "player_locationheard_eq_false_89befb0c8f"
+      - "player_heard_eq_true_291b782dcd"
+    "duration": 0.25
+    "outcomes": "ask_counter_about_fire"
+  - "use": "leave_d17f5f6c9f"
+    "id": "leave"
+    "text": "일단 유라와 나간다."

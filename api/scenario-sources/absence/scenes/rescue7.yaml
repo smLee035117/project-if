@@ -1,0 +1,20 @@
+"id": "rescue7"
+"location": "2층 · 7번 방"
+"fragments":
+  - "text": "문 밖에서 분명한 목소리가 들린다. “소방대입니다. 안에 사람 있습니까?”"
+    "when":
+      - "or_and_player_separated_eq_true_player_yuraoutside_eq_fa_09152ced28"
+  - "text": "유라가 밖에 있다는 연락을 받았다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_35b0618927"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_35b0618927"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "유라가 내 옆에서 문 쪽을 바라본다."
+    "when":
+      - "and_player_separated_eq_false_not_and_b313758d1f"
+"actions":
+  - "use": "respond_ca1edbf5c2"
+    "id": "respond"

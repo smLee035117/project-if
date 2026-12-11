@@ -1,0 +1,194 @@
+"id": "seen7"
+"location": "2층 · 7번 방 앞"
+"fragments":
+  - "text": "7번 방의 손님은 문을 잡은 채 복도를 보고 있다."
+    "when": []
+  - "text": "유라가 내 쪽을 바라본다."
+    "when":
+      - "conditions":
+          - "not_player_separated_eq_true_4cc554204b"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "유라가 먼저 계단 쪽으로 갔던 것이 떠오른다."
+    "when":
+      - "conditions":
+          - "player_separated_eq_true_b6009d417c"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+"actions":
+  - "id": "warn"
+    "text": "손님에게 대피하라고 말하고 남쪽 계단 쪽으로 간다."
+    "when":
+      - "player_southobserved_eq_false_04fbc32f0f"
+    "duration": 0.25
+    "outcomes":
+      - "text": "“경보가 울렸어요. 대피하셔야 할 것 같아요.”라고 손님에게 말한다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "not_world_southblocked_eq_true_6fac3210ae"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+        "when": []
+        "goto": "south"
+  - "id": "staff"
+    "text": "직원에게 7번 방에도 사람이 있었다고 알린다."
+    "when":
+      - "op": "EQ"
+        "path": "player.obs_staffEvacuated"
+        "value": false
+    "duration": 0.5
+    "outcomes":
+      - "text": "직원에게 내가 본 방 번호를 전달한다. 남쪽 계단 쪽으로 향한다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "world_southblocked_eq_true_244110738a"
+          - "world_staffevacuated_eq_false_a85a9bca67"
+          - "player_southobserved_eq_false_04fbc32f0f"
+        "goto": "south"
+      - "text": "직원에게 내가 본 방 번호를 전달한다. 남쪽 계단 쪽으로 향한다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "world_staffevacuated_eq_false_a85a9bca67"
+          - "player_southobserved_eq_false_04fbc32f0f"
+        "goto": "south"
+      - "text": "직원에게 내가 본 방 번호를 전달한다. 공용홀로 나온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "world_staffevacuated_eq_false_a85a9bca67"
+          - "player_southobserved_eq_true_e222921177"
+        "goto": "escape_hall"
+      - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다. 남쪽 계단 쪽으로 향한다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "world_southblocked_eq_true_244110738a"
+          - "world_staffevacuated_eq_true_7ded2d2b35"
+          - "player_southobserved_eq_false_04fbc32f0f"
+        "goto": "south"
+      - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다. 남쪽 계단 쪽으로 향한다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "world_staffevacuated_eq_true_7ded2d2b35"
+          - "player_southobserved_eq_false_04fbc32f0f"
+        "goto": "south"
+      - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다. 공용홀로 나온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "world_staffevacuated_eq_true_7ded2d2b35"
+          - "player_southobserved_eq_true_e222921177"
+        "goto": "escape_hall"
+  - "id": "shelter"
+    "text": "손님에게 객실 쪽으로 돌아가자고 말한다."
+    "when":
+      - "player_southobserved_eq_true_e222921177"
+    "duration": 0.25
+    "outcomes":
+      - "text": "“계단 쪽에 연기가 올라와요. 일단 안쪽으로 가요.” 손님은 7번 방 앞에 남고, 나는 안쪽으로 물러난다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "late_hall"

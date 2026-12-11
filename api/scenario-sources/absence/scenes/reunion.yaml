@@ -1,0 +1,18 @@
+"id": "reunion"
+"description": "유라가 인도 끝에서 내 이름을 부른다. 달려와 내 팔을 붙잡는다. “야, 너 어디 있었어?”"
+"location": "건물 밖 · 안전한 곳"
+"actions":
+  - "id": "leave"
+    "text": "유라와 함께 건물에서 더 떨어진다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "effects":
+          - "path": "player.separated"
+            "type": "SET"
+            "value": false
+          - "path": "player.yuraOutside"
+            "type": "SET"
+            "value": true
+        "when": []
+        "end": "E_REUNION"

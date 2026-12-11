@@ -1,0 +1,1678 @@
+"id": "lift_lobby"
+"location": "2층 · 공용홀 왼쪽 엘리베이터 앞"
+"narratives":
+  - "text": "엘리베이터 층수 표시를 본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n공용홀 쪽으로 연기가 들어온다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n공용홀 쪽으로 연기가 들어온다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "not_world_liftstopped_eq_true_13d54af073"
+          - "world_liftstopped_eq_false_7738dca6ca"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n공용홀 쪽으로 연기가 들어온다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "not_and_world_movement_eq_true_world_hallsmoke_eq_false_4303bbefe4"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+    "when":
+      - "conditions":
+          - "world_liftstopped_eq_true_5117d8944a"
+          - "not_world_liftstopped_eq_false_3d86689765"
+          - "world_movement_eq_true_a2642abecb"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+"actions":
+  - "id": "ride"
+    "text": "엘리베이터를 타고 내려간다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.obs_liftStopped"
+            "value": false
+          - "player_heard_eq_false_ccc36373f4"
+          - "player_locationheard_eq_false_89befb0c8f"
+          - "player_seenfire_eq_false_14a58cc095"
+          - "op": "EQ"
+            "path": "player.obs_alarm"
+            "value": false
+        "op": "AND"
+    "duration": 0.75
+    "outcomes":
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_true_8bd386aae7"
+              - "world_firevisible_eq_true_7789e701de"
+              - "player_separated_eq_false_d54977b804"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_true_8bd386aae7"
+              - "world_firevisible_eq_true_7789e701de"
+              - "player_separated_eq_false_d54977b804"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_true_8bd386aae7"
+              - "world_firevisible_eq_true_7789e701de"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_true_8bd386aae7"
+              - "world_firevisible_eq_true_7789e701de"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_true_8bd386aae7"
+              - "not_world_firevisible_eq_true_7851caac56"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_true_8bd386aae7"
+              - "not_world_firevisible_eq_true_7851caac56"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_false_70be027ef2"
+              - "world_firevisible_eq_true_7789e701de"
+              - "player_separated_eq_false_d54977b804"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_false_70be027ef2"
+              - "world_firevisible_eq_true_7789e701de"
+              - "player_separated_eq_false_d54977b804"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_false_70be027ef2"
+              - "world_firevisible_eq_true_7789e701de"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_false_70be027ef2"
+              - "world_firevisible_eq_true_7789e701de"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_false_70be027ef2"
+              - "not_world_firevisible_eq_true_7851caac56"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "player_outsideobserved_eq_false_26c1217bf4"
+              - "player_friendlocation_eq_false_70be027ef2"
+              - "not_world_firevisible_eq_true_7851caac56"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "not_player_outsideobserved_eq_false_342de66e75"
+              - "world_firevisible_eq_true_7789e701de"
+              - "player_separated_eq_false_d54977b804"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "not_player_outsideobserved_eq_false_342de66e75"
+              - "world_firevisible_eq_true_7789e701de"
+              - "player_separated_eq_false_d54977b804"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "not_player_outsideobserved_eq_false_342de66e75"
+              - "world_firevisible_eq_true_7789e701de"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "not_player_outsideobserved_eq_false_342de66e75"
+              - "world_firevisible_eq_true_7789e701de"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "not_player_outsideobserved_eq_false_342de66e75"
+              - "not_world_firevisible_eq_true_7851caac56"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "world_firearrival_eq_true_58e40588e5"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "1층에서 내려 공동 출입구를 지나 건물 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "lift"
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "world_liftstopped_eq_false_7738dca6ca"
+              - "not_player_outsideobserved_eq_false_342de66e75"
+              - "not_world_firevisible_eq_true_7851caac56"
+              - "not_and_world_firevisible_eq_true_player_separated_eq_fa_918e19fc5c"
+              - "not_world_firearrival_eq_true_f726f9c8c4"
+            "op": "AND"
+        "goto": "outside"
+      - "text": "문이 열리기 전에 호출 표시가 꺼졌다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "world_liftstopped_eq_true_5117d8944a"
+        "goto": "lift_lobby"
+  - "id": "ask"
+    "text": "옆에 있는 이용객에게 무슨 일인지 물어본다."
+    "when":
+      - "and_player_liftasked_eq_false_player_obs_movement_eq_tru_d1598f6b93"
+      - "not_player_heard_eq_true_032b19a4f6"
+    "duration": 0.5
+    "outcomes":
+      - "text": "“아래층에서 불이 났다는 얘기가 있던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.liftAsked"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_player_firesource_eq_none_b36d1a9931"
+        "goto": "lift_lobby"
+      - "text": "“아래층에서 불이 났다는 얘기가 있던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.liftAsked"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_not_player_firesource_eq_none_5f61692b15"
+        "goto": "lift_lobby"
+      - "text": "“저도 잘 모르겠는데요.”"
+        "effects":
+          - "path": "player.liftAsked"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "world_movement_eq_false_fc77f122e4"
+        "goto": "lift_lobby"
+  - "id": "ask_known"
+    "text": "옆에 있는 이용객에게 엘리베이터가 오는지 물어본다."
+    "when":
+      - "and_player_liftasked_eq_false_player_obs_movement_eq_tru_d1598f6b93"
+      - "player_heard_eq_true_291b782dcd"
+    "duration": 0.5
+    "outcomes":
+      - "text": "“엘리베이터가 아직 안 오네요. 저도 기다리고 있어요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.liftAsked"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_player_firesource_eq_none_b36d1a9931"
+        "goto": "lift_lobby"
+      - "text": "“엘리베이터가 아직 안 오네요. 저도 기다리고 있어요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.liftAsked"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_not_player_firesource_eq_none_5f61692b15"
+        "goto": "lift_lobby"
+      - "text": "“엘리베이터가 아직 안 오네요. 저도 기다리고 있어요.”"
+        "effects":
+          - "path": "player.liftAsked"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.liftStopped"
+            "path": "player.obs_liftStopped"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.movement"
+            "path": "player.obs_movement"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+        "when":
+          - "world_movement_eq_false_fc77f122e4"
+        "goto": "lift_lobby"
+  - "use": "south_914a0e3ff4"
+    "id": "stairs"
+    "text": "남쪽 계단 쪽으로 간다."
+  - "use": "north_66ad7b466f"
+    "id": "north"
+  - "id": "retreat"
+    "text": "노래방 안쪽으로 물러난다."
+    "when":
+      - "op": "EQ"
+        "path": "player.obs_southBlocked"
+        "value": true
+    "duration": 0.5
+    "outcomes":
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "late_hall"

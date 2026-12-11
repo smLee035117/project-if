@@ -1,0 +1,100 @@
+"id": "alarm_hall"
+"location": "2층 · 카운터"
+"narratives":
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”"
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_dc9f69efd0"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n유라가 내 옆에서 카운터 쪽을 바라본다."
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_1afd93b947"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n직원이 통화를 마치고 소리친다. “아래층에서 불이 났대요. 환불은 나중에 연락드릴게요. 나가세요!”"
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_2773b95483"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n직원이 통화를 마치고 소리친다. “아래층에서 불이 났대요. 환불은 나중에 연락드릴게요. 나가세요!”\n\n유라가 내 옆에서 카운터 쪽을 바라본다."
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_d95f70bf80"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n직원이 사장에게 전화하며 손님들에게 아래층 카페에서 불이 났다는 얘기를 들었다고 설명한다. “시간은 나중에 확인해 드릴게요. 일단 나가세요.”"
+    "when":
+      - "and_not_and_player_stafftold_eq_true_3df6850a9d"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n직원이 사장에게 전화하며 손님들에게 아래층 카페에서 불이 났다는 얘기를 들었다고 설명한다. “시간은 나중에 확인해 드릴게요. 일단 나가세요.”\n\n유라가 내 옆에서 카운터 쪽을 바라본다."
+    "when":
+      - "and_not_and_player_stafftold_eq_true_65f3c36eb7"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n“아, 죄송합니다. 저도 이런 건 처음이라서요. 사장님한테 확인해 볼게요. 방 번호랑 남은 시간, 연락처 좀 남겨 주실 수 있을까요?”"
+    "when":
+      - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_3725f4303a"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n“아, 죄송합니다. 저도 이런 건 처음이라서요. 사장님한테 확인해 볼게요. 방 번호랑 남은 시간, 연락처 좀 남겨 주실 수 있을까요?”\n\n유라가 내 옆에서 카운터 쪽을 바라본다."
+    "when":
+      - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_7b77c51fdd"
+"actions":
+  - "id": "ask"
+    "text": "직원에게 화재경보가 울리는 이유를 물어본다."
+    "when":
+      - "and_player_stafftold_eq_false_player_obs_staffconfirmed__80d0d6e5fc"
+    "duration": 0.5
+    "effects":
+      - "path": "player.knowsAlarm"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_world_staffconfirmed_eq_true_or_and_world_staffco_19190398a3"
+        "goto": "counter_reply"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_world_staffconfirmed_eq_true_not_and_4c2ea85834"
+        "goto": "counter_reply"
+      - "effects": []
+        "when":
+          - "and_not_world_staffconfirmed_eq_true_not_and_675b5c90f6"
+        "goto": "counter_reply"
+  - "id": "refund"
+    "text": "우리 방의 남은 이용시간도 알려준다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.refundAsked"
+            "value": false
+          - "player_stafftold_eq_false_70f66ea22a"
+          - "op": "EQ"
+            "path": "player.obs_staffConfirmed"
+            "value": false
+        "op": "AND"
+    "duration": 0.75
+    "outcomes":
+      - "effects":
+          - "path": "player.refundAsked"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "counter_refund"
+  - "use": "leave_d17f5f6c9f"
+    "id": "leave"
+    "text": "유라와 함께 공용홀로 나간다."
+  - "use": "wait_4b6b4351ff"
+    "id": "wait"
+    "text": "방으로 돌아가 기다린다."

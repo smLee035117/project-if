@@ -1,0 +1,480 @@
+"id": "shelter9"
+"location": "2층 · 9번 방"
+"narratives":
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_not_player_separated_e_6dd42dbb99"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다."
+    "when":
+      - "and_not_player_separated_eq_false_not_player_separated_e_6dd42dbb99"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다."
+    "when":
+      - "and_not_player_separated_eq_false_not_player_separated_e_6dd42dbb99"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_not_player_separated_e_c6cebd0cb9"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_not_player_separated_e_c6cebd0cb9"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_not_player_separated_e_c6cebd0cb9"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 밖에 있다는 연락을 받았다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_1de4292387"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 밖으로 나갔는지는 직접 확인하지 못했다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_1de4292387"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n유라가 밖에 있다는 연락을 받았다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_1de4292387"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n유라가 밖으로 나갔는지는 직접 확인하지 못했다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_1de4292387"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n유라가 밖에 있다는 연락을 받았다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_1de4292387"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n유라가 밖으로 나갔는지는 직접 확인하지 못했다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_1de4292387"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 밖에 있다는 연락을 받았다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_99a7650d1a"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 밖으로 나갔는지는 직접 확인하지 못했다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_99a7650d1a"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n유라가 밖에 있다는 연락을 받았다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_99a7650d1a"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n유라가 밖으로 나갔는지는 직접 확인하지 못했다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_99a7650d1a"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n유라가 밖에 있다는 연락을 받았다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_99a7650d1a"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n유라가 밖으로 나갔는지는 직접 확인하지 못했다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_99a7650d1a"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 내 쪽을 살핀다."
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_017e5c1cc5"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 내 옆에 있다. “여기 있으면 되는 거야?”"
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_017e5c1cc5"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "not_player_exposed_eq_true_d74bf96de2"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n유라가 내 쪽을 살핀다."
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_017e5c1cc5"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n유라가 내 옆에 있다. “여기 있으면 되는 거야?”"
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_017e5c1cc5"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 내 쪽을 살핀다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_a36224c2a4"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "9번 방에 그대로 머문다. 문 너머에서 경보음이 들린다.\n\n유라가 내 옆에 있다. “여기 있으면 되는 거야?”\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_a36224c2a4"
+      - "player_previousscene_eq_room_delay_72a831a55b"
+      - "not_player_exposed_eq_true_d74bf96de2"
+  - "text": "문을 닫고 숨을 고른다. 목이 따갑고 기침이 난다.\n\n유라가 내 쪽을 살핀다.\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_a36224c2a4"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "9번 방으로 돌아온다. 문을 닫자 경보음이 조금 작아진다. 화면은 꺼져 있다.\n\n유라가 내 옆에 있다. “여기 있으면 되는 거야?”\n\n문 너머 복도에서는 사람들이 기침하는 소리가 들린다."
+    "when":
+      - "and_player_separated_eq_false_not_player_separated_eq_tr_a36224c2a4"
+      - "not_player_previousscene_eq_room_delay_ef19b4471c"
+      - "not_player_exposed_eq_true_d74bf96de2"
+"actions":
+  - "id": "call"
+    "text": "119에 객실 위치와 인원, 고립 상황을 알린다."
+    "when":
+      - "op": "EQ"
+        "path": "player.reported"
+        "value": false
+    "duration": 1.25
+    "effects":
+      - "path": "player.room"
+        "type": "SET"
+        "value": "9"
+      - "path": "player.reported"
+        "type": "SET"
+        "value": true
+      - "path": "player.reportComplete"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 3명과 밖으로 나가기 어려운 상황을 알린다. 유라와 함께 있다고 말한다. 목이 따갑고 기침이 난다고 말한다. 유라가 목이 따갑다고 했다는 점도 전한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 1명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__79eab39fbf"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 1명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__79eab39fbf"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 1명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_false_d1efad0263"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 1명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_false_d1efad0263"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__ff8fe245c4"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다. 통화를 마치려는 순간 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__ff8fe245c4"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_true_549e488bac"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "119에 건물 상호와 주소, 2층 코인노래방 9번 방, 현재 인원 2명과 밖으로 나가기 어려운 상황을 알린다. 유라와 떨어졌다고 말한다. 목이 따갑고 기침이 난다고 말한다. 상황요원이 위치를 전달하겠다고 한다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_true_549e488bac"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+  - "id": "friend"
+    "text": "유라의 상태를 확인한다."
+    "when":
+      - "and_player_checkedfriend_eq_false_player_separated_eq_fa_0960f38b27"
+    "duration": 0.25
+    "outcomes":
+      - "effects":
+          - "path": "player.checkedFriend"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "check9"
+  - "id": "phone"
+    "text": "유라에게 전화가 오는지 확인한다."
+    "when":
+      - "and_player_separated_eq_true_player_phonechecked_eq_fals_a4e00e3b3b"
+    "duration": 0.25
+    "outcomes":
+      - "effects":
+          - "path": "player.phoneChecked"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "missed9"
+  - "id": "door"
+    "text": "문을 닫은 채 연기가 들어오는지 확인한다."
+    "when":
+      - "op": "EQ"
+        "path": "player.roomLooked"
+        "value": false
+    "duration": 0.5
+    "effects":
+      - "path": "player.room"
+        "type": "SET"
+        "value": "9"
+      - "path": "player.roomLooked"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "문 아래쪽을 살펴보지만 문틈으로 연기가 새어 들어오는 모습은 보이지 않는다."
+        "effects": []
+        "when":
+          - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
+        "goto": "rescue9"
+      - "text": "문 아래쪽을 살펴보지만 문틈으로 연기가 새어 들어오는 모습은 보이지 않는다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
+        "goto": "wait9"
+  - "id": "wait"
+    "text": "문을 닫고 구조를 기다린다."
+    "when": []
+    "duration": 1
+    "effects":
+      - "path": "player.room"
+        "type": "SET"
+        "value": "9"
+    "outcomes":
+      - "effects": []
+        "when":
+          - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
+        "goto": "rescue9"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
+        "goto": "wait9"

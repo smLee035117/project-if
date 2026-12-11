@@ -1,0 +1,2022 @@
+"id": "south"
+"location": "2층 · 남쪽 계단 입구"
+"narratives":
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다."
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "player_separated_eq_true_b6009d417c"
+          - "player_yuraoutside_eq_false_f9510938c5"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n유라가 바로 곁에 서 있다."
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "player_separated_eq_false_d54977b804"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다."
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "world_southblocked_eq_true_244110738a"
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "world_southblocked_eq_true_244110738a"
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "player_separated_eq_true_b6009d417c"
+          - "player_yuraoutside_eq_false_f9510938c5"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n유라가 바로 곁에 서 있다."
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "world_southblocked_eq_true_244110738a"
+          - "player_separated_eq_false_d54977b804"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n유라가 바로 곁에 서 있다.\n\n유라가 아래쪽을 바라보다 말한다. “연기 때문에 안 보여.”"
+    "when":
+      - "conditions":
+          - "not_world_southblocked_eq_false_1e30bea54d"
+          - "world_southblocked_eq_true_244110738a"
+          - "player_separated_eq_false_d54977b804"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단이 아래층으로 이어진다."
+    "when":
+      - "conditions":
+          - "world_southblocked_eq_false_34ee8dfdde"
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단이 아래층으로 이어진다.\n\n유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "conditions":
+          - "world_southblocked_eq_false_34ee8dfdde"
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "player_separated_eq_true_b6009d417c"
+          - "player_yuraoutside_eq_false_f9510938c5"
+        "op": "AND"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단이 아래층으로 이어진다.\n\n유라가 바로 곁에 서 있다."
+    "when":
+      - "conditions":
+          - "world_southblocked_eq_false_34ee8dfdde"
+          - "not_world_southblocked_eq_true_6fac3210ae"
+          - "player_separated_eq_false_d54977b804"
+          - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+        "op": "AND"
+"actions":
+  - "id": "exit"
+    "text": "계단을 내려가 건물 밖으로 나간다."
+    "when":
+      - "op": "EQ"
+        "path": "player.obs_southBlocked"
+        "value": false
+    "duration": 0.75
+    "outcomes":
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_b9e769b325"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_2c93da872e"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_a2d9c611c9"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_5ff3257bb6"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_24cab4ad94"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_5c49729047"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_2fad742583"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_ea4c3742c5"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_d81e358670"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_151064f2e3"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_dc5a0535eb"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_8dc04686c2"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_ed80f26b6b"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_47a8de5987"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_b2b4620b64"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_e9539ade6c"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_f1d99192eb"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "경보음이 울리는 가운데 남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_d1d1957930"
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_b9e769b325"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_2c93da872e"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_a2d9c611c9"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_5ff3257bb6"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_24cab4ad94"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_5c49729047"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_2fad742583"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_ea4c3742c5"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_d81e358670"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_151064f2e3"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_dc5a0535eb"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_player_outsideobserved_e_8dc04686c2"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_ed80f26b6b"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_47a8de5987"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_b2b4620b64"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_e9539ade6c"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_f1d99192eb"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "남쪽 계단을 내려가 1층 공동 출입구를 지나 밖으로 나온다."
+        "effects":
+          - "path": "player.escaped"
+            "type": "SET"
+            "value": true
+          - "path": "player.exitMode"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_START"
+              "kind": "STATE"
+              "path": "player.locationHeard"
+            "path": "player.knewLocationBeforeExit"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_southblocked_eq_false_not_player_outsideobserv_d1d1957930"
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "outside"
+      - "text": "내려가려는 순간 아래쪽에서 연기가 보인다. 2층으로 되돌아와 방화문을 닫는다."
+        "effects":
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "world_southblocked_eq_true_244110738a"
+        "goto": "escape_hall"
+  - "id": "north"
+    "text": "북쪽 계단문을 확인한다."
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+    "duration": 0.5
+    "outcomes":
+      - "text": "계단문을 닫고 공용홀을 지나 반대편 계단문으로 향한다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.northKnown"
+            "type": "SET"
+            "value": true
+            "when":
+              - "player_doorreported_eq_true_8846c9d374"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+            "when":
+              - "player_doorreported_eq_true_8846c9d374"
+        "when": []
+        "goto": "north"
+  - "id": "back"
+    "text": "연기를 피해 공용홀로 되돌아간다."
+    "when":
+      - "op": "EQ"
+        "path": "player.obs_southBlocked"
+        "value": true
+    "duration": 0.5
+    "outcomes":
+      - "text": "계단문을 닫고 발길을 돌려 공용홀로 돌아간다."
+        "effects":
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "escape_hall"
+  - "id": "risk"
+    "text": "금방 내려갈 수 있다고 생각하며 계단으로 들어선다."
+    "when":
+      - "op": "EQ"
+        "path": "player.obs_southBlocked"
+        "value": true
+    "duration": 0.5
+    "outcomes":
+      - "text": "연기가 예상보다 짙다. 기침이 터지고 아래가 보이지 않는다."
+        "effects":
+          - "path": "player.exposed"
+            "type": "SET"
+            "value": true
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.exposureFrom"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+        "when": []
+        "goto": "exposure"

@@ -1,0 +1,40 @@
+"id": "room_first"
+"description": "방 안에서 외투를 벗고 자리에 앉는다. 유라가 리모컨을 들어 곡을 고른다.\n“너 먼저 부를래?”"
+"location": "2층 · 9번 방"
+"actions":
+  - "id": "sing"
+    "text": "유라가 먼저 노래를 부르게 한다."
+    "when": []
+    "duration": 27.5
+    "outcomes":
+      - "text": "유라가 먼저 마이크를 잡는다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "text": "유라가 먼저 마이크를 잡는다."
+        "effects": []
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "break"
+  - "id": "solo"
+    "text": "내가 먼저 노래를 부른다."
+    "when": []
+    "duration": 27.5
+    "outcomes":
+      - "text": "내가 먼저 마이크를 잡는다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "text": "내가 먼저 마이크를 잡는다."
+        "effects": []
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "break"

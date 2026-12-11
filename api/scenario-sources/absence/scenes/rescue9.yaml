@@ -1,0 +1,37 @@
+"id": "rescue9"
+"location": "2층 · 9번 방"
+"fragments":
+  - "text": "문 밖에서 분명한 목소리가 들린다. “소방대입니다. 안에 사람 있습니까?”"
+    "when":
+      - "or_and_player_separated_eq_true_player_yuraoutside_eq_fa_09152ced28"
+  - "text": "유라가 밖에 있다는 연락을 받았다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_35b0618927"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "유라와는 떨어져 있다. 아직 밖으로 나갔는지 확인하지 못했다."
+    "when":
+      - "and_not_player_separated_eq_false_player_separated_eq_tr_35b0618927"
+      - "not_player_yuraoutside_eq_true_a43c19bf0f"
+  - "text": "유라가 내 옆에서 문 쪽을 바라본다."
+    "when":
+      - "and_player_separated_eq_false_not_and_b313758d1f"
+"actions":
+  - "use": "respond_ca1edbf5c2"
+    "id": "respond"
+  - "id": "other"
+    "text": "7번 방 앞에서 손님을 마지막으로 본 위치와 시점을 알린다."
+    "when":
+      - "conditions":
+          - "player_jeongseen_eq_true_4b4fa1fcf2"
+          - "player_jeongtogether_eq_false_d1efad0263"
+          - "player_otherreported_eq_false_033f059cac"
+        "op": "AND"
+    "duration": 0.5
+    "outcomes":
+      - "text": "7번 방 앞에서 손님을 마지막으로 본 시점을 말하고 현재 위치는 모른다고 덧붙인다."
+        "effects":
+          - "path": "player.otherReported"
+            "type": "SET"
+            "value": true
+        "when": []
+        "end": "E_RESCUED"

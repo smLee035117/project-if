@@ -1,0 +1,104 @@
+"description": "소방대원의 안내에 따라 건물 밖으로 나온다. 구급대원이 호흡 상태를 확인한다. 방 안에서 들리던 경보음은 이제 멀리 있다."
+"id": "E_RESCUED"
+"requirements": []
+"state": "CLEARED"
+"title": "문 너머의 목소리"
+"fragments":
+  - "text": "소방대원의 안내에 따라 건물 밖으로 나온다. 구급대원이 호흡 상태를 확인한다. 방 안에서 들리던 경보음은 이제 멀리 있다."
+    "when": []
+  - "text": "유라도 곁에서 숨을 고른다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_false_d54977b804"
+  - "text": "안전한 곳에서 유라와 연락을 시도한다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+  - "text": "유라와 통화했던 기록을 확인한다. 지금 어디에 있는지 다시 확인해야 한다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_false_f9510938c5"
+  - "text": "유라가 빌린 전화로 밖에 있다고 알려 줬던 말이 떠오른다. 안전한 곳에서 다시 만날 생각이다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "7번 방 손님도 구조대의 도움을 받는다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_true_549e488bac"
+  - "text": "기침이 가라앉지 않아 구급대원에게 연기를 마셨다고 말한다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "확인했던 다른 객실의 정보는 대원에게 전달했다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_otherreported_eq_true_127ed83755"
+  - "text": "유라도 곁에서 숨을 고른다."
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "안전한 곳에서 유라와 연락을 시도한다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "유라와 통화했던 기록을 확인한다. 지금 어디에 있는지 다시 확인해야 한다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_false_f9510938c5"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "유라가 빌린 전화로 밖에 있다고 알려 줬던 말이 떠오른다. 안전한 곳에서 다시 만날 생각이다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "7번 방 손님도 구조대의 도움을 받는다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+  - "text": "확인했던 다른 객실의 정보는 대원에게 전달했다."
+    "when":
+      - "player_otherreported_eq_true_127ed83755"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "유라도 곁에서 숨을 고른다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_false_d54977b804"
+  - "text": "안전한 곳에서 유라와 연락을 시도한다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+  - "text": "유라와 통화했던 기록을 확인한다. 지금 어디에 있는지 다시 확인해야 한다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_false_f9510938c5"
+  - "text": "유라가 빌린 전화로 밖에 있다고 알려 줬던 말이 떠오른다. 안전한 곳에서 다시 만날 생각이다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "확인했던 다른 객실의 정보는 대원에게 전달했다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_otherreported_eq_true_127ed83755"

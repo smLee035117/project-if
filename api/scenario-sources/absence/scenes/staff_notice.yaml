@@ -1,0 +1,42 @@
+"id": "staff_notice"
+"location": "2층 · 카운터"
+"fragments":
+  - "text": "카운터에서 직원에게 방금 들은 내용을 전한다."
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "not_player_firesource_eq_hearsay_72be80a4f0"
+          - "not_player_firesource_eq_witness_6332c4005b"
+  - "text": "직원이 휴대전화를 집어 든다. “저희 건물 1층이요? 확인해 볼게요.”"
+    "when":
+      - "conditions":
+          - "not_player_firesource_eq_witness_6332c4005b"
+          - "not_player_firesource_eq_hearsay_72be80a4f0"
+        "op": "AND"
+  - "text": "“공용홀에서 1층 카페에 불이 났다는 이야기를 들었어요.”"
+    "when":
+      - "conditions":
+          - "not_player_firesource_eq_witness_6332c4005b"
+          - "player_firesource_eq_hearsay_4330fd10c8"
+        "op": "AND"
+  - "text": "“밖에서 올라온 분이 직접 봤대요. 1층 카페에 불이 났다고요.”"
+    "when":
+      - "conditions":
+          - "player_firesource_eq_witness_e41f83188c"
+          - "not_player_firesource_eq_hearsay_72be80a4f0"
+        "op": "AND"
+  - "text": "직원이 휴대전화를 집어 든다. “저희 건물 1층이요? 확인해 볼게요.”"
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "not_player_firesource_eq_witness_6332c4005b"
+              - "player_firesource_eq_hearsay_4330fd10c8"
+          - "op": "AND"
+            "conditions":
+              - "player_firesource_eq_witness_e41f83188c"
+              - "not_player_firesource_eq_hearsay_72be80a4f0"
+"actions":
+  - "use": "back_15fdaf4937"
+    "id": "back"

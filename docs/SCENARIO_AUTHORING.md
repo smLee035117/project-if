@@ -21,6 +21,7 @@ npm run scenario:check-pilot
 | --- | --- |
 | 조건 재사용 | 조건 파일에 이름을 붙인 뒤 `when: [regular]`로 참조한다. `AND`, `OR`, `NOT` 안에서도 이름을 참조할 수 있다. |
 | 행동 재사용 | `use: leave`로 공통 행동을 배치한다. 필요할 때 배치 위치의 `id`와 `text`만 덮어쓴다. |
+| 결과 목록 재사용 | `files.outcomeSets`에 등록한 파일에서 결과 배열에 이름을 붙인다. 각 행동의 `outcomes: ask_counter_about_fire`로 배열 전체를 사용한다. 행동 조건과 소요시간은 배치에 작성한다. |
 | 문단 조합 | 장면·엔딩의 `fragments`에 `text`와 선택적 `when`을 작성한다. 별도 간격은 `extraParagraphBreak: true`로 지정한다. |
 | 조건부 효과 | 효과에 `when`을 둔다. 행동 수준의 `effects`는 각 결과의 고유 효과 앞에 순서대로 펼친다. |
 | 소요시간 | 고정값은 `duration: 0.25`, 동적 목표는 `duration: { until: [...] }`를 사용한다. |
@@ -28,6 +29,8 @@ npm run scenario:check-pilot
 | 결과와 전이 | `text`는 결과문으로, `goto` 또는 `end`는 전이로 컴파일한다. 전이가 생략되면 `STAY`다. |
 
 조건과 효과는 엔진의 명시적 `path`·`op`·`value` 또는 값 참조 형식을 사용한다. 기존 장면과 엔딩의 `narratives`도 작성할 수 있다. 미사용 공통 행동과 이름 있는 조건은 경고한다. 모든 정의의 작성 문법과 이름 참조 및 순환을 검사하고, 상태 접근과 같은 문맥 제약은 정의가 사용된 곳에서 Validator로 검사한다. [장면 예제](../api/scenario-sources/absence-pilot/scenes/sing-loop.yaml) · [공통 행동 예제](../api/scenario-sources/absence-pilot/actions.yaml)
+
+이름 있는 결과 목록을 배치하면 결과 배열의 순서와 효과를 그대로 전개한다. 배치에 필요한 가용 조건과 소요시간을 작성할 수 있다. 결과에 적용할 효과는 공통 결과 파일에 작성한다. 컴파일러는 미사용 결과 목록을 알려 주며, 문맥 오류에는 참조와 정의 위치를 함께 표시한다. [부재중 안내 데스크 장면](../api/scenario-sources/absence/scenes/normal_counter.yaml) · [공통 결과 목록](../api/scenario-sources/absence/outcome-sets.yaml)
 
 파일럿의 일반 이용은 30분에 끝나고 추가 이용은 37분에 경보와 함께 끝난다. 두 경로 모두 북쪽 계단문으로 이어지며, 조건부 문단과 엔딩까지 실제 엔진에서 테스트한다. 공통 행동 파일에서 결과문 한 줄을 수정하면 `sing_loop`와 `north`의 두 배치에 함께 반영된다.
 

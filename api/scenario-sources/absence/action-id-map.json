@@ -1,0 +1,2130 @@
+[
+  {
+    "sceneId": "break",
+    "original": "stay_until_0_10",
+    "candidate": "stay_until",
+    "startMinute": 27.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "break",
+    "original": "stay_until_1_38",
+    "candidate": "stay_until",
+    "startMinute": 27.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_10",
+    "candidate": "sing_until",
+    "startMinute": 27.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_9",
+    "candidate": "sing_until",
+    "startMinute": 27.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_8",
+    "candidate": "sing_until",
+    "startMinute": 28,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_7",
+    "candidate": "sing_until",
+    "startMinute": 28.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_6",
+    "candidate": "sing_until",
+    "startMinute": 28.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_5",
+    "candidate": "sing_until",
+    "startMinute": 28.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_4",
+    "candidate": "sing_until",
+    "startMinute": 29,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_3",
+    "candidate": "sing_until",
+    "startMinute": 29.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_2",
+    "candidate": "sing_until",
+    "startMinute": 29.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_0_1",
+    "candidate": "sing_until",
+    "startMinute": 29.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_38",
+    "candidate": "sing_until",
+    "startMinute": 27.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_37",
+    "candidate": "sing_until",
+    "startMinute": 27.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_36",
+    "candidate": "sing_until",
+    "startMinute": 28,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_35",
+    "candidate": "sing_until",
+    "startMinute": 28.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_34",
+    "candidate": "sing_until",
+    "startMinute": 28.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_33",
+    "candidate": "sing_until",
+    "startMinute": 28.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_32",
+    "candidate": "sing_until",
+    "startMinute": 29,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_31",
+    "candidate": "sing_until",
+    "startMinute": 29.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_30",
+    "candidate": "sing_until",
+    "startMinute": 29.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_29",
+    "candidate": "sing_until",
+    "startMinute": 29.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_28",
+    "candidate": "sing_until",
+    "startMinute": 30,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_27",
+    "candidate": "sing_until",
+    "startMinute": 30.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_26",
+    "candidate": "sing_until",
+    "startMinute": 30.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_25",
+    "candidate": "sing_until",
+    "startMinute": 30.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_24",
+    "candidate": "sing_until",
+    "startMinute": 31,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_23",
+    "candidate": "sing_until",
+    "startMinute": 31.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_22",
+    "candidate": "sing_until",
+    "startMinute": 31.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_21",
+    "candidate": "sing_until",
+    "startMinute": 31.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_20",
+    "candidate": "sing_until",
+    "startMinute": 32,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_19",
+    "candidate": "sing_until",
+    "startMinute": 32.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_18",
+    "candidate": "sing_until",
+    "startMinute": 32.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_17",
+    "candidate": "sing_until",
+    "startMinute": 32.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_16",
+    "candidate": "sing_until",
+    "startMinute": 33,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_15",
+    "candidate": "sing_until",
+    "startMinute": 33.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_14",
+    "candidate": "sing_until",
+    "startMinute": 33.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_13",
+    "candidate": "sing_until",
+    "startMinute": 33.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_12",
+    "candidate": "sing_until",
+    "startMinute": 34,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_11",
+    "candidate": "sing_until",
+    "startMinute": 34.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_10",
+    "candidate": "sing_until",
+    "startMinute": 34.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_9",
+    "candidate": "sing_until",
+    "startMinute": 34.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_8",
+    "candidate": "sing_until",
+    "startMinute": 35,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_7",
+    "candidate": "sing_until",
+    "startMinute": 35.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_6",
+    "candidate": "sing_until",
+    "startMinute": 35.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_5",
+    "candidate": "sing_until",
+    "startMinute": 35.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_4",
+    "candidate": "sing_until",
+    "startMinute": 36,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_3",
+    "candidate": "sing_until",
+    "startMinute": 36.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_2",
+    "candidate": "sing_until",
+    "startMinute": 36.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "room_return",
+    "original": "sing_until_1_1",
+    "candidate": "sing_until",
+    "startMinute": 36.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_10",
+    "candidate": "sing_until",
+    "startMinute": 27.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_9",
+    "candidate": "sing_until",
+    "startMinute": 27.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_8",
+    "candidate": "sing_until",
+    "startMinute": 28,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_7",
+    "candidate": "sing_until",
+    "startMinute": 28.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_6",
+    "candidate": "sing_until",
+    "startMinute": 28.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_5",
+    "candidate": "sing_until",
+    "startMinute": 28.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_4",
+    "candidate": "sing_until",
+    "startMinute": 29,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_3",
+    "candidate": "sing_until",
+    "startMinute": 29.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_2",
+    "candidate": "sing_until",
+    "startMinute": 29.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_0_1",
+    "candidate": "sing_until",
+    "startMinute": 29.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_38",
+    "candidate": "sing_until",
+    "startMinute": 27.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_37",
+    "candidate": "sing_until",
+    "startMinute": 27.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_36",
+    "candidate": "sing_until",
+    "startMinute": 28,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_35",
+    "candidate": "sing_until",
+    "startMinute": 28.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_34",
+    "candidate": "sing_until",
+    "startMinute": 28.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_33",
+    "candidate": "sing_until",
+    "startMinute": 28.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_32",
+    "candidate": "sing_until",
+    "startMinute": 29,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_31",
+    "candidate": "sing_until",
+    "startMinute": 29.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_30",
+    "candidate": "sing_until",
+    "startMinute": 29.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_29",
+    "candidate": "sing_until",
+    "startMinute": 29.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_28",
+    "candidate": "sing_until",
+    "startMinute": 30,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_27",
+    "candidate": "sing_until",
+    "startMinute": 30.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_26",
+    "candidate": "sing_until",
+    "startMinute": 30.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_25",
+    "candidate": "sing_until",
+    "startMinute": 30.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_24",
+    "candidate": "sing_until",
+    "startMinute": 31,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_23",
+    "candidate": "sing_until",
+    "startMinute": 31.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_22",
+    "candidate": "sing_until",
+    "startMinute": 31.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_21",
+    "candidate": "sing_until",
+    "startMinute": 31.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_20",
+    "candidate": "sing_until",
+    "startMinute": 32,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_19",
+    "candidate": "sing_until",
+    "startMinute": 32.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_18",
+    "candidate": "sing_until",
+    "startMinute": 32.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_17",
+    "candidate": "sing_until",
+    "startMinute": 32.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_16",
+    "candidate": "sing_until",
+    "startMinute": 33,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_15",
+    "candidate": "sing_until",
+    "startMinute": 33.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_14",
+    "candidate": "sing_until",
+    "startMinute": 33.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_13",
+    "candidate": "sing_until",
+    "startMinute": 33.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_12",
+    "candidate": "sing_until",
+    "startMinute": 34,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_11",
+    "candidate": "sing_until",
+    "startMinute": 34.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_10",
+    "candidate": "sing_until",
+    "startMinute": 34.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_9",
+    "candidate": "sing_until",
+    "startMinute": 34.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_8",
+    "candidate": "sing_until",
+    "startMinute": 35,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_7",
+    "candidate": "sing_until",
+    "startMinute": 35.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_6",
+    "candidate": "sing_until",
+    "startMinute": 35.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_5",
+    "candidate": "sing_until",
+    "startMinute": 35.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_4",
+    "candidate": "sing_until",
+    "startMinute": 36,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_3",
+    "candidate": "sing_until",
+    "startMinute": 36.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_2",
+    "candidate": "sing_until",
+    "startMinute": 36.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "friend_tell",
+    "original": "sing_until_1_1",
+    "candidate": "sing_until",
+    "startMinute": 36.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_10",
+    "candidate": "song_until",
+    "startMinute": 27.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_9",
+    "candidate": "song_until",
+    "startMinute": 27.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_8",
+    "candidate": "song_until",
+    "startMinute": 28,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_7",
+    "candidate": "song_until",
+    "startMinute": 28.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_6",
+    "candidate": "song_until",
+    "startMinute": 28.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_5",
+    "candidate": "song_until",
+    "startMinute": 28.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_4",
+    "candidate": "song_until",
+    "startMinute": 29,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_3",
+    "candidate": "song_until",
+    "startMinute": 29.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_2",
+    "candidate": "song_until",
+    "startMinute": 29.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_0_1",
+    "candidate": "song_until",
+    "startMinute": 29.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_38",
+    "candidate": "song_until",
+    "startMinute": 27.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_37",
+    "candidate": "song_until",
+    "startMinute": 27.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_36",
+    "candidate": "song_until",
+    "startMinute": 28,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_35",
+    "candidate": "song_until",
+    "startMinute": 28.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_34",
+    "candidate": "song_until",
+    "startMinute": 28.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_33",
+    "candidate": "song_until",
+    "startMinute": 28.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_32",
+    "candidate": "song_until",
+    "startMinute": 29,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_31",
+    "candidate": "song_until",
+    "startMinute": 29.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_30",
+    "candidate": "song_until",
+    "startMinute": 29.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_29",
+    "candidate": "song_until",
+    "startMinute": 29.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_28",
+    "candidate": "song_until",
+    "startMinute": 30,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_27",
+    "candidate": "song_until",
+    "startMinute": 30.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_26",
+    "candidate": "song_until",
+    "startMinute": 30.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_25",
+    "candidate": "song_until",
+    "startMinute": 30.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_24",
+    "candidate": "song_until",
+    "startMinute": 31,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_23",
+    "candidate": "song_until",
+    "startMinute": 31.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_22",
+    "candidate": "song_until",
+    "startMinute": 31.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_21",
+    "candidate": "song_until",
+    "startMinute": 31.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_20",
+    "candidate": "song_until",
+    "startMinute": 32,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_19",
+    "candidate": "song_until",
+    "startMinute": 32.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_18",
+    "candidate": "song_until",
+    "startMinute": 32.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_17",
+    "candidate": "song_until",
+    "startMinute": 32.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_16",
+    "candidate": "song_until",
+    "startMinute": 33,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_15",
+    "candidate": "song_until",
+    "startMinute": 33.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_14",
+    "candidate": "song_until",
+    "startMinute": 33.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_13",
+    "candidate": "song_until",
+    "startMinute": 33.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_12",
+    "candidate": "song_until",
+    "startMinute": 34,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_11",
+    "candidate": "song_until",
+    "startMinute": 34.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_10",
+    "candidate": "song_until",
+    "startMinute": 34.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_9",
+    "candidate": "song_until",
+    "startMinute": 34.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_8",
+    "candidate": "song_until",
+    "startMinute": 35,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_7",
+    "candidate": "song_until",
+    "startMinute": 35.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_6",
+    "candidate": "song_until",
+    "startMinute": 35.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_5",
+    "candidate": "song_until",
+    "startMinute": 35.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_4",
+    "candidate": "song_until",
+    "startMinute": 36,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_3",
+    "candidate": "song_until",
+    "startMinute": 36.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_2",
+    "candidate": "song_until",
+    "startMinute": 36.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "sing_loop",
+    "original": "song_until_1_1",
+    "candidate": "song_until",
+    "startMinute": 36.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_5",
+    "candidate": "call",
+    "startMinute": 42.75,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_6",
+    "candidate": "call",
+    "startMinute": 42.5,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_7",
+    "candidate": "call",
+    "startMinute": 42.25,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_8",
+    "candidate": "call",
+    "startMinute": 42,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_9",
+    "candidate": "call",
+    "startMinute": 41.75,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_10",
+    "candidate": "call",
+    "startMinute": 41.5,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_11",
+    "candidate": "call",
+    "startMinute": 41.25,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_12",
+    "candidate": "call",
+    "startMinute": 41,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_13",
+    "candidate": "call",
+    "startMinute": 40.75,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_14",
+    "candidate": "call",
+    "startMinute": 40.5,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_15",
+    "candidate": "call",
+    "startMinute": 40.25,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "call_16",
+    "candidate": "call",
+    "startMinute": 40,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_5",
+    "candidate": "shout",
+    "startMinute": 42.75,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_6",
+    "candidate": "shout",
+    "startMinute": 42.5,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_7",
+    "candidate": "shout",
+    "startMinute": 42.25,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_8",
+    "candidate": "shout",
+    "startMinute": 42,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_9",
+    "candidate": "shout",
+    "startMinute": 41.75,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_10",
+    "candidate": "shout",
+    "startMinute": 41.5,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_11",
+    "candidate": "shout",
+    "startMinute": 41.25,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_12",
+    "candidate": "shout",
+    "startMinute": 41,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_13",
+    "candidate": "shout",
+    "startMinute": 40.75,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_14",
+    "candidate": "shout",
+    "startMinute": 40.5,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_15",
+    "candidate": "shout",
+    "startMinute": 40.25,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "injury",
+    "original": "shout_16",
+    "candidate": "shout",
+    "startMinute": 40,
+    "targetMinute": 44
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_10",
+    "candidate": "stay_until",
+    "startMinute": 27.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_9",
+    "candidate": "stay_until",
+    "startMinute": 27.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_8",
+    "candidate": "stay_until",
+    "startMinute": 28,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_7",
+    "candidate": "stay_until",
+    "startMinute": 28.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_6",
+    "candidate": "stay_until",
+    "startMinute": 28.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_5",
+    "candidate": "stay_until",
+    "startMinute": 28.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_4",
+    "candidate": "stay_until",
+    "startMinute": 29,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_3",
+    "candidate": "stay_until",
+    "startMinute": 29.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_2",
+    "candidate": "stay_until",
+    "startMinute": 29.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_0_1",
+    "candidate": "stay_until",
+    "startMinute": 29.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_38",
+    "candidate": "stay_until",
+    "startMinute": 27.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_37",
+    "candidate": "stay_until",
+    "startMinute": 27.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_36",
+    "candidate": "stay_until",
+    "startMinute": 28,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_35",
+    "candidate": "stay_until",
+    "startMinute": 28.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_34",
+    "candidate": "stay_until",
+    "startMinute": 28.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_33",
+    "candidate": "stay_until",
+    "startMinute": 28.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_32",
+    "candidate": "stay_until",
+    "startMinute": 29,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_31",
+    "candidate": "stay_until",
+    "startMinute": 29.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_30",
+    "candidate": "stay_until",
+    "startMinute": 29.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_29",
+    "candidate": "stay_until",
+    "startMinute": 29.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_28",
+    "candidate": "stay_until",
+    "startMinute": 30,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_27",
+    "candidate": "stay_until",
+    "startMinute": 30.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_26",
+    "candidate": "stay_until",
+    "startMinute": 30.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_25",
+    "candidate": "stay_until",
+    "startMinute": 30.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_24",
+    "candidate": "stay_until",
+    "startMinute": 31,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_23",
+    "candidate": "stay_until",
+    "startMinute": 31.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_22",
+    "candidate": "stay_until",
+    "startMinute": 31.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_21",
+    "candidate": "stay_until",
+    "startMinute": 31.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_20",
+    "candidate": "stay_until",
+    "startMinute": 32,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_19",
+    "candidate": "stay_until",
+    "startMinute": 32.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_18",
+    "candidate": "stay_until",
+    "startMinute": 32.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_17",
+    "candidate": "stay_until",
+    "startMinute": 32.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_16",
+    "candidate": "stay_until",
+    "startMinute": 33,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_15",
+    "candidate": "stay_until",
+    "startMinute": 33.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_14",
+    "candidate": "stay_until",
+    "startMinute": 33.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_13",
+    "candidate": "stay_until",
+    "startMinute": 33.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_12",
+    "candidate": "stay_until",
+    "startMinute": 34,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_11",
+    "candidate": "stay_until",
+    "startMinute": 34.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_10",
+    "candidate": "stay_until",
+    "startMinute": 34.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_9",
+    "candidate": "stay_until",
+    "startMinute": 34.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_8",
+    "candidate": "stay_until",
+    "startMinute": 35,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_7",
+    "candidate": "stay_until",
+    "startMinute": 35.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_6",
+    "candidate": "stay_until",
+    "startMinute": 35.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_5",
+    "candidate": "stay_until",
+    "startMinute": 35.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_4",
+    "candidate": "stay_until",
+    "startMinute": 36,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_3",
+    "candidate": "stay_until",
+    "startMinute": 36.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_2",
+    "candidate": "stay_until",
+    "startMinute": 36.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "extra_leave_talk",
+    "original": "stay_until_1_1",
+    "candidate": "stay_until",
+    "startMinute": 36.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_110",
+    "candidate": "wait_until",
+    "startMinute": 27.5,
+    "targetMinute": 29
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_111",
+    "candidate": "wait_until",
+    "startMinute": 27.75,
+    "targetMinute": 29
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_112",
+    "candidate": "wait_until",
+    "startMinute": 28,
+    "targetMinute": 29
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_113",
+    "candidate": "wait_until",
+    "startMinute": 28.25,
+    "targetMinute": 29
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_114",
+    "candidate": "wait_until",
+    "startMinute": 28.5,
+    "targetMinute": 29
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_115",
+    "candidate": "wait_until",
+    "startMinute": 28.75,
+    "targetMinute": 29
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_116",
+    "candidate": "wait_until",
+    "startMinute": 29,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_117",
+    "candidate": "wait_until",
+    "startMinute": 29.25,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_118",
+    "candidate": "wait_until",
+    "startMinute": 29.5,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_119",
+    "candidate": "wait_until",
+    "startMinute": 29.75,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_120",
+    "candidate": "wait_until",
+    "startMinute": 30,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_121",
+    "candidate": "wait_until",
+    "startMinute": 30.25,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_122",
+    "candidate": "wait_until",
+    "startMinute": 30.5,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_123",
+    "candidate": "wait_until",
+    "startMinute": 30.75,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_124",
+    "candidate": "wait_until",
+    "startMinute": 31,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_125",
+    "candidate": "wait_until",
+    "startMinute": 31.25,
+    "targetMinute": 31.5
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_126",
+    "candidate": "wait_until_from_31_5",
+    "startMinute": 31.5,
+    "targetMinute": 32
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_127",
+    "candidate": "wait_until_from_31_5",
+    "startMinute": 31.75,
+    "targetMinute": 32
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_128",
+    "candidate": "wait_until_from_32",
+    "startMinute": 32,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_129",
+    "candidate": "wait_until_from_32",
+    "startMinute": 32.25,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_130",
+    "candidate": "wait_until_from_32",
+    "startMinute": 32.5,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_131",
+    "candidate": "wait_until_from_32",
+    "startMinute": 32.75,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_132",
+    "candidate": "wait_until_from_32",
+    "startMinute": 33,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_133",
+    "candidate": "wait_until_from_32",
+    "startMinute": 33.25,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_134",
+    "candidate": "wait_until_from_32",
+    "startMinute": 33.5,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_135",
+    "candidate": "wait_until_from_32",
+    "startMinute": 33.75,
+    "targetMinute": 34
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_136",
+    "candidate": "wait_until_from_34",
+    "startMinute": 34,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_137",
+    "candidate": "wait_until_from_34",
+    "startMinute": 34.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_138",
+    "candidate": "wait_until_from_34",
+    "startMinute": 34.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_139",
+    "candidate": "wait_until_from_34",
+    "startMinute": 34.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_140",
+    "candidate": "wait_until_from_34",
+    "startMinute": 35,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_141",
+    "candidate": "wait_until_from_34",
+    "startMinute": 35.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_142",
+    "candidate": "wait_until_from_34",
+    "startMinute": 35.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_143",
+    "candidate": "wait_until_from_34",
+    "startMinute": 35.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_144",
+    "candidate": "wait_until_from_34",
+    "startMinute": 36,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_145",
+    "candidate": "wait_until_from_34",
+    "startMinute": 36.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_146",
+    "candidate": "wait_until_from_34",
+    "startMinute": 36.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_hall",
+    "original": "wait_until_147",
+    "candidate": "wait_until_from_34",
+    "startMinute": 36.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_10",
+    "candidate": "sing_until",
+    "startMinute": 27.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_9",
+    "candidate": "sing_until",
+    "startMinute": 27.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_8",
+    "candidate": "sing_until",
+    "startMinute": 28,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_7",
+    "candidate": "sing_until",
+    "startMinute": 28.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_6",
+    "candidate": "sing_until",
+    "startMinute": 28.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_5",
+    "candidate": "sing_until",
+    "startMinute": 28.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_4",
+    "candidate": "sing_until",
+    "startMinute": 29,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_3",
+    "candidate": "sing_until",
+    "startMinute": 29.25,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_2",
+    "candidate": "sing_until",
+    "startMinute": 29.5,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_0_1",
+    "candidate": "sing_until",
+    "startMinute": 29.75,
+    "targetMinute": 30
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_38",
+    "candidate": "sing_until",
+    "startMinute": 27.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_37",
+    "candidate": "sing_until",
+    "startMinute": 27.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_36",
+    "candidate": "sing_until",
+    "startMinute": 28,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_35",
+    "candidate": "sing_until",
+    "startMinute": 28.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_34",
+    "candidate": "sing_until",
+    "startMinute": 28.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_33",
+    "candidate": "sing_until",
+    "startMinute": 28.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_32",
+    "candidate": "sing_until",
+    "startMinute": 29,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_31",
+    "candidate": "sing_until",
+    "startMinute": 29.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_30",
+    "candidate": "sing_until",
+    "startMinute": 29.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_29",
+    "candidate": "sing_until",
+    "startMinute": 29.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_28",
+    "candidate": "sing_until",
+    "startMinute": 30,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_27",
+    "candidate": "sing_until",
+    "startMinute": 30.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_26",
+    "candidate": "sing_until",
+    "startMinute": 30.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_25",
+    "candidate": "sing_until",
+    "startMinute": 30.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_24",
+    "candidate": "sing_until",
+    "startMinute": 31,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_23",
+    "candidate": "sing_until",
+    "startMinute": 31.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_22",
+    "candidate": "sing_until",
+    "startMinute": 31.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_21",
+    "candidate": "sing_until",
+    "startMinute": 31.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_20",
+    "candidate": "sing_until",
+    "startMinute": 32,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_19",
+    "candidate": "sing_until",
+    "startMinute": 32.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_18",
+    "candidate": "sing_until",
+    "startMinute": 32.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_17",
+    "candidate": "sing_until",
+    "startMinute": 32.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_16",
+    "candidate": "sing_until",
+    "startMinute": 33,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_15",
+    "candidate": "sing_until",
+    "startMinute": 33.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_14",
+    "candidate": "sing_until",
+    "startMinute": 33.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_13",
+    "candidate": "sing_until",
+    "startMinute": 33.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_12",
+    "candidate": "sing_until",
+    "startMinute": 34,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_11",
+    "candidate": "sing_until",
+    "startMinute": 34.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_10",
+    "candidate": "sing_until",
+    "startMinute": 34.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_9",
+    "candidate": "sing_until",
+    "startMinute": 34.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_8",
+    "candidate": "sing_until",
+    "startMinute": 35,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_7",
+    "candidate": "sing_until",
+    "startMinute": 35.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_6",
+    "candidate": "sing_until",
+    "startMinute": 35.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_5",
+    "candidate": "sing_until",
+    "startMinute": 35.75,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_4",
+    "candidate": "sing_until",
+    "startMinute": 36,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_3",
+    "candidate": "sing_until",
+    "startMinute": 36.25,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_2",
+    "candidate": "sing_until",
+    "startMinute": 36.5,
+    "targetMinute": 37
+  },
+  {
+    "sceneId": "solo_return",
+    "original": "sing_until_1_1",
+    "candidate": "sing_until",
+    "startMinute": 36.75,
+    "targetMinute": 37
+  }
+]

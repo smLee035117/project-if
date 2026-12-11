@@ -1,0 +1,112 @@
+"id": "split_check"
+"description": "유라가 먼저 남쪽 계단으로 향한다. 나는 노래방 출입문 쪽을 돌아본다. 7번 방 앞에 손님이 서 있다."
+"location": "2층 · 공용홀"
+"actions":
+  - "id": "follow"
+    "text": "유라를 바로 뒤따른다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "계단 쪽으로 서둘러 가 유라의 뒤를 따라잡는다."
+        "effects":
+          - "path": "player.separated"
+            "type": "SET"
+            "value": false
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "not_world_southblocked_eq_true_6fac3210ae"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+        "when": []
+        "goto": "south"
+  - "id": "warn"
+    "text": "손님에게 대피하라고 말하고 뒤따른다."
+    "when": []
+    "duration": 0.5
+    "outcomes":
+      - "text": "“아래에 불 났어요. 나가셔야 해요.” 손님이 문 앞에 선다."
+        "effects":
+          - "path": "player.separated"
+            "type": "SET"
+            "value": true
+          - "path": "player.jeongSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "not_world_southblocked_eq_true_6fac3210ae"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+        "when": []
+        "goto": "south"
+  - "id": "help"
+    "text": "손님과 함께 객실 쪽으로 물러난다."
+    "when": []
+    "duration": 1
+    "outcomes":
+      - "text": "손님과 함께 안쪽으로 물러난다. 손님은 7번 방 앞에서 멈춘다. “저는 여기 있을게요.”"
+        "effects":
+          - "path": "player.separated"
+            "type": "SET"
+            "value": true
+          - "path": "player.jeongSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "late_hall"

@@ -1,0 +1,38 @@
+"id": "counter_refund"
+"location": "2층 · 카운터"
+"fragments":
+  - "text": "직원이 종이에 방 번호를 적는다. 뒤에서 다른 손님이 자기 방의 시간을 말한다."
+    "when": []
+  - "text": "유라가 옆에서 기다리고 있다."
+    "when":
+      - "player_separated_eq_false_d54977b804"
+"actions":
+  - "id": "record"
+    "text": "연락처를 남기고 나간다."
+    "when": []
+    "duration": 0.5
+    "outcomes":
+      - "effects":
+          - "path": "player.refundRecorded"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "escape_hall"
+  - "use": "leave_d17f5f6c9f"
+    "id": "stop"
+    "text": "지금은 됐다며 나간다."
+  - "use": "wait_4b6b4351ff"
+    "id": "wait"
+    "text": "객실에서 연락을 기다린다."

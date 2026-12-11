@@ -1,0 +1,60 @@
+"id": "service"
+"description": "유라와 시간제 30분을 선택한다. 카운터 뒤의 직원이 결제 화면을 가리킨다.\n“지금 서비스 이벤트 중인데, 시간제 이용하시면 30분, 곡 수로 이용하시면 10곡 제공해드립니다.”\n유라가 나를 본다. “받을까?”"
+"location": "2층 · 카운터"
+"actions":
+  - "id": "yes"
+    "text": "서비스를 받는다."
+    "when": []
+    "duration": 0
+    "effects":
+      - "path": "player.service"
+        "type": "SET"
+        "value": true
+      - "path": "player.limit"
+        "type": "SET"
+        "value": 60
+      - "path": "player.started"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "기본 30분을 결제하고 서비스 30분을 받는다. 총 60분이 설정된 것을 확인하고 9번 방으로 들어간다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "text": "기본 30분을 결제하고 서비스 30분을 받는다. 총 60분이 설정된 것을 확인하고 9번 방으로 들어간다."
+        "effects": []
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "room_first"
+  - "id": "no"
+    "text": "서비스는 받지 않는다."
+    "when": []
+    "duration": 0
+    "effects":
+      - "path": "player.service"
+        "type": "SET"
+        "value": false
+      - "path": "player.limit"
+        "type": "SET"
+        "value": 30
+      - "path": "player.started"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "기본 이용시간 30분만 결제하고 9번 방으로 들어간다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "text": "기본 이용시간 30분만 결제하고 9번 방으로 들어간다."
+        "effects": []
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "room_first"

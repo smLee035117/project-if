@@ -1,0 +1,25 @@
+"id": "door_entry"
+"description": "카운터 뒤에 직원이 있다. 방금 들은 통화 내용이 떠오른다."
+"location": "2층 · 카운터"
+"actions":
+  - "id": "tell_door"
+    "text": "직원에게 PC방 쪽 계단문이 열리지 않는다는 말을 들었다고 알린다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "직원에게 방금 들은 이야기를 전한다. 직원이 북쪽 계단문을 확인하고 ‘문 고장 — 반대편 계단 이용’이라는 안내문을 붙인다."
+        "effects":
+          - "path": "player.doorReported"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "service"
+  - "id": "leave"
+    "text": "문 이야기는 하지 않고 이용 방식을 고른다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "유라와 시간제 이용을 하기로 한다."
+        "effects": []
+        "when": []
+        "goto": "service"

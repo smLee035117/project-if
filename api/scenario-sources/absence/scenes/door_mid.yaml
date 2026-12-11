@@ -1,0 +1,94 @@
+"id": "door_mid"
+"description": "PC방에서 나온 사람이 북쪽 계단문을 몇 번 더 당긴다.\n“아, 안 열리네.”\n그 사람은 방향을 돌려 공용홀 쪽으로 걸어간다."
+"location": "2층 · 북쪽 계단문"
+"actions":
+  - "id": "report"
+    "text": "노래방 직원에게 문 고장을 알리고 화장실 쪽으로 간다."
+    "when": []
+    "duration": 0.75
+    "effects":
+      - "path": "player.doorReported"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "직원이 문을 확인하고 안내문을 붙인다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다.\n화장실로 향한다."
+        "effects":
+          - "path": "player.bathDone"
+            "type": "SET"
+            "value": true
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_f8fb3709b1"
+        "goto": "bath"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다.\n화장실로 향한다."
+        "effects": []
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_not_080af8a256"
+        "goto": "bath"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_01ec1bf42e"
+        "goto": "normal_exit"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_1048ede523"
+        "goto": "normal_exit"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects": []
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_67b81cf260"
+        "goto": "sing_loop"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects": []
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_not_78fb1a4297"
+        "goto": "room_return"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_not_world_rumoravailable_eq__1e7fc7417c"
+        "goto": "errand_hall"
+  - "use": "bath_b2491d6aeb"
+    "id": "bath"

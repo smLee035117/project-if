@@ -1,0 +1,118 @@
+"id": "room_delay"
+"location": "2층 · 9번 방"
+"narratives":
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다."
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_and_world_staffconfirmed_eq_true_world_hallsmoke_eq__0f1da23644"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n유라가 꺼진 화면과 방문 쪽을 번갈아 본다."
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "not_and_world_staffconfirmed_eq_true_world_hallsmoke_eq__0f1da23644"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n복도에서 직원이 나오라고 외치는 소리가 들린다."
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "world_staffconfirmed_eq_true_18731ed220"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n복도에서 직원이 나오라고 외치는 소리가 들린다.\n\n유라가 문 쪽을 바라본다. “밖에서 나오라고 하는 것 같은데?”"
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "world_staffconfirmed_eq_true_18731ed220"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n문 유리창 너머 복도에 연기가 보인다."
+    "when":
+      - "conditions":
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_and_world_staffconfirmed_eq_true_world_hallsmoke_eq__0f1da23644"
+          - "not_player_separated_eq_false_e670209e1a"
+        "op": "AND"
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n문 유리창 너머 복도에 연기가 보인다.\n\n유라가 유리창 쪽을 바라본다. “저거 연기 아니야?”"
+    "when":
+      - "conditions":
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_and_world_staffconfirmed_eq_true_world_hallsmoke_eq__0f1da23644"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+"actions":
+  - "use": "leave_d17f5f6c9f"
+    "id": "leave"
+    "text": "유라와 나간다."
+  - "id": "look"
+    "text": "문 유리창 너머를 확인한다."
+    "when":
+      - "op": "EQ"
+        "path": "player.roomLooked"
+        "value": false
+      - "player_obs_hallsmoke_eq_false_18ac1a3a28"
+    "duration": 0.5
+    "effects":
+      - "path": "player.lookedRoom"
+        "type": "SET"
+        "value": true
+      - "path": "player.roomLooked"
+        "type": "SET"
+        "value": true
+      - "path": "player.knowsAlarm"
+        "type": "SET"
+        "value": true
+      - "from":
+          "at": "ACTION_END"
+          "kind": "STATE"
+          "path": "world.hallSmoke"
+        "path": "player.obs_hallSmoke"
+        "type": "SET_FROM"
+    "outcomes":
+      - "text": "유리창 너머 복도에는 아직 연기가 보이지 않는다."
+        "effects": []
+        "when":
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+        "goto": "room_delay"
+      - "effects": []
+        "when":
+          - "world_hallsmoke_eq_true_99689a26c4"
+        "goto": "room_delay"
+  - "id": "wait"
+    "text": "조금 더 기다린다."
+    "when": []
+    "duration": 1
+    "outcomes":
+      - "text": "시간이 조금 더 흐른다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "room_delay"
+  - "id": "shelter"
+    "text": "문을 닫고 방 안에서 상황을 살핀다."
+    "when":
+      - "player_obs_hallsmoke_eq_true_5c39eb6cde"
+    "duration": 0.25
+    "outcomes":
+      - "effects":
+          - "path": "player.room"
+            "type": "SET"
+            "value": "9"
+          - "path": "player.jeongTogether"
+            "type": "SET"
+            "value": false
+        "when": []
+        "goto": "shelter9"

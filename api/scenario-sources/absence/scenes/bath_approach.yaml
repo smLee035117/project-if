@@ -1,0 +1,46 @@
+"id": "bath_approach"
+"location": "2층 · 공용홀"
+"fragments":
+  - "text": "노래방 출입문을 지나 공용 통로로 나온다. 화장실은 공용홀 오른편에 있다."
+    "when": []
+  - "text": "PC방에서 나온 사람이 북쪽 계단문 손잡이를 몇 번 당긴다. 덜컹거리는 소리가 난다."
+    "when":
+      - "op": "EQ"
+        "path": "player.northKnown"
+        "value": false
+"actions":
+  - "id": "door"
+    "text": "무슨 일인지 잠시 지켜본다."
+    "when":
+      - "op": "EQ"
+        "path": "player.northKnown"
+        "value": false
+    "duration": 0.25
+    "effects":
+      - "path": "player.northKnown"
+        "type": "SET"
+        "value": true
+      - "path": "player.northSeen"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "effects":
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+        "when":
+          - "not_world_alarm_eq_true_26f3706ba7"
+        "goto": "door_mid"
+  - "use": "bath_b2491d6aeb"
+    "id": "bath"

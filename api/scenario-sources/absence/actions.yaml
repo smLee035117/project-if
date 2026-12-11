@@ -1,0 +1,1358 @@
+"bath_b2491d6aeb":
+  "id": "bath"
+  "text": "화장실 쪽으로 간다."
+  "when": []
+  "duration": 0.25
+  "outcomes":
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+      "goto": "solo_alarm"
+    - "text": "화장실로 향한다."
+      "effects":
+        - "path": "player.bathDone"
+          "type": "SET"
+          "value": true
+      "when":
+        - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_f8fb3709b1"
+      "goto": "bath"
+    - "text": "화장실로 향한다."
+      "effects": []
+      "when":
+        - "or_and_not_world_rumoravailable_eq_false_and_not_not_080af8a256"
+      "goto": "bath"
+    - "text": "화장실 쪽으로 가다 객실로 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_01ec1bf42e"
+      "goto": "normal_exit"
+    - "text": "화장실 쪽으로 가다 객실로 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_1048ede523"
+      "goto": "normal_exit"
+    - "text": "화장실 쪽으로 가다 객실로 돌아온다."
+      "effects": []
+      "when":
+        - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_67b81cf260"
+      "goto": "sing_loop"
+    - "text": "객실로 돌아온다."
+      "effects": []
+      "when":
+        - "or_and_not_world_rumoravailable_eq_false_and_not_not_78fb1a4297"
+      "goto": "room_return"
+    - "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+      "when":
+        - "and_not_world_alarm_eq_true_not_world_rumoravailable_eq__1e7fc7417c"
+      "goto": "errand_hall"
+"drink_4573fff529":
+  "id": "drink"
+  "text": "노래방으로 돌아가 음료를 구매한다."
+  "when":
+    - "and_player_errand_eq_both_player_drank_eq_false_5cfad1230a"
+  "duration": 1.5
+  "effects":
+    - "path": "player.drank"
+      "type": "SET"
+      "value": true
+    - "path": "player.errand"
+      "type": "SET"
+      "value": "none"
+  "outcomes":
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+      "goto": "alarm_room"
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+      "goto": "normal_exit"
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+      "goto": "normal_exit"
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다."
+      "effects": []
+      "when":
+        - "or_and_not_not_and_not_not_d38b32f8a9"
+      "goto": "sing_loop"
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다."
+      "effects": []
+      "when":
+        - "and_not_world_alarm_eq_true_not_and_416cee4067"
+      "goto": "room_return"
+"listen_59dd266078":
+  "id": "listen"
+  "text": "조금 자세히 들어본다."
+  "when":
+    - "and_player_obs_rumoravailable_eq_true_player_rumorseen_e_bbbbf7468d"
+  "duration": 0.25
+  "effects":
+    - "path": "player.heard"
+      "type": "SET"
+      "value": true
+    - "path": "player.rumorSeen"
+      "type": "SET"
+      "value": true
+  "outcomes":
+    - "text": "발걸음을 늦춘다.\n경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.fireSource"
+          "type": "SET"
+          "value": "rumor"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_firesource_eq_none_world_alarm_eq_true_b1aebcf902"
+      "goto": "solo_alarm"
+    - "text": "발걸음을 늦춘다.\n경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_not_player_firesource_eq_none_world_alarm_eq_true_d8aeafaed8"
+      "goto": "solo_alarm"
+    - "text": "발걸음을 늦춘다."
+      "effects":
+        - "path": "player.fireSource"
+          "type": "SET"
+          "value": "rumor"
+          "when":
+            - "and_player_firesource_eq_none_not_world_alarm_eq_true_da75fd3aa8"
+      "when":
+        - "not_world_alarm_eq_true_26f3706ba7"
+      "goto": "rumor"
+"new_witness_8f7d4d4e25":
+  "id": "new_witness"
+  "text": "방금 올라온 사람에게 어디에서 불이 났는지 묻는다."
+  "when":
+    - "and_player_obs_visitor_eq_true_not_player_minute_gte_34_4880f24630"
+  "duration": 0.25
+  "effects":
+    - "path": "player.witnessAsked"
+      "type": "SET"
+      "value": true
+    - "path": "player.heard"
+      "type": "SET"
+      "value": true
+    - "path": "player.locationHeard"
+      "type": "SET"
+      "value": true
+    - "path": "player.fireSource"
+      "type": "SET"
+      "value": "witness"
+  "outcomes":
+    - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”\n경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "1층 카페 화재에 관한 정보를 들었다."
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”\n경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "1층 카페 화재에 관한 정보를 들었다."
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”"
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.visitor"
+          "path": "player.obs_visitor"
+          "type": "SET_FROM"
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "1층 카페 화재에 관한 정보를 들었다."
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "not_world_alarm_eq_true_26f3706ba7"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "info_result"
+    - "text": "“1층 카페요. 친구가 PC방에 있어서 올라왔는데, 밖에서 봤어요.”"
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.visitor"
+          "path": "player.obs_visitor"
+          "type": "SET_FROM"
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "1층 카페 화재에 관한 정보를 들었다."
+      "when":
+        - "not_world_alarm_eq_true_26f3706ba7"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "info_result"
+"return_62418c4693":
+  "id": "return"
+  "text": "객실로 돌아간다."
+  "when": []
+  "duration": 0.25
+  "effects":
+    - "path": "player.errand"
+      "type": "SET"
+      "value": "none"
+    - "path": "player.soloReturn"
+      "type": "SET"
+      "value": false
+  "outcomes":
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "alarm_room"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "alarm_room"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "normal_exit"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "normal_exit"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "normal_exit"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "normal_exit"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "or_and_not_not_and_not_not_d38b32f8a9"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "sing_loop"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects": []
+      "when":
+        - "or_and_not_not_and_not_not_d38b32f8a9"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "sing_loop"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_not_world_alarm_eq_true_not_and_416cee4067"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "room_return"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects": []
+      "when":
+        - "and_not_world_alarm_eq_true_not_and_416cee4067"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "room_return"
+"bath_continue_103c86317f":
+  "id": "bath_continue"
+  "text": "원래 가려던 화장실에 다녀온다."
+  "when":
+    - "and_player_bathdone_eq_false_not_player_errand_eq_none_d535a7229c"
+  "duration": 0.5
+  "effects":
+    - "path": "player.bathDone"
+      "type": "SET"
+      "value": true
+  "outcomes":
+    - "text": "용변을 보고 손을 씻은 뒤 공용홀로 나온다.\n경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "용변을 보고 손을 씻은 뒤 공용홀로 나온다.\n경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "effects":
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "not_world_alarm_eq_true_26f3706ba7"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "bath"
+    - "effects": []
+      "when":
+        - "not_world_alarm_eq_true_26f3706ba7"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "bath"
+"buy_continue_61836811ad":
+  "id": "buy_continue"
+  "text": "음료를 구매하고 객실로 돌아간다."
+  "when":
+    - "and_player_errand_eq_both_player_bathdone_eq_true_6616e050ba"
+  "duration": 1.5
+  "effects":
+    - "path": "player.drank"
+      "type": "SET"
+      "value": true
+    - "path": "player.errand"
+      "type": "SET"
+      "value": "none"
+  "outcomes":
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "alarm_room"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "alarm_room"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_0b58ab5ed3"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "normal_exit"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_0b58ab5ed3"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "normal_exit"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_d6aea7dc50"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "normal_exit"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_d6aea7dc50"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "normal_exit"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "or_and_not_not_and_not_not_9270f44d8d"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "sing_loop"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects": []
+      "when":
+        - "or_and_not_not_and_not_not_9270f44d8d"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "sing_loop"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects":
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_not_world_alarm_eq_true_not_and_da2ea43e72"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "room_return"
+    - "text": "노래방 내부 자판기에서 음료를 사서 돌아온다."
+      "effects": []
+      "when":
+        - "and_not_world_alarm_eq_true_not_and_da2ea43e72"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "room_return"
+"notify_18cb93b889":
+  "id": "notify"
+  "text": "노래방 직원에게 상황을 알린다."
+  "when":
+    - "and_player_locationheard_eq_true_player_stafftold_eq_fal_4d95c06a7f"
+  "duration": 0.5
+  "effects":
+    - "path": "player.staffTold"
+      "type": "SET"
+      "value": true
+    - "path": "player.errand"
+      "type": "SET"
+      "value": "none"
+  "outcomes":
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "none"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_none_6eab3d7a90"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "none"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_none_6eab3d7a90"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "rumor"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_rumo_9904db524f"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "rumor"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_rumo_9904db524f"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "hearsay"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_hear_0738a6b1ed"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "hearsay"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_hear_0738a6b1ed"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "witness"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_witn_458eed9586"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "witness"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_witn_458eed9586"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "direct"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_dire_283c6a16b6"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "direct"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_dire_283c6a16b6"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_not_player_staffsource_eq_none_world_alarm_eq_true_c12c11b843"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "solo_alarm"
+    - "text": "경보음이 들리기 시작한다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_not_player_staffsource_eq_none_world_alarm_eq_true_c12c11b843"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "solo_alarm"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "none"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_none_43636cb1be"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "none"
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_none_43636cb1be"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "rumor"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_rumo_03b40179ee"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "rumor"
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_rumo_03b40179ee"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "hearsay"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_hear_7dd1866c89"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "hearsay"
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_hear_7dd1866c89"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "witness"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_witn_522adecfab"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "witness"
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_witn_522adecfab"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "direct"
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_dire_f5212ee002"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.staffSource"
+          "type": "SET"
+          "value": "direct"
+      "when":
+        - "and_player_staffsource_eq_none_player_firesource_eq_dire_f5212ee002"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "staff_notice"
+    - "effects":
+        - "path": "player.witnessArrivalSeen"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_not_player_staffsource_eq_none_not_world_alarm_eq_tr_9b23dbcb3e"
+        - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
+      "goto": "staff_notice"
+    - "effects": []
+      "when":
+        - "and_not_player_staffsource_eq_none_not_world_alarm_eq_tr_9b23dbcb3e"
+        - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
+      "goto": "staff_notice"
+"tell_1e8b03781d":
+  "id": "tell"
+  "text": "유라에게 이 소식을 전한다."
+  "when":
+    - "and_player_heard_eq_true_or_player_friendknows_eq_false__5922f229f5"
+  "duration": 0.25
+  "effects":
+    - "path": "player.friendKnows"
+      "type": "SET"
+      "value": true
+  "outcomes":
+    - "text": "“밖에서 들었는데, 어디 불 났다던데?”"
+      "effects":
+        - "path": "player.friendLocation"
+          "type": "SET"
+          "value": false
+        - "path": "player.friendSource"
+          "type": "SET"
+          "value": "rumor"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_locationheard_eq_false_world_alarm_eq_true_2d877168b0"
+      "goto": "alarm_room"
+    - "text": "“밖에서 들었는데, 어디 불 났다던데?”"
+      "effects":
+        - "path": "player.friendLocation"
+          "type": "SET"
+          "value": false
+        - "path": "player.friendSource"
+          "type": "SET"
+          "value": "rumor"
+      "when":
+        - "and_player_locationheard_eq_false_not_world_alarm_eq_tru_47a07c2c8a"
+      "goto": "friend_tell"
+    - "text": "“1층 카페에 불이 났다는 얘기를 들었어.”"
+      "effects":
+        - "path": "player.friendLocation"
+          "type": "SET"
+          "value": true
+        - "path": "player.friendSource"
+          "type": "SET"
+          "value": "hearsay"
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "and_player_locationheard_eq_true_world_alarm_eq_true_64407348c2"
+      "goto": "alarm_room"
+    - "text": "“1층 카페에 불이 났다는 얘기를 들었어.”"
+      "effects":
+        - "path": "player.friendLocation"
+          "type": "SET"
+          "value": true
+        - "path": "player.friendSource"
+          "type": "SET"
+          "value": "hearsay"
+      "when":
+        - "and_player_locationheard_eq_true_not_world_alarm_eq_true_3bc5216546"
+      "goto": "friend_tell"
+"sing_until_0aa7def2cd":
+  "id": "sing_until"
+  "text": "노래를 다시 부르기 시작한다."
+  "when":
+    - "player_expired_eq_false_4cab22e735"
+    - "or_and_player_service_eq_false_or_and_player_service_eq__3807f0e637"
+  "duration":
+    "until":
+      - "minute": 30
+        "when":
+          - "player_expired_eq_false_4cab22e735"
+          - "player_service_eq_false_725de15ee9"
+          - "or_player_minute_eq_27_5_player_minute_eq_27_75_2ef188644c"
+      - "minute": 37
+        "when":
+          - "player_expired_eq_false_4cab22e735"
+          - "player_service_eq_true_850cc1b865"
+          - "or_player_minute_eq_27_5_player_minute_eq_27_75_fc5d0e5429"
+  "outcomes":
+    - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+      "goto": "alarm_room"
+    - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+      "goto": "normal_exit"
+    - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+      "goto": "normal_exit"
+    - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+      "effects": []
+      "when":
+        - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+      "goto": "sing_loop"
+"counter_0a3a6780e4":
+  "id": "counter"
+  "text": "복도로 나가 무슨 일인지 확인한다."
+  "when": []
+  "duration": 0.25
+  "effects":
+    - "path": "player.knowsAlarm"
+      "type": "SET"
+      "value": true
+  "outcomes":
+    - "effects":
+        - "path": "player.heard"
+          "type": "SET"
+          "value": true
+        - "path": "player.locationHeard"
+          "type": "SET"
+          "value": true
+        - "path": "player.fireSource"
+          "type": "SET"
+          "value": "hearsay"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.staffConfirmed"
+          "path": "player.obs_staffConfirmed"
+          "type": "SET_FROM"
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "1층 카페 화재에 관한 정보를 들었다."
+      "when":
+        - "or_and_or_or_and_or_not_2b8279249b"
+      "goto": "alarm_hall"
+    - "effects":
+        - "path": "player.heard"
+          "type": "SET"
+          "value": true
+        - "path": "player.locationHeard"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.staffConfirmed"
+          "path": "player.obs_staffConfirmed"
+          "type": "SET_FROM"
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "1층 카페 화재에 관한 정보를 들었다."
+      "when":
+        - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
+      "goto": "alarm_hall"
+    - "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.staffConfirmed"
+          "path": "player.obs_staffConfirmed"
+          "type": "SET_FROM"
+      "when":
+        - "and_not_or_not_and_067ca7d37e"
+      "goto": "alarm_hall"
+"leave_d17f5f6c9f":
+  "id": "leave"
+  "text": "유라에게 일단 나가자고 말한다."
+  "when": []
+  "duration": 0.25
+  "outcomes":
+    - "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.alarm"
+          "path": "player.obs_alarm"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.hallSmoke"
+          "path": "player.obs_hallSmoke"
+          "type": "SET_FROM"
+      "when": []
+      "goto": "escape_hall"
+"wait_4b6b4351ff":
+  "id": "wait"
+  "text": "일단 방에서 조금 더 상황을 지켜본다."
+  "when": []
+  "duration": 1
+  "outcomes":
+    - "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.hallSmoke"
+          "path": "player.obs_hallSmoke"
+          "type": "SET_FROM"
+      "when": []
+      "goto": "room_delay"
+"south_914a0e3ff4":
+  "id": "south"
+  "text": "남쪽 계단으로 향한다."
+  "when":
+    - "player_southobserved_eq_false_04fbc32f0f"
+  "duration": 0.25
+  "outcomes":
+    - "effects":
+        - "path": "player.southDoorClosed"
+          "type": "SET"
+          "value": false
+        - "path": "player.southObserved"
+          "type": "SET"
+          "value": true
+          "when":
+            - "world_southblocked_eq_true_244110738a"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.southBlocked"
+          "path": "player.obs_southBlocked"
+          "type": "SET_FROM"
+          "when":
+            - "not_world_southblocked_eq_true_6fac3210ae"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.southBlocked"
+          "path": "player.obs_southBlocked"
+          "type": "SET_FROM"
+          "when":
+            - "world_southblocked_eq_true_244110738a"
+      "when": []
+      "goto": "south"
+"north_66ad7b466f":
+  "id": "north"
+  "text": "북쪽 계단문을 확인한다."
+  "when":
+    - "player_northretried_eq_false_c4fca23c6f"
+  "duration": 0.5
+  "outcomes":
+    - "effects":
+        - "path": "player.northKnown"
+          "type": "SET"
+          "value": true
+          "when":
+            - "player_doorreported_eq_true_8846c9d374"
+        - "path": "knowledge.knownFacts"
+          "type": "APPEND_UNIQUE"
+          "value": "북쪽 계단문이 열리지 않는다."
+          "when":
+            - "player_doorreported_eq_true_8846c9d374"
+      "when": []
+      "goto": "north"
+"lift_dfa7f4f90c":
+  "id": "lift"
+  "text": "엘리베이터 쪽으로 가 본다."
+  "when":
+    - "and_player_obs_hallsmoke_eq_false_player_lifttried_eq_fa_cccb6415f8"
+  "duration": 0.25
+  "outcomes":
+    - "text": "호출 버튼을 누른다."
+      "effects":
+        - "path": "player.liftTried"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.alarm"
+          "path": "player.obs_alarm"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.hallSmoke"
+          "path": "player.obs_hallSmoke"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.liftStopped"
+          "path": "player.obs_liftStopped"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.movement"
+          "path": "player.obs_movement"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.southBlocked"
+          "path": "player.obs_southBlocked"
+          "type": "SET_FROM"
+      "when": []
+      "goto": "lift_lobby"
+"room_47875af6f0":
+  "id": "room"
+  "text": "노래방으로 돌아간다."
+  "when":
+    - "player_southobserved_eq_true_e222921177"
+  "duration": 0.5
+  "outcomes":
+    - "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.hallSmoke"
+          "path": "player.obs_hallSmoke"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.southBlocked"
+          "path": "player.obs_southBlocked"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.staffEvacuated"
+          "path": "player.obs_staffEvacuated"
+          "type": "SET_FROM"
+      "when": []
+      "goto": "late_hall"
+"room_smoke_9e7a838673":
+  "id": "room_smoke"
+  "text": "노래방으로 돌아간다."
+  "when":
+    - "and_player_southobserved_eq_false_player_obs_hallsmoke_e_dbe328e0a4"
+  "duration": 0.5
+  "outcomes":
+    - "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.hallSmoke"
+          "path": "player.obs_hallSmoke"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.southBlocked"
+          "path": "player.obs_southBlocked"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.staffEvacuated"
+          "path": "player.obs_staffEvacuated"
+          "type": "SET_FROM"
+      "when": []
+      "goto": "late_hall"
+"respond_ca1edbf5c2":
+  "id": "respond"
+  "text": "안에 있는 인원과 현재 상태를 알리고 대원의 지시에 따른다."
+  "when": []
+  "duration": 0.5
+  "outcomes":
+    - "text": "대원이 인원을 확인하고 구조한다."
+      "effects": []
+      "when": []
+      "end": "E_RESCUED"
+"back_15fdaf4937":
+  "id": "back"
+  "text": "객실로 돌아간다."
+  "when": []
+  "duration": 0.25
+  "effects":
+    - "path": "player.errand"
+      "type": "SET"
+      "value": "none"
+    - "path": "player.soloReturn"
+      "type": "SET"
+      "value": false
+  "outcomes":
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.knowsAlarm"
+          "type": "SET"
+          "value": true
+      "when":
+        - "world_alarm_eq_true_a5170fbe86"
+      "goto": "alarm_room"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "path": "player.movementSeen"
+          "type": "SET"
+          "value": true
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
+      "goto": "normal_exit"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects":
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "world.rumorAvailable"
+          "path": "player.obs_rumorAvailable"
+          "type": "SET_FROM"
+        - "from":
+            "at": "ACTION_END"
+            "kind": "STATE"
+            "path": "player.expired"
+          "path": "player.finishedRegularSession"
+          "type": "SET_FROM"
+      "when":
+        - "or_and_not_player_expired_eq_true_and_not_not_aa3a1b4296"
+      "goto": "normal_exit"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects": []
+      "when":
+        - "or_and_not_not_and_not_not_d38b32f8a9"
+      "goto": "sing_loop"
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+      "effects": []
+      "when":
+        - "and_not_world_alarm_eq_true_not_and_416cee4067"
+      "goto": "room_return"

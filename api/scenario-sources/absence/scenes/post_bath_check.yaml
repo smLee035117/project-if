@@ -1,0 +1,85 @@
+"id": "post_bath_check"
+"location": "2층 · 공용홀"
+"narratives":
+  - "text": "PC방 출입문을 드나드는 사람들과 노래방 쪽에서 오가는 손님들이 보인다."
+    "when":
+      - "not_and_world_rumoravailable_eq_true_player_rumorseen_eq_3a17333009"
+  - "text": "PC방 출입문을 드나드는 사람들과 노래방 쪽에서 오가는 손님들이 보인다.\n\n“야, … 났다는데?”\n나머지 말은 잘 들리지 않는다."
+    "when":
+      - "and_world_rumoravailable_eq_true_player_rumorseen_eq_fal_467be6312a"
+"actions":
+  - "use": "listen_59dd266078"
+    "id": "listen"
+  - "use": "back_15fdaf4937"
+    "id": "back"
+  - "id": "ask"
+    "text": "주변 이용객에게 무슨 일이 있는지 물어본다."
+    "when":
+      - "conditions":
+          - "player_heard_eq_true_291b782dcd"
+          - "op": "EQ"
+            "path": "player.askedPeople"
+            "value": false
+          - "player_locationheard_eq_false_89befb0c8f"
+        "op": "AND"
+    "duration": 0.25
+    "outcomes":
+      - "text": "경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "text": "“방금 PC방에 온 사람이 아래층 카페라고 하던데요.”"
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "player.askedPeople"
+            "type": "SET"
+            "value": true
+        "when":
+          - "conditions":
+              - "world_alarm_eq_false_b466a894a5"
+              - "world_visitor_eq_true_d69cf019c8"
+            "op": "AND"
+        "goto": "info_result"
+      - "text": "“저도 들은 얘기라 어디인지는 잘 모르겠어요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "player.askedPeople"
+            "type": "SET"
+            "value": true
+        "when":
+          - "conditions":
+              - "world_alarm_eq_false_b466a894a5"
+              - "world_visitor_eq_false_fddb9447c0"
+            "op": "AND"
+        "goto": "info"
+  - "use": "drink_4573fff529"
+    "id": "drink"

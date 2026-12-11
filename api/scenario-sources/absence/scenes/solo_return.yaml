@@ -1,0 +1,220 @@
+"id": "solo_return"
+"description": "유라가 리모컨을 내려놓고 내 쪽을 바라본다."
+"location": "2층 · 9번 방"
+"actions":
+  - "id": "tell"
+    "text": "확인한 화재 소식을 유라에게 전한다."
+    "when":
+      - "and_player_heard_eq_true_or_player_friendknows_eq_false__5922f229f5"
+    "duration": 0.25
+    "effects":
+      - "path": "player.friendKnows"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "“아래층 카페에 불이 났대.”"
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.soloReturn"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_player_locationheard_eq_true_world_alarm_eq_true_64407348c2"
+        "goto": "alarm_room"
+      - "text": "“아래층 카페에 불이 났대.”"
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.soloReturn"
+            "type": "SET"
+            "value": false
+        "when":
+          - "and_player_locationheard_eq_true_not_world_alarm_eq_true_3bc5216546"
+        "goto": "friend_tell"
+      - "text": "“어디서 불이 났다는 얘기가 있어. 장소는 모르겠어.”"
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.soloReturn"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "and_player_locationheard_eq_false_world_alarm_eq_true_2d877168b0"
+        "goto": "alarm_room"
+      - "text": "“어디서 불이 났다는 얘기가 있어. 장소는 모르겠어.”"
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.soloReturn"
+            "type": "SET"
+            "value": false
+        "when":
+          - "and_player_locationheard_eq_false_not_world_alarm_eq_tru_47a07c2c8a"
+        "goto": "friend_tell"
+  - "id": "leave"
+    "text": "유라에게 이제 나가자고 말한다."
+    "when": []
+    "duration": 0.25
+    "effects":
+      - "path": "player.soloReturn"
+        "type": "SET"
+        "value": false
+    "outcomes":
+      - "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+        "goto": "normal_exit"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+        "goto": "normal_exit"
+      - "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+        "goto": "extra_leave_talk"
+  - "id": "sing_until"
+    "text": "노래를 다시 부르기 시작한다."
+    "when":
+      - "player_expired_eq_false_4cab22e735"
+      - "or_and_player_service_eq_false_or_and_player_service_eq__3807f0e637"
+    "duration":
+      "until":
+        - "minute": 30
+          "when":
+            - "player_expired_eq_false_4cab22e735"
+            - "player_service_eq_false_725de15ee9"
+            - "or_player_minute_eq_27_5_player_minute_eq_27_75_2ef188644c"
+        - "minute": 37
+          "when":
+            - "player_expired_eq_false_4cab22e735"
+            - "player_service_eq_true_850cc1b865"
+            - "or_player_minute_eq_27_5_player_minute_eq_27_75_fc5d0e5429"
+    "effects":
+      - "path": "player.soloReturn"
+        "type": "SET"
+        "value": false
+    "outcomes":
+      - "text": "유라에게 별다른 말을 하지 않는다. 유라와 번갈아 노래를 부르며 시간을 보낸다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "and_player_heard_eq_true_player_friendknows_eq_false_1639a66daf"
+        "goto": "alarm_room"
+      - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+          - "not_and_player_heard_eq_true_player_friendknows_eq_false_43e837cc97"
+        "goto": "alarm_room"
+      - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+        "goto": "normal_exit"
+      - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+        "goto": "normal_exit"
+      - "text": "유라에게 별다른 말을 하지 않는다. 유라와 번갈아 노래를 부르며 시간을 보낸다."
+        "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+          - "and_player_heard_eq_true_player_friendknows_eq_false_1639a66daf"
+        "goto": "sing_loop"
+      - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+        "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+          - "not_and_player_heard_eq_true_player_friendknows_eq_false_43e837cc97"
+        "goto": "sing_loop"

@@ -1,0 +1,1891 @@
+"id": "extra_leave_talk"
+"description": "유라가 리모컨을 내려놓는다. “벌써? 무슨 일 있어?”"
+"location": "2층 · 9번 방"
+"actions":
+  - "id": "explain"
+    "text": "밖에서 사람들이 서둘러 나가는 것을 봤다고 말한다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.movementSeen"
+            "value": true
+          - "player_heard_eq_false_ccc36373f4"
+        "op": "AND"
+    "duration": 0.25
+    "effects":
+      - "path": "player.mood"
+        "type": "SET"
+        "value": "수긍"
+    "outcomes":
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_f14a5b7974"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d1f2473ddf"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_fe0f9b7a10"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_78b19ce0ce"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_4ad6cacce9"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_ac55002a8f"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_664e66ba26"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_75dfe678d6"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_11fa13c246"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d78e12887d"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_player_ambientlocationheard_eq_true_not_and_playe_2aa0a2dffb"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_not_and_774057fdc7"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_not_and_9afa10c3a6"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_player_ambientlocationheard_eq_true_not_and_playe_7f38276754"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_player_ambientlocationheard_eq_true_not_and_b9da1dd446"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_not_and_8d81202011"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_44d3333f60"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_8880a4bf3f"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_71b9ef2d07"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_9d87d6e050"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_e0e49fca0e"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_b6ac1b6615"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_99200732ce"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_80a23d0966"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_287988936e"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_5df737917c"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_not_not_and_not_not_c66ffd1129"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_not_and_3fdfbc642f"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_not_and_af862ddc88"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_not_not_and_not_not_4596aee89f"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_not_and_c7e3058d74"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_not_and_17e6345a15"
+        "goto": "alarm_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_0c6de66eaa"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_ambientlocationheard_eq_true_world_visitor_eq_b831a45954"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "and_player_ambientlocationheard_eq_true_world_visitor_eq_a9ea71dd0d"
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_firesource_eq_none_b67510d194"
+                  - "player_witnessasked_eq_false_449b109f0a"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_firesource_eq_none_b67510d194"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+            "op": "OR"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "and_player_ambientlocationheard_eq_true_world_visitor_eq_af85239bd5"
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                  - "player_witnessasked_eq_false_449b109f0a"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+            "op": "OR"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "world_movement_eq_true_a2642abecb"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_firesource_eq_none_b67510d194"
+                  - "player_witnessasked_eq_false_449b109f0a"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "world_movement_eq_true_a2642abecb"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "player_firesource_eq_none_b67510d194"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+            "op": "OR"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "world_movement_eq_true_a2642abecb"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                  - "player_witnessasked_eq_false_449b109f0a"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+              - "conditions":
+                  - "player_ambientlocationheard_eq_true_e758a5e8cf"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "world_movement_eq_true_a2642abecb"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+            "op": "OR"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "player_ambientlocationheard_eq_true_e758a5e8cf"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "end_minute_gte_34_f6a936e05b"
+              - "player_locationheard_eq_false_89befb0c8f"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "player_ambientlocationheard_eq_true_e758a5e8cf"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "player_ambientlocationheard_eq_true_e758a5e8cf"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "end_minute_gte_34_f6a936e05b"
+              - "player_locationheard_eq_false_89befb0c8f"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "player_ambientlocationheard_eq_true_e758a5e8cf"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_97ee3b3c3e"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_2776197025"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_ambientlocationheard_eq_true_world_visito_a037e665ce"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "and_not_player_ambientlocationheard_eq_true_world_visito_60bfb5d855"
+              - "conditions":
+                  - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+                  - "not_and_world_visitor_eq_true_not_2446b459c8"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "world_visitor_eq_true_d69cf019c8"
+                  - "not_end_minute_gte_34_6b6b3388a9"
+                  - "not_player_firesource_eq_none_0063e1c40b"
+                  - "player_witnessasked_eq_false_449b109f0a"
+                  - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+                "op": "AND"
+            "op": "OR"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "player_firesource_eq_none_b67510d194"
+              - "player_witnessasked_eq_false_449b109f0a"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "player_firesource_eq_none_b67510d194"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "not_player_firesource_eq_none_0063e1c40b"
+              - "player_witnessasked_eq_false_449b109f0a"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "not_player_firesource_eq_none_0063e1c40b"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "end_minute_gte_34_f6a936e05b"
+              - "player_locationheard_eq_false_89befb0c8f"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "world_movement_eq_true_a2642abecb"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "player_firesource_eq_none_b67510d194"
+              - "player_witnessasked_eq_false_449b109f0a"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "rumor"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "player_firesource_eq_none_b67510d194"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "world_visitor_eq_true_d69cf019c8"
+              - "not_end_minute_gte_34_6b6b3388a9"
+              - "not_player_firesource_eq_none_0063e1c40b"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.ambientLocationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "end_minute_gte_34_f6a936e05b"
+              - "player_locationheard_eq_false_89befb0c8f"
+            "op": "AND"
+        "goto": "early_hall"
+      - "text": "“그래? 그럼 잠깐 나가 보자.” 유라가 일어난다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.visitor"
+            "path": "player.obs_visitor"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_player_ambientlocationheard_eq_true_6de5bfbdc6"
+              - "not_and_world_visitor_eq_true_not_2446b459c8"
+              - "not_world_movement_eq_true_f21f1eae56"
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_world_visitor_eq_true_not_69c87428ed"
+              - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
+            "op": "AND"
+        "goto": "early_hall"
+  - "id": "explain_fire"
+    "text": "지금까지 알게 된 화재 소식을 설명한다."
+    "when":
+      - "and_player_heard_eq_true_or_player_friendknows_eq_false__5922f229f5"
+    "duration": 0.5
+    "effects":
+      - "type": "SET"
+        "path": "player.friendKnows"
+        "value": true
+        "when": []
+      - "type": "SET"
+        "path": "player.mood"
+        "value": "수긍"
+        "when": []
+      - "type": "SET"
+        "path": "player.friendLocation"
+        "value": true
+        "when":
+          - "or_player_locationheard_eq_true_or_player_ambientlocatio_b0a2d270d0"
+      - "type": "SET"
+        "path": "player.friendLocation"
+        "value": false
+        "when":
+          - "op": "NOT"
+            "condition": "or_player_locationheard_eq_true_or_player_ambientlocatio_b0a2d270d0"
+      - "type": "SET"
+        "path": "player.friendSource"
+        "value": "hearsay"
+        "when":
+          - "or_player_ambientlocationheard_eq_true_and_not_end_minut_b0d821bbe1"
+      - "type": "SET_FROM"
+        "path": "player.friendSource"
+        "from":
+          "kind": "STATE"
+          "at": "ACTION_END"
+          "path": "player.fireSource"
+        "when":
+          - "op": "NOT"
+            "condition": "or_player_ambientlocationheard_eq_true_and_not_end_minut_b0d821bbe1"
+      - "type": "SET"
+        "path": "player.heard"
+        "value": true
+        "when":
+          - "op": "OR"
+            "conditions":
+              - "or_and_not_end_minute_gte_34_and_world_alarm_eq_true_or_7b9f634592"
+              - "and_world_visitor_eq_true_not_end_minute_gte_34_fa89e009f4"
+      - "type": "SET"
+        "path": "player.fireSource"
+        "value": "rumor"
+        "when":
+          - "player_firesource_eq_none_8399cb644a"
+          - "and_world_visitor_eq_true_not_end_minute_gte_34_fa89e009f4"
+          - "not_or_and_and_41588d2a4b"
+      - "type": "SET"
+        "path": "player.fireSource"
+        "value": "hearsay"
+        "when":
+          - "or_and_not_end_minute_gte_34_and_or_or_76fb6b2f96"
+      - "type": "SET"
+        "path": "player.locationHeard"
+        "value": true
+        "when":
+          - "or_and_not_end_minute_gte_34_and_world_alarm_eq_true_or_7b9f634592"
+      - "type": "SET"
+        "path": "player.ambientLocationHeard"
+        "value": true
+        "when":
+          - "and_not_world_alarm_eq_true_end_minute_gte_34_8415736a67"
+      - "type": "SET"
+        "path": "player.movementSeen"
+        "value": true
+        "when":
+          - "path": "world.movement"
+            "op": "EQ"
+            "value": true
+      - "type": "SET"
+        "path": "player.knowsAlarm"
+        "value": true
+        "when":
+          - "world_alarm_eq_true_2ebce18142"
+      - "type": "SET_FROM"
+        "path": "player.obs_staffConfirmed"
+        "from":
+          "kind": "STATE"
+          "at": "ACTION_END"
+          "path": "world.staffConfirmed"
+        "when":
+          - "world_alarm_eq_true_2ebce18142"
+      - "type": "SET_FROM"
+        "path": "player.obs_visitor"
+        "from":
+          "kind": "STATE"
+          "at": "ACTION_END"
+          "path": "world.visitor"
+        "when":
+          - "not_world_alarm_eq_true_198c1c7037"
+      - "type": "APPEND_UNIQUE"
+        "path": "knowledge.knownFacts"
+        "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_not_end_minute_gte_34_and_world_alarm_eq_true_or_7b9f634592"
+    "outcomes":
+      - "text": "유라가 소지품을 챙긴다. “그래, 일단 나가자.”"
+        "when":
+          - "not_world_alarm_eq_true_198c1c7037"
+        "effects": []
+        "goto": "early_hall"
+      - "text": "유라가 소지품을 챙긴다. “그래, 일단 나가자.”\n경보음이 들리기 시작한다."
+        "when":
+          - "world_alarm_eq_true_2ebce18142"
+        "effects": []
+        "goto": "alarm_hall"
+  - "id": "leave"
+    "text": "시간이 남았지만 이제 그만 가자고 말한다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "유라가 가방을 챙겨 함께 나온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "escape_hall"
+  - "use": "sing_until_0aa7def2cd"
+    "id": "stay_until"
+    "text": "조금 더 부르고 가자고 말한다."
