@@ -63,7 +63,7 @@ describe('Dev Scenarios HTTP', () => {
 
         expect(response.status).toBe(200);
 
-        expect(response.body).toHaveLength(5);
+        expect(response.body).toHaveLength(6);
 
         expect(
             response.body.map(
@@ -71,6 +71,7 @@ describe('Dev Scenarios HTTP', () => {
                     scenario.scenarioId
             ).sort()
         ).toEqual([
+            'absence_01',
             'apartment_fire_01',
             'basement_flood_01',
             'blackout_resource_01',

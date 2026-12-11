@@ -30,6 +30,7 @@ describe('loadScenarioV2', () => {
     'lost_hiking_01',
     'basement_flood_01',
         'office_fire_01',
+        'absence_01',
     ])('%s 시나리오를 로딩하고 초기 장면을 구성한다', async (scenarioId) => {
     const scenario = await loadScenarioV2(scenarioId);
 
@@ -55,19 +56,21 @@ describe('listScenariosV2', () => {
         const scenarios = await listScenariosV2();
 
         expect(scenarios.map(scenario => scenario.scenarioId))
-            .toEqual(['office_fire_01']);
+            .toEqual(['office_fire_01', 'absence_01']);
     });
 
     it('시나리오의 제목과 버전이 실제 JSON과 일치한다', async () => {
         const scenarios = await listScenariosV2();
 
-        const original = await loadScenarioV2('office_fire_01');
+        for (const scenario of scenarios) {
+            const original = await loadScenarioV2(scenario.scenarioId);
 
-        expect(scenarios[0]).toEqual({
-            scenarioId: original.scenarioId,
-            title: original.title,
-            version: original.version,
-        });
+            expect(scenario).toEqual({
+                scenarioId: original.scenarioId,
+                title: original.title,
+                version: original.version,
+            });
+        }
     });
 
     it('비공개 게임 데이터를 반환하지 않는다', async () => {
@@ -86,7 +89,7 @@ describe('listScenariosV2', () => {
         const scenarios = await listScenariosV2(false);
 
         expect(scenarios.map(scenario => scenario.scenarioId))
-            .toEqual(['office_fire_01']);
+            .toEqual(['office_fire_01', 'absence_01']);
     });
 
     it('true를 전달하면 비공개 시나리오도 반환한다', async () => {
@@ -94,6 +97,7 @@ describe('listScenariosV2', () => {
 
         expect(scenarios.map(scenario => scenario.scenarioId).sort())
             .toEqual([
+                'absence_01',
                 'apartment_fire_01',
                 'basement_flood_01',
                 'blackout_resource_01',

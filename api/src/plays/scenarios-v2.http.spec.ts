@@ -43,21 +43,23 @@ describe('Scenarios V2 HTTP API', () => {
     });
 
     it('공개된 시나리오만 반환한다', async () => {
-
         const response = await request(app.getHttpServer())
             .get('/v2/scenarios');
 
         expect(response.status).toBe(200);
 
-        const original = await loadScenarioV2('office_fire_01');
+        const originals = await Promise.all([
+            loadScenarioV2('office_fire_01'),
+            loadScenarioV2('absence_01'),
+        ]);
 
-        expect(response.body).toEqual([
-            {
+        expect(response.body).toEqual(
+            originals.map(original => ({
                 scenarioId: original.scenarioId,
                 title: original.title,
                 version: original.version,
-            },
-        ]);
+            })),
+        );
     });
 
     it('목록 응답에 내부 시나리오 데이터를 노출하지 않는다', async () => {

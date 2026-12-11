@@ -24,6 +24,10 @@ export const scenarioRegistry: Record<string, ScenarioRegistrationV2> = {
         fileName: 'office_fire_01.json',
         published: true,
     },
+    absence_01: {
+        fileName: 'absence_01.json',
+        published: true,
+    },
 };
 
 
