@@ -807,8 +807,8 @@ if (value.timeEvents !== undefined) {
                     throw new Error(`${outcomeLabel}는 객체여야 합니다.`);
                 }
 
-                if (!isNonEmptyString(outcome.resultText)) {
-                    throw new Error(`${outcomeLabel}.resultText는 비어 있지 않은 문자열이어야 합니다.`);
+                if (outcome.resultText !== '' && !isNonEmptyString(outcome.resultText)) {
+                    throw new Error(`${outcomeLabel}.resultText는 문자열이어야 하며, 생략하려면 빈 문자열을 사용해야 합니다.`);
                 }
 
 

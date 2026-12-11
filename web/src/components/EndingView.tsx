@@ -55,7 +55,7 @@ export default function EndingView({
               {entry.endedAtMinute}분
             </p>
 
-            <p>{entry.resultText}</p>
+            {entry.resultText && <p>{entry.resultText}</p>}
           </li>
         ))}
       </ol>
