@@ -84,9 +84,19 @@ export type ActionV2 = {
     id: string;
     text : string;
     when: ConditionV2[];
-    durationMinutes: number;
     outcomes : OutcomeV2[];
-}
+} & (
+    | { durationMinutes: number; duration?: never }
+    | { durationMinutes?: never; duration: DynamicDurationV2 }
+);
+
+export type DynamicDurationV2 = {
+    kind: 'UNTIL';
+    targets: {
+        when: ConditionV2[];
+        minute: number | { kind: 'STATE'; at: 'ACTION_START'; path: `player.${string}` };
+    }[];
+};
 
 export type OutcomeV2 = {
     resultText: string;

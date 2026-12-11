@@ -18,6 +18,11 @@ function addMinutes(
 
 }
 
+export function isScenarioMinuteV2(value: unknown): value is number {
+    return typeof value === 'number' && Number.isFinite(value) &&
+        value >= 0 && Number(value.toFixed(2)) === value;
+}
+
 export function advanceTimeV2(
     state: ScenarioState,
     startMinute: number,
@@ -43,6 +48,31 @@ export function advanceTimeV2(
         throw new Error('종료 시각이 올바르지 않습니다.');
     }
 
+    return advanceThroughEvents(state, startMinute, endMinute, events);
+}
+
+export function advanceTimeUntilV2(
+    state: ScenarioState,
+    startMinute: number,
+    targetMinute: unknown,
+    events: TimeEventV2[],
+) {
+    if (!isScenarioMinuteV2(startMinute) || !isScenarioMinuteV2(targetMinute)) {
+        throw new Error('동적 소요시간의 시작 시각 또는 목표 시각이 올바르지 않습니다.');
+    }
+    if (targetMinute <= startMinute) {
+        throw new Error('동적 소요시간의 목표 시각은 시작 시각보다 뒤여야 합니다.');
+    }
+
+    return advanceThroughEvents(state, startMinute, targetMinute, events);
+}
+
+function advanceThroughEvents(
+    state: ScenarioState,
+    startMinute: number,
+    endMinute: number,
+    events: TimeEventV2[],
+) {
     let nextState = structuredClone(state);
 
 

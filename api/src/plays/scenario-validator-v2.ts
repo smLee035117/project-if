@@ -5,6 +5,7 @@ import type {
 } from './types/scenario-v2.js';
 
 import { getStateValue } from './state-access-v2.js';
+import { isScenarioMinuteV2 } from './time-engine-v2.js';
 
 import {
     assertActionConditionVisibleV2,
@@ -286,6 +287,52 @@ function validateStateValueType(
 }
 
 
+
+function validateActionDuration(
+    action: Record<string, unknown>,
+    label: string,
+    initialState: ScenarioState,
+): void {
+    const { duration, durationMinutes } = action;
+    if (duration === undefined) {
+        if (!isScenarioMinuteV2(durationMinutes)) {
+            throw new Error(`${label}.durationMinutes가 올바르지 않습니다.`);
+        }
+        return;
+    }
+    if (durationMinutes !== undefined) {
+        throw new Error(`${label}.duration과 durationMinutes를 함께 사용할 수 없습니다.`);
+    }
+    if (!isRecord(duration) || duration.kind !== 'UNTIL') {
+        throw new Error(`${label}.duration.kind는 UNTIL이어야 합니다.`);
+    }
+    if (!Array.isArray(duration.targets) || duration.targets.length === 0) {
+        throw new Error(`${label}.duration.targets는 비어 있지 않은 배열이어야 합니다.`);
+    }
+
+    for (const [index, target] of duration.targets.entries()) {
+        const targetLabel = `${label}.duration.targets[${index}]`;
+        if (!isRecord(target) || !Array.isArray(target.when)) {
+            throw new Error(`${targetLabel}.when은 배열이어야 합니다.`);
+        }
+        for (const [i, condition] of target.when.entries()) {
+            validateCondition(condition, `${targetLabel}.when[${i}]`, initialState, 'START');
+            assertActionConditionVisibleV2(condition as ConditionV2);
+        }
+
+        const minuteLabel = `${targetLabel}.minute`;
+        let value: unknown = target.minute;
+        if (isRecord(value)) {
+            if (value.kind !== 'STATE' || typeof value.path !== 'string' || !value.path.startsWith('player.')) {
+                throw new Error(`${minuteLabel}은 ACTION_START의 player 상태만 참조할 수 있습니다.`);
+            }
+            value = validateValueReference(value, minuteLabel, initialState, 'START');
+        }
+        if (!isScenarioMinuteV2(value)) {
+            throw new Error(`${minuteLabel}은 소수 둘째 자리까지의 유한한 음이 아닌 수여야 합니다.`);
+        }
+    }
+}
 
 function validateEffect(
     effect: unknown,
@@ -783,14 +830,7 @@ if (value.timeEvents !== undefined) {
                 throw new Error(`${actionLabel}.text가 올바르지 않습니다.`);
             }
 
-            if (
-                typeof action.durationMinutes !== 'number' ||
-                !Number.isFinite(action.durationMinutes) ||
-                action.durationMinutes < 0 ||
-                !hasValidTimePrecision(action.durationMinutes)
-            ) {
-                throw new Error(`${actionLabel}.durationMinutes가 올바르지 않습니다.`);
-            }
+            validateActionDuration(action, actionLabel, value.initialState);
 
 
             // action.when

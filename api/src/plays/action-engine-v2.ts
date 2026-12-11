@@ -5,7 +5,7 @@ import type {
     ExecuteActionResultV2,
 } from './types/play-v2.js';
 
-import type { ScenarioV2, OutcomeV2, TimeEventV2, ActionEvaluationContextV2,} from './types/scenario-v2.js';
+import type { ScenarioV2, OutcomeV2, DynamicDurationV2, ActionEvaluationContextV2 } from './types/scenario-v2.js';
 
 
 
@@ -13,6 +13,7 @@ import {
     evaluateConditions,
     applyOutcomeEffects,
     assertActionConditionVisibleV2,
+    resolveValueReferenceV2,
 } from './state-engine-v2.js';
 
 export {
@@ -21,7 +22,9 @@ export {
     applyEffect,
 } from './state-engine-v2.js';
 
-import { advanceTimeV2 ,scheduleRelativeEventsV2, buildScheduledTimeEventsV2, completeHandledEventsV2  } from './time-engine-v2.js';
+import {
+    advanceTimeV2, advanceTimeUntilV2, scheduleRelativeEventsV2, buildScheduledTimeEventsV2, completeHandledEventsV2,
+} from './time-engine-v2.js';
 
 
 
@@ -65,6 +68,32 @@ export function selectOutcome(
 
 
 
+
+function resolveDurationTarget(
+    actionId: string,
+    duration: DynamicDurationV2,
+    context: ActionEvaluationContextV2,
+) {
+    const matching = duration.targets.filter(({ when }) => {
+        for (const condition of when) {
+            assertActionConditionVisibleV2(condition);
+        }
+        return evaluateConditions(context.startState, when, context);
+    });
+    const [selected] = matching;
+    if (!selected || matching.length !== 1) {
+        throw new Error(`행동 ${actionId}: 일치하는 목표 시각 규칙 ${matching.length}개`);
+    }
+
+    const { minute } = selected;
+    if (typeof minute === 'number') {
+        return minute;
+    }
+    if (minute.kind !== 'STATE' || minute.at !== 'ACTION_START' || !minute.path.startsWith('player.')) {
+        throw new Error(`행동 ${actionId}: 목표 시각은 ACTION_START의 player 상태만 참조할 수 있습니다.`);
+    }
+    return resolveValueReferenceV2(minute, context);
+}
 
 export function executeActionV2(
     playData: PlayDataV2,
@@ -127,19 +156,18 @@ export function executeActionV2(
     }
 
     
-    const scheduledEvents: TimeEventV2[] = buildScheduledTimeEventsV2(scenario.timeline??[],playData.timelineProgress);
-
-    
-
-    const timeResult = advanceTimeV2(
-        playData.scenarioState,
-        playData.storyTimeMinutes,
-        action.durationMinutes,
-        [
-            ...(scenario.timeEvents ?? []),
-            ...scheduledEvents,
-        ],
-    );
+    const events = [
+        ...(scenario.timeEvents ?? []),
+        ...buildScheduledTimeEventsV2(scenario.timeline ?? [], playData.timelineProgress),
+    ];
+    const timeResult = action.duration === undefined
+        ? advanceTimeV2(startContext.startState, startContext.startMinute, action.durationMinutes, events)
+        : advanceTimeUntilV2(
+            startContext.startState,
+            startContext.startMinute,
+            resolveDurationTarget(action.id, action.duration, startContext),
+            events,
+        );
 
     const actionContext : ActionEvaluationContextV2 = {
          startState :playData.scenarioState,

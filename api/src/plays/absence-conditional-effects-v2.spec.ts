@@ -80,6 +80,8 @@ describe('부재중 조건부 효과 동등성', () => {
     it.each(cases)('$sceneId/$actionId의 $expectedInputs개 입력에서 상태·전이·결과문이 일치한다', (row) => {
         const original = getAction(baseline, row.sceneId, row.actionId);
         const replacement = getAction(converted, row.sceneId, row.actionId);
+        const fixedMinutes = original.durationMinutes;
+        if (fixedMinutes === undefined) throw new Error('Expected the original action to use a fixed duration');
         expect(original.outcomes).toHaveLength(row.originalOutcomeCount);
         expect(replacement.outcomes.length).toBeLessThan(original.outcomes.length);
 
@@ -96,7 +98,7 @@ describe('부재중 조건부 효과 동등성', () => {
                 for (const startWorld of startWorlds) {
                     const startState = { ...endState, world: { ...endState.world, ...startWorld } };
                     for (const endMinute of [33, 35]) {
-                        const startMinute = endMinute - original.durationMinutes;
+                        const startMinute = endMinute - fixedMinutes;
                         if (!evaluateConditions(startState, original.when, {
                             startState, endState: startState, startMinute, endMinute: startMinute,
                         })) continue;
