@@ -166,7 +166,7 @@ function validateCondition(
         }
 
         if (scope === 'VIEW' && condition.path.startsWith('world.')) {
-            throw new Error(`${label}.path: 비공개 world 상태는 문단 조건에 사용할 수 없습니다.`);
+            throw new Error(`${label}.path: 비공개 world 상태는 표시 조건에 사용할 수 없습니다.`);
         }
 
         leftValue = getStateValue(
@@ -184,7 +184,7 @@ function validateCondition(
 
     } else {
         if (scope === 'VIEW') {
-            throw new Error(`${label}.left: 문단 조건에 행동 평가 참조를 사용할 수 없습니다.`);
+            throw new Error(`${label}.left: 표시 조건에 행동 평가 참조를 사용할 수 없습니다.`);
         }
         // 동적 참조 조건
         leftValue = validateValueReference(
@@ -334,10 +334,81 @@ function validateActionDuration(
     }
 }
 
+function validateAutoTrack(value: unknown, initialState: ScenarioState): Set<string> {
+    const paths = new Set<string>();
+    if (value === undefined) {
+        return paths;
+    }
+    if (!isRecord(value) || (value.endMinutePath === undefined && value.fromScenePath === undefined)) {
+        throw new Error('autoTrack에는 endMinutePath 또는 fromScenePath가 필요합니다.');
+    }
+
+    for (const [field, expectedType] of [['endMinutePath', 'number'], ['fromScenePath', 'string']] as const) {
+        const path = value[field];
+        if (path === undefined) {
+            continue;
+        }
+        if (typeof path !== 'string' || !path.startsWith('player.') || path === 'player.location') {
+            throw new Error(`autoTrack.${field}는 위치 필드 이외의 player 상태 경로여야 합니다.`);
+        }
+        if (paths.has(path)) {
+            throw new Error(`autoTrack의 기록 경로 ${path}가 중복되었습니다.`);
+        }
+        if (typeof getStateValue(initialState, path) !== expectedType) {
+            throw new Error(`autoTrack.${field}의 상태는 ${expectedType} 형식이어야 합니다.`);
+        }
+        paths.add(path);
+    }
+    return paths;
+}
+
+function validateEventNarration(
+    eventId: string,
+    narration: unknown,
+    label: string,
+    initialState: ScenarioState,
+    narratableEvents: Map<string, boolean>,
+): void {
+    // A reference must identify one event across both timeEvents and timeline.
+    narratableEvents.set(eventId, !narratableEvents.has(eventId) && narration !== undefined);
+    if (narration === undefined) {
+        return;
+    }
+    if (!isRecord(narration) || !isNonEmptyString(narration.text)) {
+        throw new Error(`${label}.narration.text는 공백이 아닌 내용을 포함해야 합니다.`);
+    }
+    if (!Array.isArray(narration.when)) {
+        throw new Error(`${label}.narration.when은 배열이어야 합니다.`);
+    }
+    for (const [index, condition] of narration.when.entries()) {
+        validateCondition(condition, `${label}.narration.when[${index}]`, initialState, 'VIEW');
+    }
+}
+
+function validateNarratedEvents(value: unknown, label: string, narratableEvents: ReadonlyMap<string, boolean>): void {
+    if (value === undefined) {
+        return;
+    }
+    if (!Array.isArray(value) || value.length === 0) {
+        throw new Error(`${label}는 비어 있지 않은 사건 ID 배열이어야 합니다.`);
+    }
+    const seen = new Set<string>();
+    for (const [index, id] of value.entries()) {
+        if (!isNonEmptyString(id) || narratableEvents.get(id) !== true) {
+            throw new Error(`${label}[${index}]는 서술이 있는 고유한 시간 사건 ID여야 합니다.`);
+        }
+        if (seen.has(id)) {
+            throw new Error(`${label}[${index}]의 사건 ID ${id}가 중복되었습니다.`);
+        }
+        seen.add(id);
+    }
+}
+
 function validateEffect(
     effect: unknown,
     label: string,
     initialState: ScenarioState,
+    trackedPaths: ReadonlySet<string>,
     scope: ReferenceScopeV2 = 'NONE',
 ): void {
     if (!isRecord(effect)) {
@@ -358,6 +429,9 @@ function validateEffect(
 
     if (!isNonEmptyString(effect.path)) {
         throw new Error(`${label}.path가 올바르지 않습니다.`);
+    }
+    if (trackedPaths.has(effect.path)) {
+        throw new Error(`${label}.path: 자동 기록 경로 ${effect.path}에 효과를 적용할 수 없습니다.`);
     }
 
     switch (effect.type) {
@@ -508,6 +582,8 @@ export function validateScenarioV2(value: unknown): asserts value is ScenarioV2 
 
 
     validateInitialState(value.initialState);
+    const trackedPaths = validateAutoTrack(value.autoTrack, value.initialState);
+    const narratableEvents = new Map<string, boolean>();
 
     if (value.timeline !== undefined) {
         if (!Array.isArray(value.timeline)) {
@@ -532,6 +608,7 @@ export function validateScenarioV2(value: unknown): asserts value is ScenarioV2 
             }
 
             eventIds.add(event.eventId);
+            validateEventNarration(event.eventId, event.narration, label, value.initialState, narratableEvents);
 
             if (!isNonEmptyString(event.description)) {
                 throw new Error(`${label}.description이 올바르지 않습니다.`);
@@ -607,6 +684,7 @@ export function validateScenarioV2(value: unknown): asserts value is ScenarioV2 
                     effect,
                     `${label}.effects[${i}]`,
                     value.initialState,
+                    trackedPaths,
                 );
             }
         }
@@ -638,6 +716,7 @@ if (value.timeEvents !== undefined) {
             }
 
             eventIds.add(event.id);
+            validateEventNarration(event.id, event.narration, label, value.initialState, narratableEvents);
 
             if (
                 typeof event.atMinute !== 'number' ||
@@ -678,6 +757,7 @@ if (value.timeEvents !== undefined) {
                     effect,
                     `${label}.effects[${effectIndex}]`,
                     value.initialState,
+                    trackedPaths,
                 );
             }
         }
@@ -866,6 +946,8 @@ if (value.timeEvents !== undefined) {
                     throw new Error(`${outcomeLabel}는 객체여야 합니다.`);
                 }
 
+                validateNarratedEvents(outcome.narrateEvents, `${outcomeLabel}.narrateEvents`, narratableEvents);
+
                 if (outcome.resultText !== '' && !isNonEmptyString(outcome.resultText)) {
                     throw new Error(`${outcomeLabel}.resultText는 문자열이어야 하며, 생략하려면 빈 문자열을 사용해야 합니다.`);
                 }
@@ -899,6 +981,7 @@ if (value.timeEvents !== undefined) {
                         effect,
                         `${outcomeLabel}.effects[${effectIndex}]`,
                         value.initialState,
+                        trackedPaths,
                           'ACTION',
                     );
                 }

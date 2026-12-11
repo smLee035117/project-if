@@ -11,8 +11,17 @@ export interface ScenarioV2 {
    endings: EndingV2[];
    timeEvents?: TimeEventV2[];
     timeline?: TimelineEventV2[];
+    autoTrack?: AutoTrackV2;
 }
 
+export type AutoTrackV2 =
+    | { endMinutePath: `player.${string}`; fromScenePath?: `player.${string}` }
+    | { endMinutePath?: never; fromScenePath: `player.${string}` };
+
+export type EventNarrationV2 = {
+    text: string;
+    when: ConditionV2[];
+};
 
 export type TimelineEventV2 =
   | {
@@ -21,6 +30,7 @@ export type TimelineEventV2 =
       atMinute: number;
       when: ConditionV2[];
       effects: TimeEffectV2[];
+      narration?: EventNarrationV2;
       after?: never;
     }
   | {
@@ -32,6 +42,7 @@ export type TimelineEventV2 =
         when: ConditionV2[];
       };
       effects: TimeEffectV2[];
+      narration?: EventNarrationV2;
       atMinute?: never;
     };
 
@@ -42,6 +53,7 @@ export type TimeEventV2 = {
     atMinute: number;
     when: ConditionV2[];
     effects: TimeEffectV2[];
+    narration?: EventNarrationV2;
 };
 
 
@@ -103,6 +115,7 @@ export type OutcomeV2 = {
     when: ConditionV2[];
     effects: OutcomeEffectV2[];
     transition: TransitionV2;
+    narrateEvents?: [string, ...string[]];
 }
 export type ValueReferenceV2 =
   | {

@@ -116,7 +116,7 @@ export function buildPlayViewV2(
 }
 
 
-function resolveSceneDescription(
+export function resolveSceneDescription(
   scene: SceneV2,
   state: ScenarioState,
 ): string {
@@ -162,7 +162,7 @@ function resolveSceneDescription(
 
 }
 
-function resolveEndingDescription(
+export function resolveEndingDescription(
     ending: EndingV2,
     state: ScenarioState,
 ): string {

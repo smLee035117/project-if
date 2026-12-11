@@ -5,8 +5,11 @@ import type { TimeEventV2 ,TimelineEventV2 } from './types/scenario-v2.js';
 
 import {
     applyEffect,
+    assertActionConditionVisibleV2,
     evaluateConditions,
 } from './state-engine-v2.js';
+
+export type AppliedTimeEventV2 = { id: string; observedText?: string };
 
 function addMinutes(
     currentMinute: number,
@@ -32,6 +35,7 @@ export function advanceTimeV2(
     scenarioState: ScenarioState;
     endMinute: number;
     handledEventIds: string[];
+    appliedEvents: AppliedTimeEventV2[];
 } {
     if (
         !Number.isFinite(startMinute) ||
@@ -79,6 +83,7 @@ function advanceThroughEvents(
 
     const eventList:TimeEventV2[] = [];
     const eventIds : string[] =[];
+    const appliedEvents: AppliedTimeEventV2[] = [];
     for(const event of events) {
         
 
@@ -101,6 +106,17 @@ function advanceThroughEvents(
 
         if(evaluateConditions(nextState, event.when)) {
             nextState = applyEffect(nextState, event.effects);
+            const applied: AppliedTimeEventV2 = { id: event.id };
+            if (event.narration !== undefined) {
+                // Capture perception before any later event or action effect changes it.
+                for (const condition of event.narration.when) {
+                    assertActionConditionVisibleV2(condition);
+                }
+                if (evaluateConditions(nextState, event.narration.when)) {
+                    applied.observedText = event.narration.text;
+                }
+            }
+            appliedEvents.push(applied);
         }
     }
 
@@ -109,6 +125,7 @@ function advanceThroughEvents(
         scenarioState: nextState,
         endMinute,
         handledEventIds : eventIds,
+        appliedEvents,
     };
 }
 
@@ -185,6 +202,7 @@ export function buildScheduledTimeEventsV2(
                 atMinute : event.atMinute,
                 when : event.when,
                 effects : event.effects,
+                ...(event.narration !== undefined && { narration: event.narration }),
             };
 
             events.push(check);
@@ -201,7 +219,8 @@ export function buildScheduledTimeEventsV2(
                 id : event.eventId,
                 atMinute : progress.pending[event.eventId],
                 when : [],
-                effects : event.effects
+                effects : event.effects,
+                ...(event.narration !== undefined && { narration: event.narration }),
             }
 
 

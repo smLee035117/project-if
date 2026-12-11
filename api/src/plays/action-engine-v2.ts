@@ -5,7 +5,10 @@ import type {
     ExecuteActionResultV2,
 } from './types/play-v2.js';
 
-import type { ScenarioV2, OutcomeV2, DynamicDurationV2, ActionEvaluationContextV2 } from './types/scenario-v2.js';
+import type {
+    ScenarioV2, SceneV2, EndingV2, OutcomeV2, DynamicDurationV2, ActionEvaluationContextV2,
+} from './types/scenario-v2.js';
+import { resolveSceneDescription, resolveEndingDescription } from './play-view-builder-v2.js';
 
 
 
@@ -24,6 +27,7 @@ export {
 
 import {
     advanceTimeV2, advanceTimeUntilV2, scheduleRelativeEventsV2, buildScheduledTimeEventsV2, completeHandledEventsV2,
+    type AppliedTimeEventV2,
 } from './time-engine-v2.js';
 
 
@@ -93,6 +97,40 @@ function resolveDurationTarget(
         throw new Error(`행동 ${actionId}: 목표 시각은 ACTION_START의 player 상태만 참조할 수 있습니다.`);
     }
     return resolveValueReferenceV2(minute, context);
+}
+
+function composeResultText(
+    outcome: OutcomeV2,
+    appliedEvents: AppliedTimeEventV2[],
+    state: ScenarioState,
+    scene: SceneV2,
+    ending: EndingV2 | undefined,
+): string {
+    const { narrateEvents, resultText } = outcome;
+    if (narrateEvents === undefined) {
+        return resultText;
+    }
+
+    const requested = new Set(narrateEvents);
+    const observed = appliedEvents.flatMap(({ id, observedText }) =>
+        observedText !== undefined && requested.delete(id) && !resultText.includes(observedText)
+            ? [observedText]
+            : [],
+    );
+    if (observed.length === 0) {
+        return resultText;
+    }
+
+    const description = ending === undefined
+        ? resolveSceneDescription(scene, state)
+        : resolveEndingDescription(ending, state);
+    let text = resultText;
+    for (const narration of observed) {
+        if (!description.includes(narration) && !text.includes(narration)) {
+            text = text === '' ? narration : `${text}\n${narration}`;
+        }
+    }
+    return text;
 }
 
 export function executeActionV2(
@@ -185,12 +223,25 @@ export function executeActionV2(
 
 
 
-    const nextScenarioState = applyOutcomeEffects(actionContext, outcome.effects);
+    let effects = outcome.effects;
+    if (scenario.autoTrack !== undefined) {
+        // Append the writes so the outcome and effect conditions keep their pre-effect snapshot.
+        const { endMinutePath, fromScenePath } = scenario.autoTrack;
+        effects = [...effects];
+        if (endMinutePath !== undefined) {
+            effects.push({ type: 'SET', path: endMinutePath, value: timeResult.endMinute });
+        }
+        if (fromScenePath !== undefined && outcome.transition.type !== 'END') {
+            effects.push({ type: 'SET', path: fromScenePath, value: scene.id });
+        }
+    }
+    const nextScenarioState = applyOutcomeEffects(actionContext, effects);
 
 
-     let nextStageId = playData.currentStageId;
+     let nextScene = scene;
 
      let nextEndingId = playData.endingId;
+     let completedEnding: EndingV2 | undefined;
 
      let nextPlayState: PlayDataV2['state'] = playData.state;
 
@@ -198,19 +249,19 @@ export function executeActionV2(
     if (outcome.transition.type === 'GOTO') {
         const nextSceneId = outcome.transition.sceneId;
 
-        const nextScene = scenario.scenes.find(
+        const destination = scenario.scenes.find(
             (scene) => scene.id === nextSceneId
         );
 
-        if (nextScene === undefined) {
+        if (destination === undefined) {
             throw new Error('유효한 다음 장면 정보가 없습니다.');
         }
 
         // 1. 변경 전에 모든 위치 정보 검증
-        if (nextScene.location !== undefined) {
+        if (destination.location !== undefined) {
             if (
-                typeof nextScene.location !== 'string' ||
-                nextScene.location.trim().length === 0 ||
+                typeof destination.location !== 'string' ||
+                destination.location.trim().length === 0 ||
                 typeof nextScenarioState.player.location !== 'string'
             ) {
                 throw new Error(
@@ -220,7 +271,7 @@ export function executeActionV2(
         }
 
         // 2. 검증 완료 후 상태 변경
-        nextStageId = nextScene.id;
+        nextScene = destination;
 
         if (nextScene.location !== undefined) {
             nextScenarioState.player.location = nextScene.location;
@@ -244,6 +295,7 @@ export function executeActionV2(
         }
 
         nextEndingId = endingId;
+        completedEnding = ending;
         nextPlayState = ending.state;
     }
 
@@ -271,10 +323,12 @@ export function executeActionV2(
 
 
 
+    const resultText = composeResultText(outcome, timeResult.appliedEvents, nextScenarioState, nextScene, completedEnding);
+
     return {
         playData : {
             ...playData,
-            currentStageId: nextStageId,
+            currentStageId: nextScene.id,
             scenarioState: nextScenarioState,
             storyTimeMinutes: timeResult.endMinute,
             version: playData.version + 1,
@@ -283,10 +337,10 @@ export function executeActionV2(
                 {
                     sequence: playData.version + 1,
                     fromSceneId: scene.id,
-                    toSceneId: nextStageId,
+                    toSceneId: nextScene.id,
                     actionId: action.id,
                     actionText: action.text,
-                    resultText: outcome.resultText,
+                    resultText,
                     startedAtMinute: playData.storyTimeMinutes,
                     endedAtMinute: timeResult.endMinute,
                 },
@@ -295,7 +349,7 @@ export function executeActionV2(
             state: nextPlayState,
             timelineProgress: nextTimelineProgress,
         } ,
-        resultText : outcome.resultText,
+        resultText,
 
     };
 
