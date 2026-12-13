@@ -18,7 +18,7 @@ import {
     type ScenarioSummaryV2,
 } from './scenario-loader-v2.js';
 
-import { isLoopbackRequest } from './local-request.js';
+import { isLocalDevelopmentRequest } from './development-access.js';
 
 
 
@@ -27,9 +27,7 @@ export class DevPlaygroundController {
   constructor(private readonly playsService: PlaysService) {}
 
     private assertLocalDevelopment(request: Request): void {
-        const isLoopback = isLoopbackRequest(request);
-
-        if (process.env.NODE_ENV !== 'development' || !isLoopback) {
+        if (!isLocalDevelopmentRequest(request)) {
             throw new NotFoundException();
         }
     }

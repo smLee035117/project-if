@@ -22,15 +22,20 @@ import { GiveUpPlayV2Dto } from './dto/give-up-play-v2.dto.js';
 
 import { isScenarioPublishedV2 } from './scenario-registry-v2.js';
 
-import { isLoopbackRequest } from './local-request.js';
+import { isLocalDevelopmentRequest } from './development-access.js';
 
 import { GUEST_SESSION_TTL_MS } from '../config/session-policy.js';
-import { getClientIpKey } from '../guest/client-ip.js';
+import { getClientIpKey, readTrustedProxies } from '../guest/client-ip.js';
 import { GuestCreationLimitException } from '../guest/guest-creation-limit.exception.js';
 
 
 @Controller('v2/plays')
 export class PlaysV2Controller {
+  private readonly trustedProxies = readTrustedProxies(
+    process.env.TRUST_PROXY_HOPS,
+    process.env.TRUST_PROXY_ADDRESSES,
+  );
+
   constructor(
     private readonly playsService: PlaysService,
   ) {}
@@ -46,15 +51,12 @@ export class PlaysV2Controller {
   }> {
 
 
-    const isDevelopment =
-        process.env.NODE_ENV === 'development';
-
     const isTest =
         process.env.NODE_ENV === 'test';
 
     const canAccessUnpublished =
         isTest ||
-        (isDevelopment && isLoopbackRequest(request));
+        isLocalDevelopmentRequest(request);
 
     if (
         !canAccessUnpublished &&
@@ -72,7 +74,7 @@ export class PlaysV2Controller {
         typeof token === 'string'
           ? token
           : undefined,
-        getClientIpKey(request),
+        getClientIpKey(request, this.trustedProxies),
       ).catch((error: unknown) => {
         if (error instanceof GuestCreationLimitException) {
           response.setHeader('Retry-After', String(error.retryAfterSeconds));

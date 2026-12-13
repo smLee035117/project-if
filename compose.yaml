@@ -17,6 +17,7 @@ services:
       DB_NAME: project_if
       REDIS_URL: redis://redis:6379
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      TRUST_PROXY_ADDRESSES: ${TRUST_PROXY_ADDRESSES:-}
     depends_on:
       redis:
         condition: service_healthy

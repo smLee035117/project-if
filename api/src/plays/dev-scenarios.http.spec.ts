@@ -81,6 +81,17 @@ describe('Dev Scenarios HTTP', () => {
         ]);
     });
 
+    it('X-Forwarded-For로 loopback인 것처럼 꾸민 요청은 거부한다', async () => {
+        vi.stubEnv('NODE_ENV', 'development');
+        vi.mocked(isLoopbackRequest).mockReturnValue(true);
+
+        const response = await request(app.getHttpServer())
+            .get('/dev/scenarios')
+            .set('X-Forwarded-For', '127.0.0.1');
+
+        expect(response.status).toBe(404);
+    });
+
     it.each([
         ['development', false],
         ['production', true],

@@ -5,17 +5,9 @@ import { ValidationPipe } from '@nestjs/common';
 
 import cookieParser from 'cookie-parser';
 
-import type { NestExpressApplication } from '@nestjs/platform-express';
-
-import { parseTrustProxyHops } from './guest/client-ip.js';
-
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
-
-  // 프록시 뒤에서 실제 클라이언트 IP를 구분할 수 있게 합니다.
-  app.set('trust proxy', parseTrustProxyHops(process.env.TRUST_PROXY_HOPS));
-
+  const app = await NestFactory.create(AppModule);
 
   app.use(cookieParser());
 

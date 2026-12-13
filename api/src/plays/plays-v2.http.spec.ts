@@ -315,6 +315,30 @@ describe('Plays V2 HTTP', () => {
     return playData;
   }
 
+    it('제거된 시나리오의 남은 플레이는 404를 반환하고 변경하지 않는다', async () => {
+        const playData = await prepareOwnedV2Play();
+        playData.scenarioId = 'removed_scenario_01';
+        redisMock.getActivePlayIdV2.mockResolvedValue('test-play');
+
+        const server = app.getHttpServer();
+        const cookie = `guest_token=${validToken}`;
+        const responses = await Promise.all([
+            request(server).get('/v2/plays/test-play').set('Cookie', cookie),
+            request(server).get('/v2/plays/active/removed_scenario_01')
+                .set('Cookie', cookie),
+            request(server).post('/v2/plays/test-play/actions')
+                .set('Cookie', cookie)
+                .send({ actionId: 'E01-A', expectedVersion: 0 }),
+            request(server).post('/v2/plays/test-play/give-up')
+                .set('Cookie', cookie)
+                .send({ expectedVersion: 0 }),
+        ]);
+
+        expect(responses.map(({ status }) => status))
+            .toEqual([404, 404, 404, 404]);
+        expect(redisMock.updatePlayV2IfVersion).not.toHaveBeenCalled();
+    });
+
     it('V2 행동 실행 성공 시 결과와 변경된 view를 반환한다', async () => {
     await prepareOwnedV2Play();
 
@@ -572,6 +596,22 @@ describe('Plays V2 HTTP', () => {
 
     });
 
+
+    it('등록을 제거한 작품의 이전 플레이를 조회하거나 변경할 수 없다', async () => {
+        const play = await prepareOwnedV2Play();
+        play.scenarioId = 'apartment_fire_01';
+        play.scenarioVersion = '1.3.0-content.4';
+
+        const http = request(app.getHttpServer());
+        const cookie = `guest_token=${validToken}`;
+        await http.get('/v2/plays/test-play').set('Cookie', cookie).expect(404);
+        await http.post('/v2/plays/test-play/actions').set('Cookie', cookie)
+            .send({ actionId: 'A01', expectedVersion: 0 }).expect(404);
+        await http.post('/v2/plays/test-play/give-up').set('Cookie', cookie)
+            .send({ expectedVersion: 0 }).expect(404);
+
+        expect(redisMock.updatePlayV2IfVersion).not.toHaveBeenCalled();
+    });
 
     it('V2 활성 플레이 조회 시 기존 playId와 공개 view를 반환한다', async () => {
         const playData = await prepareOwnedV2Play();
