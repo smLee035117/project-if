@@ -15,6 +15,8 @@ npm run scenario:check-pilot
 
 원본을 수정한 뒤 다시 컴파일한다. `--check`는 출력 파일을 읽어 UTF-8·LF 기준으로 바이트를 비교한다. CI의 API 테스트도 체크인된 파일럿 JSON을 매번 재컴파일해 비교한다. `--explore`는 생성 JSON을 실제 엔진에 넣고 가용한 행동을 탐색한다. `--strict`는 경로 검증까지 수행하고, 실제 오류 또는 지정 한도에서 탐색을 완료하지 못하면 실패한다. 컴파일·검증 실패 시 출력 파일을 교체하지 않는다.
 
+부재중의 `npm run scenario:check-absence`는 체크인된 생성 예제 `scenario-examples/absence-release.json`과 바이트를 비교하고 5,000개 상태·깊이 40 한도로 탐색한다. CI도 같은 명령을 사용한다. 버전별 배포 JSON을 등록하거나 공개 포인터를 바꿀 때는 [콘텐츠 전환 절차](ABSENCE_PHASE6_RELEASE.md)를 따른다.
+
 ## 원본 문법
 
 | 작성할 내용 | 원본의 표현 |
