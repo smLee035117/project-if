@@ -13,3 +13,8 @@ main {
   margin: 0 auto;
   padding: 32px;
 }
+
+/* 시나리오 본문의 줄바꿈과 문단 구분을 유지합니다. */
+.story-text {
+  white-space: pre-line;
+}

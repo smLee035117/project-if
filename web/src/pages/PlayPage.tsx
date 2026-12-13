@@ -200,7 +200,7 @@ function PlaySession({ playId }: { playId: string }) {
       {resultText && (
         <section aria-live="polite">
           <h2>행동 결과</h2>
-          <p>{resultText}</p>
+          <p className="story-text">{resultText}</p>
         </section>
       )}
 
@@ -225,7 +225,7 @@ function PlaySession({ playId }: { playId: string }) {
         <>
           <section>
             <h2>현재 상황</h2>
-            <p>{view.sceneDescription}</p>
+            <p className="story-text">{view.sceneDescription}</p>
           </section>
 
           <section>

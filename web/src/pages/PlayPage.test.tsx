@@ -29,6 +29,7 @@ import {
 } from 'react-router-dom'
 
 import PlayPage from './PlayPage'
+import indexCss from '../index.css?raw'
 import { getPlay } from '../api/plays'
 import { ApiError } from '../api/http'
 
@@ -428,5 +429,85 @@ describe('PlayPage', () => {
         name: '바로 퇴근한다',
       }),
     ).toBeEnabled()
+  })
+
+  describe('시나리오 본문의 줄바꿈', () => {
+    let style: HTMLStyleElement
+
+    beforeEach(() => {
+      style = document.createElement('style')
+      style.textContent = indexCss
+      document.head.append(style)
+    })
+
+    afterEach(() => {
+      style.remove()
+    })
+
+    function expectLineBreaksPreserved(text: string) {
+      const element = screen.getByText(
+        (_, node) => node?.tagName === 'P' && node.textContent === text,
+      )
+
+      expect(getComputedStyle(element).whiteSpace).toBe('pre-line')
+    }
+
+    it('장면 서술과 행동 결과의 문단 구분을 유지한다', async () => {
+      const user = userEvent.setup()
+
+      vi.mocked(getPlay).mockResolvedValue(
+        makeView({ sceneDescription: '장면 첫 문단\n\n장면 둘째 문단' }),
+      )
+      vi.mocked(executeAction).mockResolvedValue({
+        view: makeView({
+          version: 1,
+          sceneDescription: '다음 장면\n\n다음 문단',
+        }),
+        resultText: '결과 첫 문단\n\n결과 둘째 문단',
+        notice: null,
+      })
+
+      renderPlayPage()
+
+      await screen.findByText('현재 상황')
+      expectLineBreaksPreserved('장면 첫 문단\n\n장면 둘째 문단')
+
+      await user.click(screen.getByRole('button', { name: '바로 퇴근한다' }))
+
+      await screen.findByText('행동 결과')
+      expectLineBreaksPreserved('결과 첫 문단\n\n결과 둘째 문단')
+      expectLineBreaksPreserved('다음 장면\n\n다음 문단')
+    })
+
+    it('엔딩 설명과 행동 이력의 문단 구분을 유지한다', async () => {
+      vi.mocked(getPlay).mockResolvedValue(
+        makeView({
+          state: 'CLEARED',
+          ending: {
+            id: 'ENDING',
+            title: '엔딩',
+            description: '엔딩 첫 문단\n\n엔딩 둘째 문단',
+          },
+          actionHistory: [
+            {
+              sequence: 1,
+              fromSceneId: 'FROM',
+              toSceneId: 'TO',
+              actionId: 'ACTION',
+              actionText: '행동',
+              startedAtMinute: 0,
+              endedAtMinute: 1,
+              resultText: '이력 첫 문단\n\n이력 둘째 문단',
+            },
+          ],
+        }),
+      )
+
+      renderPlayPage()
+
+      await screen.findByText('플레이 기록')
+      expectLineBreaksPreserved('엔딩 첫 문단\n\n엔딩 둘째 문단')
+      expectLineBreaksPreserved('이력 첫 문단\n\n이력 둘째 문단')
+    })
   })
 })

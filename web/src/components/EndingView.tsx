@@ -34,7 +34,7 @@ export default function EndingView({
           : '실패'}
       </p>
 
-      <p>{view.ending?.description}</p>
+      <p className="story-text">{view.ending?.description}</p>
 
       <h3>플레이 기록</h3>
 
@@ -55,7 +55,9 @@ export default function EndingView({
               {entry.endedAtMinute}분
             </p>
 
-            {entry.resultText && <p>{entry.resultText}</p>}
+            {entry.resultText && (
+              <p className="story-text">{entry.resultText}</p>
+            )}
           </li>
         ))}
       </ol>
