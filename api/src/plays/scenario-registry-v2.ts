@@ -31,8 +31,11 @@ export const scenarioRegistry: Record<string, ScenarioRegistrationV2> = {
         published: true,
     },
     absence_01: {
-        currentVersion: '0.6.0-candidate.8.1',
-        versions: { '0.6.0-candidate.8.1': 'absence_01.json' },
+        currentVersion: '0.6.0',
+        versions: {
+            '0.6.0-candidate.8.1': 'absence_01.json',
+            '0.6.0': 'versions/absence_01/0.6.0.json',
+        },
         published: true,
     },
 };

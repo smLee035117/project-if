@@ -1,6 +1,13 @@
-# 부재중 Phase 6B 운영 전환 준비
+# 부재중 Phase 6 공개 버전 전환
 
-현재 운영은 `absence_01@0.6.0-candidate.8.1`이며 파일은 `data/absence_01.json`이다. 전환 후보에는 `0.6.0`을 부여했다. 후보 JSON은 `api/scenario-examples/absence-release.json`에 보관하고 운영 레지스트리에 등록하지 않았다. 후보 파일의 SHA-256은 `2bc0a772667ca59ac28bd0296f4c8f5a4aa48b5855a500bb6175e19536db60f8`이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts) · [후보 매니페스트](../api/scenario-sources/absence/manifest.yaml)
+개발 브랜치의 `absence_01.currentVersion`은 `0.6.0`이다. 레지스트리는 두 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
+
+| 버전 | 등록 파일 | SHA-256 |
+| --- | --- | --- |
+| `0.6.0-candidate.8.1` | `data/absence_01.json` | `3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add` |
+| `0.6.0` | `data/versions/absence_01/0.6.0.json` | `2bc0a772667ca59ac28bd0296f4c8f5a4aa48b5855a500bb6175e19536db60f8` |
+
+`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
 
 ## 버전별 플레이 처리
 
@@ -8,10 +15,10 @@
 
 Redis 키와 MySQL 스키마는 기존 구조를 사용한다. 동시성에 쓰이는 플레이 리비전인 `view.version`과 콘텐츠 버전은 별개다. 기존 ID와 이력은 해당 콘텐츠 버전으로 실행하고 저장한다. 종료 결과 복구는 pending에 이미 확정된 콘텐츠 버전과 이력을 MySQL에 저장하므로 파일을 다시 해석할 필요가 없다. 같은 게스트·시나리오의 활성 플레이 제한은 버전을 건너 유지된다.
 
-## 승인 후 전환 순서
+## 배포와 롤백 순서
 
 1. 후보의 바이트 동일성, 제한 회귀 결과와 엄격 탐색 범위를 확인하고 전환 승인을 받는다. 운영 파일과 버전 이름을 재사용해 덮어쓰지 않는다.
-2. `absence-release.json`을 `data/versions/absence_01/0.6.0.json` 같은 별도 경로에 배포하고 `absence_01`의 `versions`에 추가한다. `0.6.0-candidate.8.1`의 파일 및 매핑을 유지한다.
+2. 공개 포인터가 `0.6.0-candidate.8.1`인 상태에서 두 파일과 `versions` 매핑을 함께 배포한다. 이미지 안에서 각 파일의 SHA-256을 확인한다.
 3. `currentVersion`을 변경하기 전에 모든 서비스 인스턴스가 두 버전의 파일과 매핑을 읽을 수 있는지 확인한다. 그런 뒤 `currentVersion`을 `0.6.0`으로 전환한다. 두 버전에서 신규 생성·조회·행동·종료 및 pending 복구를 점검한다.
 4. 되돌릴 때는 신규 생성 포인터만 기존 버전으로 복원하고, 후보 버전 플레이가 계속 조회·진행·복구될 수 있도록 두 파일을 유지한다. DB 이력을 버전 간 비교할 때는 `(scenario_version, fromSceneId, actionId)`를 사용한다. [행동 ID 매핑](../api/scenario-sources/absence/action-id-map.json)
 
@@ -35,4 +42,5 @@ npm run scenario:compile -- scenario-sources/absence/manifest.yaml scenario-exam
 ## 리뷰에서 발견한 경계
 
 - **M1.** `extra_leave_talk/explain_fire` 결과의 `player.fireSource` 가드를 복원했다. `none`, `rumor`, `hearsay`, `witness`, `direct` 외의 값에선 기존과 동일하게 결과를 고르지 못한다. 독립 리뷰에서 후보만 성공했던 768개 조합을 회귀 테스트한다. 변환 규칙은 작성 도구의 모듈에 두고 Phase 2 테스트가 그 모듈을 참조한다.
+- **M1 도달성.** 최종 전환 점검에서 두 JSON의 초기값과 결과·시간 사건·자동 기록의 쓰기를 대조했다. `player.fireSource`는 `none`에서 시작하며, 기존 766개와 신규 578개 쓰기는 모두 `rumor`, `hearsay`, `witness`, `direct` 중 고정값을 대입한다. 상위 또는 하위 경로를 건드리는 쓰기도 없으므로 정상 플레이는 다섯 값 안에 머문다. 두 버전의 `explain_fire` 결과 선택을 4,608개 조합에서 다시 비교했으며, 양쪽이 실패한 768개는 전부 합성값 `__other__`에서 나왔다.
 - **M2.** 공용홀 대기의 경보 텍스트는 관찰한 사건에서 결과문으로 합성된다. `solo_alarm`의 실제 표시 문장에 같은 문자열을 추가하면 중복 제거로 행동 결과와 이력의 `resultText`가 빈 문자열이 된다. 경보를 결과에서 보여 주려면 도착 지문에 동일 문장을 추가하지 않는다. 지문으로 옮기는 것이 의도적이면 결과와 이력 변화도 함께 검토한다. 테스트는 정상 192개 조합과 중복 문장이 들어간 경우를 확인한다.
