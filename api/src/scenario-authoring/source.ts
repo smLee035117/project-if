@@ -173,7 +173,7 @@ export function emit(
     if (value instanceof Map) {
         const type = value.get('type')?.value;
         const hasFact = (type === 'APPEND_UNIQUE' || type === 'REMOVE') && value.get('path')?.value === 'knowledge.knownFacts';
-        return Object.fromEntries([...value.keys()].sort().map((key) => [
+        return Object.fromEntries([...value.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((key) => [
             key, emit(value.get(key)!, locations, usages, path ? `${path}.${key}` : key, references, key === 'value' && hasFact),
         ]));
     }

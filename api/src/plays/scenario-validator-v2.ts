@@ -10,7 +10,6 @@ import { isScenarioMinuteV2 } from './time-engine-v2.js';
 import {
     assertActionConditionVisibleV2,
 } from './state-engine-v2.js';
-import { isObject } from 'class-validator';
 
 // null과 배열을 제외한 객체인지 확인
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -860,6 +859,14 @@ if (value.timeEvents !== undefined) {
         !isNonEmptyString(scene.location)
         ) {
         throw new Error(`${sceneLabel}.location이 올바르지 않습니다.`);
+        }
+
+        // 이 장면으로 이동할 때 엔진이 player.location을 갱신합니다.
+        if (
+            scene.location !== undefined &&
+            typeof value.initialState.player.location !== 'string'
+        ) {
+            throw new Error(`${sceneLabel}.location을 사용하려면 initialState.player.location이 문자열이어야 합니다.`);
         }
 
         if (

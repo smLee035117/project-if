@@ -43,8 +43,7 @@ export class RedisService
 
     await this.client.connect();
 
-    const result = await this.client.ping();
-    console.log(result);
+    await this.client.ping();
   }
 
   async onModuleDestroy(): Promise<void> {

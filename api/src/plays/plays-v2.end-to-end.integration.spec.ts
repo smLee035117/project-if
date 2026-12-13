@@ -561,7 +561,7 @@ test('실제 동시 종료 요청에서는 하나만 성공한다', async () => 
     ]);
 
     expect(
-        [responseA.status, responseB.status].sort(),
+        [responseA.status, responseB.status].sort((a, b) => a - b),
     ).toEqual([200, 409]);
 
     const successful =
@@ -815,7 +815,7 @@ test('V2 행동 요청과 포기 요청이 경쟁하면 하나만 성공한다',
     expect([
         actionResponse.status,
         giveUpResponse.status,
-    ].sort()).toEqual([200, 409]);
+    ].sort((a, b) => a - b)).toEqual([200, 409]);
 
     const finalData = await redisService.getPlayV2(playId);
     const rows = await getSavedResults(playId);

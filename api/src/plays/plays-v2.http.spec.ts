@@ -402,7 +402,7 @@ describe('Plays V2 HTTP', () => {
     ]);
 
     expect(
-        [responseA.status, responseB.status].sort(),
+        [responseA.status, responseB.status].sort((a, b) => a - b),
     ).toEqual([200, 409]);
 
     expect(redisMock.updatePlayV2IfVersion)

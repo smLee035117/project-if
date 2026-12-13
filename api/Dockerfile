@@ -16,6 +16,8 @@ WORKDIR /app/api
 COPY api/package.json api/package-lock.json ./
 RUN npm ci --omit=dev
 
+ENV NODE_ENV=production
+
 COPY --from=build /app/api/dist ./dist
 COPY api/public ./public
 COPY data/ /app/data/

@@ -27,19 +27,40 @@ export async function listScenariosV2(
     const publishedEntries = Object.entries(scenarioRegistry)
         .filter(([, registration]) => includeUnpublished || registration.published);
 
-    const result = publishedEntries.map(async ([id]) => {
+    const results = await Promise.allSettled(
+        publishedEntries.map(async ([id]) => {
+            const scenario = await loadScenarioV2(id);
 
-        const scenario = await loadScenarioV2(id);
+            return {
+                scenarioId: scenario.scenarioId,
+                title: scenario.title,
+                version: scenario.version,
+            };
+        }),
+    );
 
-        return {
-            scenarioId: scenario.scenarioId,
-            title: scenario.title,
-            version: scenario.version,
-        };
+    const summaries: ScenarioSummaryV2[] = [];
+    const errors: unknown[] = [];
 
+    results.forEach((result, index) => {
+        if (result.status === 'fulfilled') {
+            summaries.push(result.value);
+            return;
+        }
+
+        errors.push(result.reason);
+        console.error(
+            `시나리오를 목록에서 제외했습니다: ${publishedEntries[index][0]}`,
+            result.reason,
+        );
     });
 
-    return await Promise.all(result);
+    // 하나도 읽지 못했다면 작품이 없는 것이 아니라 서버 장애이므로 오류로 알립니다.
+    if (summaries.length === 0 && errors.length > 0) {
+        throw errors[0];
+    }
+
+    return summaries;
 }
 
 export async function loadScenarioV2(

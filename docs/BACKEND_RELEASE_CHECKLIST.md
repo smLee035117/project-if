@@ -12,7 +12,7 @@
 
 | 확인 영역 | 공개 전 확인 조건 |
 | --- | --- |
-| 실행 모드와 준비 상태 | 실제 프로세스에 `NODE_ENV=production`을 주입합니다. `start:prod`는 실행 모드를 설정하지 않습니다. API `GET /`와 공개 목록 응답을 확인하고, 외부에서 V1 및 개발 경로와 비공개 시작이 차단되는지 확인합니다. 현재 Compose에서 별도 상태 검사를 정의한 서비스는 Redis와 MySQL입니다. |
+| 실행 모드와 준비 상태 | API 이미지의 기본값은 `NODE_ENV=production`입니다. 저장소의 `compose.yaml`은 로컬 HTTP용으로 `local`을 주입하므로, 이 파일로 배포할 때는 `API_NODE_ENV=production`을 설정합니다. 이미지 없이 `start:prod`로 실행할 때도 직접 설정합니다. API `GET /`와 공개 목록 응답을 확인하고, 외부에서 V1 및 개발 경로와 비공개 시작이 차단되는지 확인합니다. 현재 Compose에서 별도 상태 검사를 정의한 서비스는 Redis와 MySQL입니다. |
 | 설정과 접속 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `REDIS_URL`, `PORT`를 확인합니다. DB와 Redis는 내부 네트워크에서만 연결하고 자격 증명은 배포 설정과 로그에서 보호합니다. |
 | 클라이언트 IP | 프록시 뒤에 배포하면 `TRUST_PROXY_HOPS`를 실제 프록시 단계 수로 설정합니다. 설정하지 않으면 모든 사용자가 프록시 IP 하나로 집계되어 새 게스트 발급 한도(10분에 30회)를 함께 소진합니다. 실제보다 크게 설정하면 클라이언트가 IP를 위조할 수 있습니다. 직접 접속한 요청과 프록시를 거친 요청의 제한이 분리되는지 확인합니다. |
 | MySQL 초기화·백업 | 빈 DB에는 [기본 스키마](../db/schema.sql), [V1 결과 테이블](../db/001_user_play_log.sql), [V2 결과 테이블](../db/002_user_play_log_v2.sql), [행동 이력 SQL](../db/migrations/20261118_add_action_history_v2.sql)을 순서대로 적용합니다. Compose 초기화는 새 볼륨에서 실행됩니다. 기존 DB에서 `action_history`의 존재 여부와 백업·복원을 확인합니다. |

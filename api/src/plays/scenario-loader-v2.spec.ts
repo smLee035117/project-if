@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
     loadScenarioV2,
     listScenariosV2,
@@ -101,6 +101,43 @@ describe('listScenariosV2', () => {
                 'version',
             ]);
         }
+    });
+
+    describe('읽지 못하는 시나리오가 있을 때', () => {
+        const saved = { ...scenarioRegistry };
+
+        function breakScenario(id: string): void {
+            scenarioRegistry[id] = {
+                ...saved[id],
+                versions: { [saved[id].currentVersion]: 'missing-file.json' },
+            };
+        }
+
+        afterEach(() => {
+            Object.assign(scenarioRegistry, saved);
+            vi.restoreAllMocks();
+        });
+
+        it('해당 작품만 제외하고 오류를 기록한다', async () => {
+            const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+            breakScenario('absence_01');
+
+            expect((await listScenariosV2()).map(scenario => scenario.scenarioId))
+                .toEqual(['office_fire_01']);
+            expect(errorLog).toHaveBeenCalledExactlyOnceWith(
+                expect.stringContaining('absence_01'),
+                expect.any(ScenarioVersionNotFoundError),
+            );
+        });
+
+        it('모두 읽지 못하면 빈 목록 대신 오류를 낸다', async () => {
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            breakScenario('absence_01');
+            breakScenario('office_fire_01');
+
+            await expect(listScenariosV2())
+                .rejects.toBeInstanceOf(ScenarioVersionNotFoundError);
+        });
     });
 
     it('false를 전달하면 공개 시나리오만 반환한다', async () => {

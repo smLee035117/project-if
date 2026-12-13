@@ -4,5 +4,7 @@ services:
     build:
       target: build
     ports: !reset []
+    environment:
+      NODE_ENV: test
     volumes:
       - ./data:/app/data:ro

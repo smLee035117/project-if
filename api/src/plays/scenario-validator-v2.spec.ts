@@ -20,6 +20,18 @@ describe('validateScenarioV2', () => {
         expect(() => validateScenarioV2(scenario)).not.toThrow();
     });
 
+    it('위치가 있는 장면을 쓰면서 초기 위치가 없으면 거부한다', () => {
+        const scenario = loadTestScenario();
+        scenario.scenes[0].location = 'HOME_LIVING';
+
+        expect(() => validateScenarioV2(scenario)).not.toThrow();
+
+        delete scenario.initialState.player.location;
+
+        expect(() => validateScenarioV2(scenario))
+            .toThrow('initialState.player.location');
+    });
+
 
     function loadTestScenario(): ScenarioV2 {
         return {

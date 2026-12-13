@@ -60,8 +60,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
     }
 
     async checkConnection(): Promise<void> {
-        const [rows] = await this.pool.query('SELECT 1 AS ok');
-        console.log(rows);
+        await this.pool.query('SELECT 1 AS ok');
     }
 
     async onModuleInit(): Promise<void> {
@@ -70,7 +69,6 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
 
     async onModuleDestroy(): Promise<void> {
         await this.pool.end();
-         console.log('End')
     }
 
     async createGuestUser(): Promise<number> {
