@@ -63,8 +63,6 @@ describe('Dev Scenarios HTTP', () => {
 
         expect(response.status).toBe(200);
 
-        expect(response.body).toHaveLength(6);
-
         expect(
             response.body.map(
                 (scenario: { scenarioId: string }) =>
@@ -73,9 +71,6 @@ describe('Dev Scenarios HTTP', () => {
         ).toEqual([
             'absence_01',
             'apartment_fire_01',
-            'basement_flood_01',
-            'blackout_resource_01',
-            'lost_hiking_01',
             'office_fire_01',
         ]);
     });

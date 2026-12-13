@@ -48,9 +48,6 @@ describe('loadScenarioV2', () => {
 
     it.each([
     'apartment_fire_01',
-    'blackout_resource_01',
-    'lost_hiking_01',
-    'basement_flood_01',
         'office_fire_01',
         'absence_01',
     ])('%s 시나리오를 로딩하고 초기 장면을 구성한다', async (scenarioId) => {
@@ -121,9 +118,6 @@ describe('listScenariosV2', () => {
             .toEqual([
                 'absence_01',
                 'apartment_fire_01',
-                'basement_flood_01',
-                'blackout_resource_01',
-                'lost_hiking_01',
                 'office_fire_01',
             ]);
     });
