@@ -9,9 +9,17 @@ import type { PlayDataV2 } from '../plays/types/play-v2.js';
 
 import { isDeepStrictEqual } from 'node:util';
 
-import { GUEST_SESSION_TTL_DAYS } from '../config/session-policy.js';
+import {
+  EXPIRED_SESSION_GRACE_DAYS,
+  GUEST_SESSION_TTL_DAYS,
+} from '../config/session-policy.js';
 
 interface GuestSessionRow extends RowDataPacket {
+  user_no: number;
+}
+
+interface ExpiredSessionRow extends RowDataPacket {
+  token_hash: string;
   user_no: number;
 }
 
@@ -119,6 +127,67 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
     }
 
 
+    // 만료된 세션을 한 묶음 삭제하고, 완료 기록이 없는 게스트는 사용자 행도 삭제합니다.
+    // 삭제한 세션 수를 반환합니다.
+    async deleteExpiredGuests(
+        excludedUserIds: number[],
+        limit: number,
+    ): Promise<number> {
+        // 삭제 대상을 잠금 없이 먼저 조회해 새 세션 발급을 막지 않습니다.
+        const [sessions] = await this.pool.query<ExpiredSessionRow[]>(
+            `SELECT token_hash, user_no
+            FROM guest_sessions
+            WHERE expires_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? DAY)
+            ${excludedUserIds.length > 0 ? 'AND user_no NOT IN (?)' : ''}
+            LIMIT ?`,
+            excludedUserIds.length > 0
+                ? [EXPIRED_SESSION_GRACE_DAYS, excludedUserIds, limit]
+                : [EXPIRED_SESSION_GRACE_DAYS, limit],
+        );
+
+        if (sessions.length === 0) {
+            return 0;
+        }
+
+        const connection = await this.pool.getConnection();
+
+        try {
+            await connection.beginTransaction();
+
+            await connection.query(
+                'DELETE FROM guest_sessions WHERE token_hash IN (?)',
+                [sessions.map((session) => session.token_hash)],
+            );
+
+            await connection.query(
+                `DELETE FROM users
+                WHERE user_no IN (?)
+                AND user_type = 0
+                AND NOT EXISTS (
+                    SELECT 1 FROM guest_sessions
+                    WHERE guest_sessions.user_no = users.user_no
+                )
+                AND NOT EXISTS (
+                    SELECT 1 FROM user_play_log
+                    WHERE user_play_log.user_no = users.user_no
+                )
+                AND NOT EXISTS (
+                    SELECT 1 FROM user_play_log_v2
+                    WHERE user_play_log_v2.user_no = users.user_no
+                )`,
+                [sessions.map((session) => session.user_no)],
+            );
+
+            await connection.commit();
+
+            return sessions.length;
+        } catch (error: unknown) {
+            await connection.rollback();
+            throw error;
+        } finally {
+            connection.release();
+        }
+    }
 
     async savePlayResult(
         playId: string,

@@ -14,6 +14,7 @@ services:
       DB_PASSWORD: ${DOCKER_DB_PASSWORD:?required}
       DB_NAME: project_if
       REDIS_URL: redis://redis:6379
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
     depends_on:
       redis:
         condition: service_healthy

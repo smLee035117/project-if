@@ -9,6 +9,7 @@ import {
   generateGuestToken,
   hashGuestToken,
 } from '../guest/guest-token.js';
+import { GuestCreationLimitException } from '../guest/guest-creation-limit.exception.js';
 import { createPlayId } from './play-id.js';
 
 
@@ -34,7 +35,7 @@ export class PlaysService {
 
 
 
-  async getOrCreateGuest(guestToken?: string) {
+  async getOrCreateGuest(guestToken: string | undefined, clientIpKey: string) {
     // 기존 게스트 조회
     if (guestToken && /^[0-9a-f]{64}$/.test(guestToken)) {
       const tokenHash = hashGuestToken(guestToken);
@@ -48,6 +49,14 @@ export class PlaysService {
           newToken: null,
         };
       }
+    }
+
+    // 쿠키 없이 반복 요청해 사용자 행을 무제한으로 만들지 못하게 합니다.
+    const retryAfterSeconds =
+      await this.redisService.consumeGuestCreation(clientIpKey);
+
+    if (retryAfterSeconds !== null) {
+      throw new GuestCreationLimitException(retryAfterSeconds);
     }
 
     // 신규 게스트 생성
@@ -131,7 +140,8 @@ export class PlaysService {
 
   async startPlayV2(
     scenarioId: string,
-    guestToken?: string,
+    guestToken: string | undefined,
+    clientIpKey: string,
   ): Promise<{
     playId: string;
     view: PlayViewV2;
@@ -143,7 +153,7 @@ export class PlaysService {
 
     // 기존 게스트 인증 구조 재사용
     const { userId, newToken } =
-      await this.getOrCreateGuest(guestToken);
+      await this.getOrCreateGuest(guestToken, clientIpKey);
 
     // V2 초기 상태 생성
     const playData = createInitialPlayDataV2(

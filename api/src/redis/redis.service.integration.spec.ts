@@ -10,6 +10,11 @@ import {
 
 import { RedisService } from './redis.service.js';
 
+import {
+    GUEST_CREATION_LIMIT,
+    GUEST_CREATION_WINDOW_SECONDS,
+} from '../config/session-policy.js';
+
 import { createInitialPlayDataV2 } from '../plays/play-engine-v2.js';
 import { createV2TestScenario } from '../plays/test-fixtures/v2-test-scenario.js';
 
@@ -815,4 +820,49 @@ test('V2 기존 플레이 종료 시 다른 플레이의 활성 인덱스를 삭
     expect(
         await service.getPlayV2(playIdB),
     ).toEqual(initial);
+});
+
+test('새 게스트 발급 한도를 IP별로 적용한다', async () => {
+    const ipKey = `test-${randomUUID()}`;
+    const otherIpKey = `test-${randomUUID()}`;
+
+    try {
+        for (let count = 0; count < GUEST_CREATION_LIMIT; count += 1) {
+            expect(await service.consumeGuestCreation(ipKey)).toBeNull();
+        }
+
+        const retryAfter = await service.consumeGuestCreation(ipKey);
+
+        expect(retryAfter).toBeGreaterThan(0);
+        expect(retryAfter).toBeLessThanOrEqual(GUEST_CREATION_WINDOW_SECONDS);
+        expect(await service.consumeGuestCreation(otherIpKey)).toBeNull();
+
+        // 구간이 끝나면 다시 발급할 수 있습니다.
+        await cleanupClient.pExpire(`limit:guest-creation:${ipKey}`, 1);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        expect(await service.consumeGuestCreation(ipKey)).toBeNull();
+    } finally {
+        await cleanupClient.del([
+            `limit:guest-creation:${ipKey}`,
+            `limit:guest-creation:${otherIpKey}`,
+        ]);
+    }
+});
+
+test('저장 대기 중인 V1·V2 결과의 사용자 ID를 모은다', async () => {
+    const keys = [
+        `pending:play-result:test-${randomUUID()}`,
+        `pending:v2:play-result:test-${randomUUID()}`,
+    ];
+
+    try {
+        // 다른 테스트의 복구 작업이 처리하지 않도록 진행 중 상태로 둡니다.
+        await cleanupClient.set(keys[0], JSON.stringify({ userId: 900001, state: 'PLAYING' }));
+        await cleanupClient.set(keys[1], JSON.stringify({ userId: 900002, state: 'PLAYING' }));
+
+        expect(await service.getPendingResultUserIds())
+            .toEqual(expect.arrayContaining([900001, 900002]));
+    } finally {
+        await cleanupClient.del(keys);
+    }
 });

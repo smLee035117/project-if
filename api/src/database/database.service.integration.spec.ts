@@ -371,3 +371,95 @@ test('만료된 게스트 세션으로는 인증할 수 없다', async () => {
         }
     }
 });
+
+
+describe('만료 게스트 정리', () => {
+    const userIds: number[] = [];
+
+    async function createGuest(expiredHours: number | null): Promise<number> {
+        const tokenHash = randomBytes(32).toString('hex');
+        const userId = await service.createGuestWithSession(tokenHash);
+        userIds.push(userId);
+
+        if (expiredHours !== null) {
+            await verifyConnection.execute(
+                `UPDATE guest_sessions
+                SET expires_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? HOUR)
+                WHERE token_hash = ?`,
+                [expiredHours, tokenHash],
+            );
+        }
+
+        return userId;
+    }
+
+    async function countRows(table: string, userId: number): Promise<number> {
+        const [rows] = await verifyConnection.execute<CountRow[]>(
+            `SELECT COUNT(*) AS cnt FROM ${table} WHERE user_no = ?`,
+            [userId],
+        );
+
+        return rows[0].cnt;
+    }
+
+    afterAll(async () => {
+        for (const userId of userIds) {
+            for (const table of [
+                'user_play_log',
+                'user_play_log_v2',
+                'guest_sessions',
+                'users',
+            ]) {
+                await verifyConnection.execute(
+                    `DELETE FROM ${table} WHERE user_no = ?`,
+                    [userId],
+                );
+            }
+        }
+    });
+
+    test('기록이 없는 만료 게스트만 사용자 행까지 삭제한다', async () => {
+        const expired = await createGuest(48);
+        const withinGrace = await createGuest(1);
+        const active = await createGuest(null);
+        const pending = await createGuest(48);
+        const withV1Log = await createGuest(48);
+        const withV2Log = await createGuest(48);
+
+        await verifyConnection.execute(
+            `INSERT INTO user_play_log
+                (play_id, user_no, scenario_id, score, result_state, finished_at)
+            VALUES (?, ?, 'cleanup_test', 0, 'CLEARED', UTC_TIMESTAMP(6))`,
+            [`cleanup-${randomUUID()}`, withV1Log],
+        );
+        await verifyConnection.execute(
+            `INSERT INTO user_play_log_v2
+                (play_id, user_no, scenario_id, scenario_version, result_state,
+                 ending_id, story_time_minutes, play_version, finished_at)
+            VALUES (?, ?, 'cleanup_test', '1', 'CLEARED', 'END', 1, 1, UTC_TIMESTAMP(6))`,
+            [`cleanup-${randomUUID()}`, withV2Log],
+        );
+
+        expect(await service.deleteExpiredGuests([pending], 500))
+            .toBeGreaterThanOrEqual(3);
+
+        // [세션 수, 사용자 수]
+        const remaining = async (userId: number) => [
+            await countRows('guest_sessions', userId),
+            await countRows('users', userId),
+        ];
+
+        expect(await remaining(expired)).toEqual([0, 0]);
+        expect(await remaining(withinGrace)).toEqual([1, 1]);
+        expect(await remaining(active)).toEqual([1, 1]);
+        expect(await remaining(pending)).toEqual([1, 1]);
+        expect(await remaining(withV1Log)).toEqual([0, 1]);
+        expect(await remaining(withV2Log)).toEqual([0, 1]);
+        expect(await countRows('user_play_log', withV1Log)).toBe(1);
+        expect(await countRows('user_play_log_v2', withV2Log)).toBe(1);
+
+        // 저장 대기가 끝나면 다음 정리에서 삭제됩니다.
+        await service.deleteExpiredGuests([], 500);
+        expect(await remaining(pending)).toEqual([0, 0]);
+    }, 30_000); // 커밋이 많아 느린 디스크에서는 기본 제한 5초를 넘을 수 있습니다.
+});

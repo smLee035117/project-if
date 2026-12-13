@@ -67,6 +67,9 @@ beforeAll(async () => {
 
     redisService = app.get(RedisService);
 
+    // 같은 IP에서 게스트를 여러 번 만들므로 발급 한도는 별도 테스트에서 검증합니다.
+    vi.spyOn(redisService, 'consumeGuestCreation').mockResolvedValue(null);
+
     cleanupClient = createClient({
         url: process.env.REDIS_URL ?? 'redis://127.0.0.1:6379',
     });

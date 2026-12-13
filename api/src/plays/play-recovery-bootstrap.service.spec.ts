@@ -108,9 +108,9 @@ test('NestJS 모듈 초기화 시 자동 복구를 한 번 실행한다', async 
         .overrideProvider(PlaysService)
         .useValue(playsMock)
         .overrideProvider(DatabaseService)
-        .useValue({})
+        .useValue({ deleteExpiredGuests: vi.fn().mockResolvedValue(0) })
         .overrideProvider(RedisService)
-        .useValue({})
+        .useValue({ getPendingResultUserIds: vi.fn().mockResolvedValue([]) })
         .compile();
 
     try {

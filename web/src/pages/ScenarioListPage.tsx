@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getScenarios } from '../api/plays'
+import { ApiError } from '../api/http'
 import {
   findActivePlay,
   createPlay,
@@ -60,11 +61,13 @@ export default function ScenarioListPage() {
 
     try {
       await task()
-    } catch {
+    } catch (error) {
       setSelected(null)
       setActivePlay(null)
       setEntryError(
-        '요청을 완료하지 못했습니다. 시나리오를 다시 선택해 현재 상태를 확인해 주세요.',
+        error instanceof ApiError && error.status === 429
+          ? '새로 시작한 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.'
+          : '요청을 완료하지 못했습니다. 시나리오를 다시 선택해 현재 상태를 확인해 주세요.',
       )
     } finally {
       requestLock.current = false

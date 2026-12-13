@@ -25,6 +25,8 @@ import { isScenarioPublishedV2 } from './scenario-registry-v2.js';
 import { isLoopbackRequest } from './local-request.js';
 
 import { GUEST_SESSION_TTL_MS } from '../config/session-policy.js';
+import { getClientIpKey } from '../guest/client-ip.js';
+import { GuestCreationLimitException } from '../guest/guest-creation-limit.exception.js';
 
 
 @Controller('v2/plays')
@@ -70,7 +72,14 @@ export class PlaysV2Controller {
         typeof token === 'string'
           ? token
           : undefined,
-      );
+        getClientIpKey(request),
+      ).catch((error: unknown) => {
+        if (error instanceof GuestCreationLimitException) {
+          response.setHeader('Retry-After', String(error.retryAfterSeconds));
+        }
+
+        throw error;
+      });
 
     if (newToken !== null) {
       response.cookie('guest_token', newToken, {

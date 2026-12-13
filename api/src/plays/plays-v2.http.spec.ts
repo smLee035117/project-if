@@ -64,6 +64,7 @@ describe('Plays V2 HTTP', () => {
     getPlayV2: vi.fn(),
     updatePlayV2IfVersion: vi.fn(),
     getActivePlayIdV2: vi.fn(),
+    consumeGuestCreation: vi.fn(),
   };
 
   const validToken = 'a'.repeat(64);
@@ -106,6 +107,8 @@ describe('Plays V2 HTTP', () => {
         .mockResolvedValue(null);
 
     redisMock.updatePlayV2IfVersion.mockResolvedValue(false);
+
+    redisMock.consumeGuestCreation.mockResolvedValue(null);
   });
 
   afterAll(async () => {
@@ -159,6 +162,41 @@ describe('Plays V2 HTTP', () => {
 
     expect(JSON.stringify(cookies))
         .toContain('Max-Age=604800');
+  });
+
+  it('새 게스트 발급 한도를 넘으면 사용자를 만들지 않고 429를 반환한다', async () => {
+    redisMock.consumeGuestCreation
+      .mockResolvedValueOnce(120);
+
+    const response = await request(app.getHttpServer())
+      .post('/v2/plays')
+      .send({ scenarioId: 'v2_test_01' });
+
+    expect(response.status).toBe(429);
+    expect(response.headers['retry-after']).toBe('120');
+    expect(response.headers['set-cookie']).toBeUndefined();
+    expect(redisMock.consumeGuestCreation)
+      .toHaveBeenCalledWith('127.0.0.1');
+    expect(databaseMock.createGuestWithSession)
+      .not.toHaveBeenCalled();
+    expect(redisMock.savePlayV2)
+      .not.toHaveBeenCalled();
+  });
+
+  it('기존 게스트의 새 플레이는 발급 한도에 포함하지 않는다', async () => {
+    databaseMock.findGuestUserId
+      .mockResolvedValueOnce(4);
+    redisMock.savePlayV2
+      .mockResolvedValueOnce('CREATED');
+
+    const response = await request(app.getHttpServer())
+      .post('/v2/plays')
+      .set('Cookie', `guest_token=${validToken}`)
+      .send({ scenarioId: 'v2_test_01' });
+
+    expect(response.status).toBe(201);
+    expect(redisMock.consumeGuestCreation)
+      .not.toHaveBeenCalled();
   });
 
   it('본인 플레이를 조회하면 공개 정보만 반환한다', async () => {

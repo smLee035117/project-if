@@ -10,6 +10,11 @@ import type { LegacyPendingPlayData } from '../plays/types/legacy-pending-play.j
 
 import type { PlayDataV2 } from '../plays/types/play-v2.js';
 
+import {
+    GUEST_CREATION_LIMIT,
+    GUEST_CREATION_WINDOW_SECONDS,
+} from '../config/session-policy.js';
+
 
 export type SavePlayV2Result =
     | 'CREATED'
@@ -323,6 +328,50 @@ export class RedisService
       }
 
       return [...playIds];
+  }
+
+  // MySQL 저장을 기다리는 V1·V2 결과의 사용자 ID를 반환합니다.
+  async getPendingResultUserIds(): Promise<number[]> {
+      const userIds = new Set<number>();
+
+      for (const playId of await this.scanPendingPlayIds()) {
+          const data = await this.getPendingPlayResult(playId);
+          if (data !== null) userIds.add(data.userId);
+      }
+
+      for (const playId of await this.scanPendingPlayIdsV2()) {
+          const data = await this.getPendingPlayResultV2(playId);
+          if (data !== null) userIds.add(data.userId);
+      }
+
+      return [...userIds];
+  }
+
+  // 새 게스트 발급 횟수를 기록합니다. 한도를 넘으면 다시 시도할 수 있을 때까지의 초를 반환합니다.
+  async consumeGuestCreation(clientIpKey: string): Promise<number | null> {
+      const script = `
+          local count = redis.call('INCR', KEYS[1])
+
+          if count == 1 then
+              redis.call('EXPIRE', KEYS[1], ARGV[1])
+          end
+
+          if count <= tonumber(ARGV[2]) then
+              return 0
+          end
+
+          return math.max(redis.call('TTL', KEYS[1]), 1)
+      `;
+
+      const retryAfter = Number(await this.client.eval(script, {
+          keys: [`limit:guest-creation:${clientIpKey}`],
+          arguments: [
+              String(GUEST_CREATION_WINDOW_SECONDS),
+              String(GUEST_CREATION_LIMIT),
+          ],
+      }));
+
+      return retryAfter === 0 ? null : retryAfter;
   }
 
 }

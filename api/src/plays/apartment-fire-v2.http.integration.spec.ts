@@ -193,6 +193,9 @@ beforeAll(async () => {
   await app.init();
 
   redisService = app.get(RedisService);
+
+  // 같은 IP에서 게스트를 여러 번 만들므로 발급 한도는 별도 테스트에서 검증합니다.
+  vi.spyOn(redisService, 'consumeGuestCreation').mockResolvedValue(null);
   databaseService = app.get(DatabaseService);
   playsService = app.get(PlaysService);
 
