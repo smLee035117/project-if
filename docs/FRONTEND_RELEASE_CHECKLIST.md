@@ -87,7 +87,9 @@ office_fire_01의 OFFICE_REFUGE 장면에서 REDUCE_SMOKE 행동이 게임 시�
 
 ## 6. 현재 통합 검증과 공개 배포 전 확인
 
-`c921e05` 기준으로 아래 항목을 확인했습니다.
+후속 안정화 `c09c786`에서 Web 49/49, 빌드와 TypeScript 검사를 통과했습니다. [안정화 커밋 CI](https://github.com/smLee035117/project-if/actions/runs/49116663322)
+
+실제 브라우저 통합은 `c921e05` 기준으로 아래 항목을 확인했습니다.
 
 - [x] Docker Compose로 API·Redis·MySQL을 초기화하고, 호스트의 Vite 동일 출처 프록시를 통해 웹을 연결했습니다.
 - [x] 깨끗한 체크아웃에서 Web 테스트 45/45 및 빌드·TypeScript 검사를 통과했습니다. GitHub Actions에서도 Web 설치·빌드·테스트를 실행합니다.

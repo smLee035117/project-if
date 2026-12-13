@@ -24,6 +24,8 @@ npm.cmd run start:dev
 
 `http://127.0.0.1:3000/v2/scenarios`에서 공개 목록을 확인합니다. 루프백의 개발 모드에서는 `http://127.0.0.1:3000/dev/playground`에서 수동 플레이와 디버그 조회를 사용할 수 있습니다.
 
+직접 연결은 `TRUST_PROXY_HOPS=0`을 사용합니다. 프록시 환경에서는 실제 단계 수와 신뢰하는 IP 또는 CIDR 목록(`TRUST_PROXY_ADDRESSES`)을 함께 설정합니다. 이 설정은 신규 게스트 발급 제한의 IP 판정에 적용됩니다. [배포 프록시 확인 항목](../docs/BACKEND_RELEASE_CHECKLIST.md#배포-전-확인)
+
 ## Docker 테스트
 
 저장소 루트에서 실행합니다. 아래 명령은 일반 실행과 구분된 Compose 프로젝트의 Redis·MySQL을 사용합니다. `.env.docker` 준비는 루트의 실행 절차를 따릅니다.
@@ -37,6 +39,8 @@ docker compose -p project-if-test --env-file .env.docker -f compose.yaml -f comp
 ```
 
 호스트에서 실행할 때는 `api/`에서 `npm run build`, `npm test`, `npm run test:e2e`를 사용합니다. 통합 테스트에는 전용 Redis·MySQL을 지정합니다.
+
+후속 안정화 `c09c786`에서 API 642/642와 E2E 2/2를 확인했습니다. [검증 결과](../README.md#자동-검증과-최종-통합-결과)
 
 ## 시나리오 컴파일과 검증
 
