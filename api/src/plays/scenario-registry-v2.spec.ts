@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isScenarioPublishedV2 } from './scenario-registry-v2.js';
+import { isScenarioPublishedV2, scenarioRegistry } from './scenario-registry-v2.js';
 
 describe('isScenarioPublishedV2', () => {
 
@@ -9,8 +9,18 @@ describe('isScenarioPublishedV2', () => {
     });
 
     it('비공개 시나리오는 false를 반환한다', () => {
-        expect(isScenarioPublishedV2('apartment_fire_01'))
-            .toBe(false);
+        scenarioRegistry.private_test_01 = {
+            currentVersion: '1.0.0',
+            versions: { '1.0.0': 'private_test_01.json' },
+            published: false,
+        };
+
+        try {
+            expect(isScenarioPublishedV2('private_test_01'))
+                .toBe(false);
+        } finally {
+            delete scenarioRegistry.private_test_01;
+        }
     });
 
     it('등록되지 않은 시나리오는 false를 반환한다', () => {

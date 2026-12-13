@@ -19,17 +19,52 @@ import { DatabaseService } from '../database/database.service.js';
 import { RedisService } from '../redis/redis.service.js';
 import { PlaysService } from './plays.service.js';
 
-import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { createV2TestScenario } from './test-fixtures/v2-test-scenario.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import { executeActionV2 } from './action-engine-v2.js';
 import { buildPlayViewV2 } from './play-view-builder-v2.js';
 
 import type { PlayDataV2 } from './types/play-v2.js';
+import type { ScenarioV2 } from './types/scenario-v2.js';
 
 interface HistoryRow extends RowDataPacket {
   action_history: unknown;
   ending_id: string;
   play_version: number;
+}
+
+// 여러 번 행동한 뒤 종료할 수 있도록 공용 테스트 시나리오에 행동을 추가합니다.
+function createHistoryScenario(): ScenarioV2 {
+  const scenario = createV2TestScenario();
+
+  scenario.scenes[0]!.actions.push(
+    {
+      id: 'WAIT',
+      text: '기다린다',
+      when: [],
+      durationMinutes: 2,
+      outcomes: [{
+        when: [],
+        resultText: '상황을 지켜봅니다.',
+        effects: [],
+        transition: { type: 'STAY' },
+      }],
+    },
+    {
+      id: 'FINISH',
+      text: '마친다',
+      when: [{ path: 'player.reported119', op: 'EQ', value: true }],
+      durationMinutes: 1,
+      outcomes: [{
+        when: [],
+        resultText: '상황이 끝났습니다.',
+        effects: [],
+        transition: { type: 'END', endingId: 'TEST_DONE' },
+      }],
+    },
+  );
+
+  return scenario;
 }
 
 let moduleRef: TestingModule;
@@ -120,7 +155,7 @@ afterAll(async () => {
 
         if (userId !== undefined) {
             await cleanupClient.del(
-                `active:v2:${userId}:apartment_fire_01`,
+                `active:v2:${userId}:v2_test_01`,
             );
         }
     }
@@ -142,9 +177,7 @@ afterAll(async () => {
 test(
   '행동 1회가 이력 1건을 생성하고 원본은 변경하지 않는다',
   async () => {
-    const scenario = await loadScenarioV2(
-      'apartment_fire_01',
-    );
+    const scenario = createHistoryScenario();
 
     const initial = createInitialPlayDataV2(
       scenario,
@@ -157,7 +190,7 @@ test(
     const result = executeActionV2(
       initial,
       scenario,
-      'F_START_CALL',
+      'E01-A',
     );
 
     expect(initial.actionHistory).toEqual([]);
@@ -165,8 +198,8 @@ test(
 
     expect(result.playData.actionHistory?.[0]).toMatchObject({
       sequence: 1,
-      fromSceneId: 'F_LIVING',
-      actionId: 'F_START_CALL',
+      fromSceneId: 'E01',
+      actionId: 'E01-A',
       actionText: expect.any(String),
       resultText: result.resultText,
       startedAtMinute: 0,
@@ -188,9 +221,7 @@ test(
 test(
   '종료 이력이 CAS, Pending, MySQL에 동일하게 저장되고 복구된다',
   async () => {
-    const scenario = await loadScenarioV2(
-      'apartment_fire_01',
-    );
+    const scenario = createHistoryScenario();
 
     const playId = makePlayId();
 
@@ -203,13 +234,13 @@ test(
     await redisService.savePlayV2(playId, current);
 
     const actions = [
-      'F_START_WAIT',
-      'F_START_WAIT',
-      'F_START_WAIT',
-      'F_START_WAIT',
-      'F_START_WAIT',
-      'F_START_WAIT',
-      'F_INSIDE_END',
+      'E01-A',
+      'WAIT',
+      'WAIT',
+      'WAIT',
+      'WAIT',
+      'WAIT',
+      'FINISH',
     ];
 
     for (const actionId of actions) {
@@ -231,7 +262,7 @@ test(
     }
 
     expect(current.state).toBe('CLEARED');
-    expect(current.endingId).toBe('SAFE_INSIDE');
+    expect(current.endingId).toBe('TEST_DONE');
     expect(current.actionHistory).toHaveLength(7);
 
     expect(
@@ -257,11 +288,11 @@ test(
       scenario,
     );
 
-    expect(view.ending?.id).toBe('SAFE_INSIDE');
+    expect(view.ending?.id).toBe('TEST_DONE');
     expect(view.actionHistory).toHaveLength(7);
 
     expect(view.actionHistory?.[6]?.actionId)
-      .toBe('F_INSIDE_END');
+      .toBe('FINISH');
 
     expect(JSON.stringify(view))
       .not.toContain('scenarioState');
@@ -288,7 +319,7 @@ test(
     );
 
     expect(rows).toHaveLength(1);
-    expect(rows[0]?.ending_id).toBe('SAFE_INSIDE');
+    expect(rows[0]?.ending_id).toBe('TEST_DONE');
     expect(rows[0]?.play_version).toBe(7);
 
     expect(normalizeJson(rows[0]?.action_history))
@@ -324,9 +355,7 @@ test(
 test(
   '동시 행동 중 CAS에 성공한 이력만 저장된다',
   async () => {
-    const scenario = await loadScenarioV2(
-      'apartment_fire_01',
-    );
+    const scenario = createHistoryScenario();
 
     const playId = makePlayId();
 
@@ -344,13 +373,13 @@ test(
     const first = executeActionV2(
       initial,
       scenario,
-      'F_START_CALL',
+      'E01-A',
     ).playData;
 
     const second = executeActionV2(
       initial,
       scenario,
-      'F_START_NEWS',
+      'WAIT',
     ).playData;
 
     const [firstSucceeded, secondSucceeded] =
@@ -380,8 +409,8 @@ test(
     expect(stored?.actionHistory).toHaveLength(1);
 
     const expectedActionId = firstSucceeded
-      ? 'F_START_CALL'
-      : 'F_START_NEWS';
+      ? 'E01-A'
+      : 'WAIT';
 
     expect(stored?.actionHistory?.[0]?.actionId)
       .toBe(expectedActionId);

@@ -11,7 +11,7 @@ describe('validateScenarioV2', () => {
             process.cwd(),
             '..',
             'data',
-            'apartment_fire_01.json',
+            'office_fire_01.json',
         );
 
         const jsonText = readFileSync(filePath, 'utf-8');

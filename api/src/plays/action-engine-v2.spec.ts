@@ -8,7 +8,7 @@ import type { EffectV2, ScenarioV2 } from './types/scenario-v2.js';
 
 const scenario: ScenarioV2 = {
   schemaVersion: 2,
-  scenarioId: 'apartment_fire_01',
+  scenarioId: 'engine_test_01',
   version: '1.0.0',
   title: '경보가 울린 밤',
   initialSceneId: 'E01',

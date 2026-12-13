@@ -5,11 +5,6 @@ export interface ScenarioRegistrationV2 {
 }
 
 export const scenarioRegistry: Record<string, ScenarioRegistrationV2> = {
-    apartment_fire_01: {
-        currentVersion: '1.3.0-content.4',
-        versions: { '1.3.0-content.4': 'apartment_fire_01.json' },
-        published: false,
-    },
     office_fire_01: {
         currentVersion: '0.6.4-v2-candidate.1',
         versions: { '0.6.4-v2-candidate.1': 'office_fire_01.json' },

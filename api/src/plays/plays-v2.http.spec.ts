@@ -25,6 +25,7 @@ import { DatabaseService } from '../database/database.service.js';
 import { RedisService } from '../redis/redis.service.js';
 
 import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { scenarioRegistry } from './scenario-registry-v2.js';
 
 import { isLoopbackRequest } from './local-request.js';
 
@@ -495,7 +496,16 @@ describe('Plays V2 HTTP', () => {
 
     describe('시나리오 공개 정책', () => {
 
+        beforeEach(() => {
+            scenarioRegistry.v2_test_01 = {
+                currentVersion: '1.0.0',
+                versions: { '1.0.0': 'v2_test_01.json' },
+                published: false,
+            };
+        });
+
         afterEach(() => {
+            delete scenarioRegistry.v2_test_01;
             vi.unstubAllEnvs();
         });
 
@@ -520,7 +530,7 @@ describe('Plays V2 HTTP', () => {
                 const response = await request(app.getHttpServer())
                     .post('/v2/plays')
                     .send({
-                        scenarioId: 'apartment_fire_01',
+                        scenarioId: 'v2_test_01',
                     });
 
                 expect(response.status).toBe(expectedStatus);

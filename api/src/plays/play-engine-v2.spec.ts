@@ -2,11 +2,10 @@ import { test, expect } from 'vitest';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 import type { ScenarioV2 } from './types/scenario-v2.js';
 import { executeActionV2 } from './action-engine-v2.js';
-import { loadScenarioV2 } from './scenario-loader-v2.js';
 
 const scenario: ScenarioV2 = {
   schemaVersion: 2,
-  scenarioId: 'apartment_fire_01',
+  scenarioId: 'engine_test_01',
   version: '1.0.0',
   title: '경보가 울린 밤',
   initialSceneId: 'E01',
@@ -54,7 +53,7 @@ test('V2 플레이의 초기 상태를 생성한다', () => {
         score: 100,
         state: 'PLAYING',
         currentStep: 0,
-        scenarioId: 'apartment_fire_01',
+        scenarioId: 'engine_test_01',
         currentStageId: 'E01',
         scenarioVersion: '1.0.0',
         version: 0,

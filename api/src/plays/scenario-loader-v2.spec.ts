@@ -12,10 +12,10 @@ import { buildPlayViewV2 } from './play-view-builder-v2.js';
 
 describe('loadScenarioV2', () => {
     it('등록된 V2 시나리오를 불러온다', async () => {
-        const scenario = await loadScenarioV2('apartment_fire_01');
+        const scenario = await loadScenarioV2('office_fire_01');
 
         expect(scenario.schemaVersion).toBe(2);
-        expect(scenario.scenarioId).toBe('apartment_fire_01');
+        expect(scenario.scenarioId).toBe('office_fire_01');
         expect(scenario.scenes.length).toBeGreaterThan(0);
     });
 
@@ -47,7 +47,6 @@ describe('loadScenarioV2', () => {
 
 
     it.each([
-    'apartment_fire_01',
         'office_fire_01',
         'absence_01',
     ])('%s 시나리오를 로딩하고 초기 장면을 구성한다', async (scenarioId) => {
@@ -112,14 +111,17 @@ describe('listScenariosV2', () => {
     });
 
     it('true를 전달하면 비공개 시나리오도 반환한다', async () => {
-        const scenarios = await listScenariosV2(true);
+        const office = scenarioRegistry.office_fire_01;
+        scenarioRegistry.office_fire_01 = { ...office, published: false };
 
-        expect(scenarios.map(scenario => scenario.scenarioId).sort())
-            .toEqual([
-                'absence_01',
-                'apartment_fire_01',
-                'office_fire_01',
-            ]);
+        try {
+            expect((await listScenariosV2()).map(scenario => scenario.scenarioId))
+                .toEqual(['absence_01']);
+            expect((await listScenariosV2(true)).map(scenario => scenario.scenarioId))
+                .toEqual(['office_fire_01', 'absence_01']);
+        } finally {
+            scenarioRegistry.office_fire_01 = office;
+        }
     });
 
 });

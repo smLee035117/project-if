@@ -18,7 +18,7 @@ import { PlaysService } from './plays.service.js';
 import { RedisService } from '../redis/redis.service.js';
 import { DatabaseService } from '../database/database.service.js';
 
-import { loadScenarioV2 } from './scenario-loader-v2.js';
+import { createV2TestScenario } from './test-fixtures/v2-test-scenario.js';
 import { createInitialPlayDataV2 } from './play-engine-v2.js';
 
 interface ResultRow extends RowDataPacket {
@@ -42,7 +42,7 @@ async function createPendingV2Play(): Promise<string> {
     const playId = `test-v2-recovery-${randomUUID()}`;
     playIds.push(playId);
 
-    const scenario = await loadScenarioV2('apartment_fire_01');
+    const scenario = createV2TestScenario();
 
     const initial = createInitialPlayDataV2(
         scenario,
@@ -120,7 +120,7 @@ afterAll(async () => {
 
             if (userId !== undefined) {
                 await cleanupClient.del(
-                    `active:v2:${userId}:apartment_fire_01`,
+                    `active:v2:${userId}:v2_test_01`,
                 );
             }
         }

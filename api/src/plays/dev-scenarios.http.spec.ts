@@ -16,6 +16,7 @@ import {
 import { DevPlaygroundController } from './dev-playground.controller.js';
 import { PlaysService } from './plays.service.js';
 import { isLoopbackRequest } from './local-request.js';
+import { scenarioRegistry } from './scenario-registry-v2.js';
 
 vi.mock('./local-request.js', () => ({
     isLoopbackRequest: vi.fn(),
@@ -42,7 +43,10 @@ describe('Dev Scenarios HTTP', () => {
         await app.init();
     });
 
+    const office = scenarioRegistry.office_fire_01;
+
     afterEach(() => {
+        scenarioRegistry.office_fire_01 = office;
         vi.unstubAllEnvs();
         vi.resetAllMocks();
     });
@@ -58,6 +62,9 @@ describe('Dev Scenarios HTTP', () => {
         vi.mocked(isLoopbackRequest)
             .mockReturnValue(true);
 
+        // 비공개 작품도 개발용 목록에 포함되는지 확인합니다.
+        scenarioRegistry.office_fire_01 = { ...office, published: false };
+
         const response = await request(app.getHttpServer())
             .get('/dev/scenarios');
 
@@ -70,7 +77,6 @@ describe('Dev Scenarios HTTP', () => {
             ).sort()
         ).toEqual([
             'absence_01',
-            'apartment_fire_01',
             'office_fire_01',
         ]);
     });
