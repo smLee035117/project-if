@@ -1,7 +1,7 @@
 import {
   Injectable,
   OnModuleInit,
-  OnModuleDestroy,
+  OnApplicationShutdown,
 } from '@nestjs/common';
 
 import { createClient } from 'redis';
@@ -22,9 +22,32 @@ export type SavePlayV2Result =
     | 'ACTIVE_PLAY_EXISTS';
 
 
+function parseUserId(key: string, value: string): number {
+    let data: unknown;
+
+    try {
+        data = JSON.parse(value);
+    } catch {
+        throw new Error(`Redis 값이 올바른 JSON이 아닙니다: ${key}`);
+    }
+
+    const userId = (data as { userId?: unknown } | null)?.userId;
+
+    if (
+        typeof userId !== 'number' ||
+        !Number.isSafeInteger(userId) ||
+        userId <= 0
+    ) {
+        throw new Error(`Redis 값의 userId가 올바르지 않습니다: ${key}`);
+    }
+
+    return userId;
+}
+
+
 @Injectable()
 export class RedisService
-  implements OnModuleInit, OnModuleDestroy {
+  implements OnModuleInit, OnApplicationShutdown {
 
   // Redis 클라이언트 속성 선언
   private readonly client: ReturnType<typeof createClient>;
@@ -46,7 +69,8 @@ export class RedisService
     await this.client.ping();
   }
 
-  async onModuleDestroy(): Promise<void> {
+  // HTTP 요청과 주기 작업이 모두 끝난 뒤에 실행되는 훅에서 연결을 닫습니다.
+  async onApplicationShutdown(): Promise<void> {
     await this.client.close();
   }
 
@@ -329,18 +353,32 @@ export class RedisService
       return [...playIds];
   }
 
-  // MySQL 저장을 기다리는 V1·V2 결과의 사용자 ID를 반환합니다.
+  // V1·V2 pending에 속한 세션을 보존합니다. 소유자가 유효하지 않으면 정리 회차를 건너뜁니다.
   async getPendingResultUserIds(): Promise<number[]> {
       const userIds = new Set<number>();
 
-      for (const playId of await this.scanPendingPlayIds()) {
-          const data = await this.getPendingPlayResult(playId);
-          if (data !== null) userIds.add(data.userId);
-      }
+      for (const prefix of [
+          'pending:play-result:',
+          'pending:v2:play-result:',
+      ]) {
+          for await (const keys of this.client.scanIterator({
+              MATCH: `${prefix}*`,
+              COUNT: 100,
+          })) {
+              const values = await Promise.all(keys.map(async (key) => {
+                  try {
+                      return await this.client.get(key);
+                  } catch (error: unknown) {
+                      throw new Error(`Redis 값을 읽을 수 없습니다: ${key}`, { cause: error });
+                  }
+              }));
 
-      for (const playId of await this.scanPendingPlayIdsV2()) {
-          const data = await this.getPendingPlayResultV2(playId);
-          if (data !== null) userIds.add(data.userId);
+              values.forEach((value, index) => {
+                  if (value !== null) {
+                      userIds.add(parseUserId(keys[index], value));
+                  }
+              });
+          }
       }
 
       return [...userIds];

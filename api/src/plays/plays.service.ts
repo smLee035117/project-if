@@ -72,12 +72,15 @@ export class PlaysService {
   }
 
 
-  async recoverPendingPlayResults(): Promise<void> {
+  async recoverPendingPlayResults(signal?: AbortSignal): Promise<void> {
 
 
     const playIds = await this.redisService.scanPendingPlayIds();
 
     for (const playId of playIds) {
+      // 서버 종료가 시작되면 남은 결과는 다음 시작 때 복구합니다.
+      if (signal?.aborted) return;
+
       try {
 
 
@@ -448,11 +451,13 @@ export class PlaysService {
     }
 
 
-  async recoverPendingPlayResultsV2(): Promise<void> {
+  async recoverPendingPlayResultsV2(signal?: AbortSignal): Promise<void> {
       const playIds =
           await this.redisService.scanPendingPlayIdsV2();
 
       for (const playId of playIds) {
+          if (signal?.aborted) return;
+
           try {
               const pendingData =
                   await this.redisService.getPendingPlayResultV2(

@@ -1,21 +1,21 @@
 import {
     Injectable,
     type OnApplicationBootstrap,
-    type OnApplicationShutdown,
+    type OnModuleDestroy,
 } from '@nestjs/common';
 
 import { DatabaseService } from '../database/database.service.js';
 import { RedisService } from '../redis/redis.service.js';
 
 const CLEANUP_INTERVAL_MS = 60 * 60 * 1000;
-const CLEANUP_BATCH_SIZE = 500;
+const CLEANUP_BATCH_SIZE = 100;
 
 @Injectable()
 export class GuestCleanupService
-    implements OnApplicationBootstrap, OnApplicationShutdown {
+    implements OnApplicationBootstrap, OnModuleDestroy {
 
     private timer: ReturnType<typeof setInterval> | null = null;
-    private inProgress = false;
+    private running: Promise<void> | null = null;
     private stopping = false;
 
     constructor(
@@ -24,7 +24,11 @@ export class GuestCleanupService
     ) {}
 
     onApplicationBootstrap(): void {
-        if (process.env.NODE_ENV === 'test' || this.timer !== null) {
+        if (
+            process.env.NODE_ENV === 'test' ||
+            this.timer !== null ||
+            this.stopping
+        ) {
             return;
         }
 
@@ -38,44 +42,56 @@ export class GuestCleanupService
         this.timer.unref();
     }
 
-    onApplicationShutdown(): void {
+    // DB와 Redis 연결은 이 훅이 모두 끝난 뒤에 닫히므로 진행 중인 묶음을 기다립니다.
+    async onModuleDestroy(): Promise<void> {
         this.stopping = true;
 
         if (this.timer !== null) {
             clearInterval(this.timer);
             this.timer = null;
         }
+
+        await this.running;
     }
 
     async runOnce(): Promise<void> {
-        if (this.inProgress) {
+        if (this.running !== null || this.stopping) {
             return;
         }
 
-        this.inProgress = true;
+        this.running = this.cleanUp();
 
         try {
-            // MySQL 저장을 기다리는 결과의 사용자를 지우면 외래 키 때문에 복구할 수 없습니다.
-            // 목록을 확인하지 못하면 예외가 발생해 이번 정리를 건너뜁니다.
-            const pendingUserIds =
-                await this.redisService.getPendingResultUserIds();
+            await this.running;
+        } finally {
+            this.running = null;
+        }
+    }
 
-            let deletedSessions: number;
+    private async cleanUp(): Promise<void> {
+        try {
+            let selectedSessions: number;
 
             do {
-                deletedSessions =
-                    await this.databaseService.deleteExpiredGuests(
+                // 보존할 세션 목록의 신뢰성을 묶음마다 다시 확인합니다.
+                const pendingUserIds =
+                    await this.redisService.getPendingResultUserIds();
+
+                if (this.stopping) {
+                    return;
+                }
+
+                selectedSessions =
+                    await this.databaseService.deleteExpiredGuestSessions(
                         pendingUserIds,
                         CLEANUP_BATCH_SIZE,
                     );
             } while (
-                deletedSessions === CLEANUP_BATCH_SIZE &&
+                selectedSessions === CLEANUP_BATCH_SIZE &&
                 !this.stopping
             );
         } catch (error: unknown) {
-            console.error('만료 게스트 정리 실패:', error);
-        } finally {
-            this.inProgress = false;
+            console.error('만료 게스트 세션 정리 중단:', error);
         }
     }
 }

@@ -8,7 +8,7 @@ import { DatabaseService } from './database.service.js';
 import type { PlayData } from '../plays/types/play-storage.js';
 
 import { createConnection, type Connection } from 'mysql2/promise';
-import type { RowDataPacket } from 'mysql2';
+import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 
 interface PlayResultRow extends RowDataPacket {
   user_no: number;
@@ -31,6 +31,16 @@ let moduleRef: TestingModule;
 let service: DatabaseService;
 let verifyConnection: Connection;
 
+function openConnection(): Promise<Connection> {
+  return createConnection({
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+  });
+}
+
 beforeAll(async () => {
   moduleRef = await Test.createTestingModule({
     imports: [
@@ -44,13 +54,7 @@ beforeAll(async () => {
   service = moduleRef.get(DatabaseService);
   await moduleRef.init();
 
-  verifyConnection = await createConnection({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-  });
+  verifyConnection = await openConnection();
 });
 
 afterAll(async () => {
@@ -393,6 +397,30 @@ describe('만료 게스트 정리', () => {
         return userId;
     }
 
+    // 데이터가 적으면 MySQL이 인덱스 전체를 읽지 않아 잠금 충돌이 드러나지 않습니다.
+    async function createExpiredGuests(count: number): Promise<number[]> {
+        // 행 수가 정해진 INSERT는 연속된 번호를 받습니다.
+        const [result] = await verifyConnection.query<ResultSetHeader>(
+            'INSERT INTO users (user_type) VALUES ?',
+            [Array.from({ length: count }, () => [0])],
+        );
+        const ids = Array.from(
+            { length: count },
+            (_, index) => result.insertId + index,
+        );
+        userIds.push(...ids);
+
+        await verifyConnection.query(
+            `INSERT INTO guest_sessions (token_hash, user_no, expires_at)
+            SELECT SHA2(user_no, 256), user_no,
+                DATE_SUB(UTC_TIMESTAMP(), INTERVAL 3 DAY)
+            FROM users WHERE user_no IN (?)`,
+            [ids],
+        );
+
+        return ids;
+    }
+
     async function countRows(table: string, userId: number): Promise<number> {
         const [rows] = await verifyConnection.execute<CountRow[]>(
             `SELECT COUNT(*) AS cnt FROM ${table} WHERE user_no = ?`,
@@ -403,22 +431,20 @@ describe('만료 게스트 정리', () => {
     }
 
     afterAll(async () => {
-        for (const userId of userIds) {
-            for (const table of [
-                'user_play_log',
-                'user_play_log_v2',
-                'guest_sessions',
-                'users',
-            ]) {
-                await verifyConnection.execute(
-                    `DELETE FROM ${table} WHERE user_no = ?`,
-                    [userId],
-                );
-            }
+        for (const table of [
+            'user_play_log',
+            'user_play_log_v2',
+            'guest_sessions',
+            'users',
+        ]) {
+            await verifyConnection.query(
+                `DELETE FROM ${table} WHERE user_no IN (?)`,
+                [userIds],
+            );
         }
-    });
+    }, 30_000);
 
-    test('기록이 없는 만료 게스트만 사용자 행까지 삭제한다', async () => {
+    test('유효·유예·pending 세션과 모든 사용자 및 결과를 보존한다', async () => {
         const expired = await createGuest(48);
         const withinGrace = await createGuest(1);
         const active = await createGuest(null);
@@ -440,7 +466,7 @@ describe('만료 게스트 정리', () => {
             [`cleanup-${randomUUID()}`, withV2Log],
         );
 
-        expect(await service.deleteExpiredGuests([pending], 500))
+        expect(await service.deleteExpiredGuestSessions([pending], 100))
             .toBeGreaterThanOrEqual(3);
 
         // [세션 수, 사용자 수]
@@ -449,7 +475,7 @@ describe('만료 게스트 정리', () => {
             await countRows('users', userId),
         ];
 
-        expect(await remaining(expired)).toEqual([0, 0]);
+        expect(await remaining(expired)).toEqual([0, 1]);
         expect(await remaining(withinGrace)).toEqual([1, 1]);
         expect(await remaining(active)).toEqual([1, 1]);
         expect(await remaining(pending)).toEqual([1, 1]);
@@ -459,7 +485,122 @@ describe('만료 게스트 정리', () => {
         expect(await countRows('user_play_log_v2', withV2Log)).toBe(1);
 
         // 저장 대기가 끝나면 다음 정리에서 삭제됩니다.
-        await service.deleteExpiredGuests([], 500);
-        expect(await remaining(pending)).toEqual([0, 0]);
+        await service.deleteExpiredGuestSessions([], 100);
+        expect(await remaining(pending)).toEqual([0, 1]);
     }, 30_000); // 커밋이 많아 느린 디스크에서는 기본 제한 5초를 넘을 수 있습니다.
+
+    test('커밋되지 않은 세션 발급이 있어도 기다리지 않고 정리한다', async () => {
+        await createExpiredGuests(500);
+        const issuing = await openConnection();
+
+        try {
+            await issuing.beginTransaction();
+            const [user] = await issuing.execute<ResultSetHeader>(
+                'INSERT INTO users (user_type) VALUES (0)',
+            );
+            await issuing.execute(
+                `INSERT INTO guest_sessions (token_hash, user_no, expires_at)
+                VALUES (?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 DAY))`,
+                [randomBytes(32).toString('hex'), user.insertId],
+            );
+
+            // 세션 인덱스 전체를 잠그면 아래 롤백 전까지 끝나지 않습니다.
+            expect(await service.deleteExpiredGuestSessions([], 100)).toBe(100);
+        } finally {
+            await issuing.rollback();
+            await issuing.end();
+        }
+    }, 30_000);
+
+    test('정리가 V1·V2 결과 저장 트랜잭션과 함께 완료된다', async () => {
+        const saving = await createGuest(48);
+        const saver = await openConnection();
+
+        try {
+            await saver.beginTransaction();
+            await saver.execute(
+                `INSERT INTO user_play_log
+                    (play_id, user_no, scenario_id, score, result_state, finished_at)
+                VALUES (?, ?, 'cleanup_test', 0, 'CLEARED', UTC_TIMESTAMP(6))`,
+                [`cleanup-${randomUUID()}`, saving],
+            );
+
+            await saver.execute(
+                `INSERT INTO user_play_log_v2
+                    (play_id, user_no, scenario_id, scenario_version, result_state,
+                     ending_id, story_time_minutes, play_version, finished_at)
+                VALUES (?, ?, 'cleanup_test', '1', 'CLEARED', 'END', 1, 1, UTC_TIMESTAMP(6))`,
+                [`cleanup-${randomUUID()}`, saving],
+            );
+
+            // 결과 트랜잭션이 사용자 행의 외래 키 잠금을 보유한 동안 정리를 완료합니다.
+            while (await service.deleteExpiredGuestSessions([], 100) === 100) {
+                // 다음 묶음
+            }
+            await saver.commit();
+        } finally {
+            await saver.rollback();
+            await saver.end();
+        }
+
+        expect(await countRows('users', saving)).toBe(1);
+        expect(await countRows('guest_sessions', saving)).toBe(0);
+        expect(await countRows('user_play_log', saving)).toBe(1);
+        expect(await countRows('user_play_log_v2', saving)).toBe(1);
+    }, 30_000);
+
+    test.each([1, 2])('정리 인스턴스 %i개와 신규 세션 발급 60건이 함께 완료된다', async (workers) => {
+        const otherModule = workers === 2 ? await Test.createTestingModule({
+            imports: [ConfigModule.forRoot({ envFilePath: '../.env' })],
+            providers: [DatabaseService],
+        }).compile() : undefined;
+
+        const expired = await createExpiredGuests(1200);
+
+        const cleanUp = async (database: DatabaseService) => {
+            while (await database.deleteExpiredGuestSessions([], 100) === 100) {
+                // 다음 묶음
+            }
+        };
+
+        try {
+            await otherModule?.init();
+            const cleaners = otherModule
+                ? [service, otherModule.get(DatabaseService)]
+                : [service];
+            const issued: number[] = [];
+            const issue = async () => {
+                for (let count = 0; count < 20; count += 1) {
+                    issued.push(await createGuest(null));
+                }
+            };
+
+            await Promise.all([
+                ...cleaners.map(cleanUp),
+                issue(),
+                issue(),
+                issue(),
+            ]);
+
+            expect(new Set(issued).size).toBe(60);
+            for (const userId of issued) {
+                expect(await countRows('users', userId)).toBe(1);
+                expect(await countRows('guest_sessions', userId)).toBe(1);
+            }
+
+            const [rows] = await verifyConnection.query<CountRow[]>(
+                'SELECT COUNT(*) AS cnt FROM guest_sessions WHERE user_no IN (?)',
+                [expired],
+            );
+            expect(rows[0].cnt).toBe(0);
+
+            const [retained] = await verifyConnection.query<CountRow[]>(
+                'SELECT COUNT(*) AS cnt FROM users WHERE user_no IN (?)',
+                [expired],
+            );
+            expect(retained[0].cnt).toBe(expired.length);
+        } finally {
+            await otherModule?.close();
+        }
+    }, 60_000);
 });

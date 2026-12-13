@@ -57,7 +57,7 @@ afterAll(async () => {
             await cleanupClient.close();
         }
     } finally {
-        await service.onModuleDestroy();
+        await service.onApplicationShutdown();
     }
 });
 
@@ -860,9 +860,44 @@ test('저장 대기 중인 V1·V2 결과의 사용자 ID를 모은다', async ()
         await cleanupClient.set(keys[0], JSON.stringify({ userId: 900001, state: 'PLAYING' }));
         await cleanupClient.set(keys[1], JSON.stringify({ userId: 900002, state: 'PLAYING' }));
 
+
         expect(await service.getPendingResultUserIds())
             .toEqual(expect.arrayContaining([900001, 900002]));
     } finally {
         await cleanupClient.del(keys);
+    }
+});
+
+test.each(
+    ['pending:play-result:', 'pending:v2:play-result:'].flatMap(
+        (prefix) => [
+            '{"state":"PLAYING"}',
+            '{"userId":null,"state":"PLAYING"}',
+            '{"userId":"5","state":"PLAYING"}',
+            '{"userId":0,"state":"PLAYING"}',
+            '{"userId":1.5,"state":"PLAYING"}',
+            'null',
+            '{broken',
+        ].map((value) => [prefix, value]),
+    ),
+)('%s 값이 %s이면 키를 알리고 사용자 목록을 반환하지 않는다', async (prefix, value) => {
+    const key = `${prefix}test-${randomUUID()}`;
+
+    try {
+        await cleanupClient.set(key, value);
+
+        await expect(service.getPendingResultUserIds()).rejects.toThrow(key);
+    } finally {
+        await cleanupClient.del(key);
+    }
+});
+
+test('잘못된 Redis 자료형의 pending을 읽으면 키와 함께 실패한다', async () => {
+    const key = `pending:v2:play-result:test-${randomUUID()}`;
+    try {
+        await cleanupClient.hSet(key, 'userId', '900001');
+        await expect(service.getPendingResultUserIds()).rejects.toThrow(key);
+    } finally {
+        await cleanupClient.del(key);
     }
 });

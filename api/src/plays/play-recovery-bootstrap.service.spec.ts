@@ -9,6 +9,7 @@ import { Test } from '@nestjs/testing';
 import { PlaysModule } from './plays.module.js';
 import { DatabaseService } from '../database/database.service.js';
 import { RedisService } from '../redis/redis.service.js';
+import { GuestCleanupService } from '../guest/guest-cleanup.service.js';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -108,7 +109,7 @@ test('NestJS 모듈 초기화 시 자동 복구를 한 번 실행한다', async 
         .overrideProvider(PlaysService)
         .useValue(playsMock)
         .overrideProvider(DatabaseService)
-        .useValue({ deleteExpiredGuests: vi.fn().mockResolvedValue(0) })
+        .useValue({ deleteExpiredGuestSessions: vi.fn().mockResolvedValue(0) })
         .overrideProvider(RedisService)
         .useValue({ getPendingResultUserIds: vi.fn().mockResolvedValue([]) })
         .compile();
@@ -181,7 +182,102 @@ test('서버 실행 중 60초마다 V1과 V2 복구를 재시도한다', async (
             playsMock.recoverPendingPlayResultsV2,
         ).toHaveBeenCalledTimes(3);
     } finally {
-        bootstrapService.onApplicationShutdown();
+        await bootstrapService.onModuleDestroy();
         vi.useRealTimers();
     }
+});
+
+test('최초 복구 중에 종료하면 복구를 기다리고 이후 작업을 시작하지 않는다', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.useFakeTimers();
+
+    let finishRecovery!: () => void;
+    const playsMock = {
+        recoverPendingPlayResults: vi.fn((_signal: AbortSignal) =>
+            new Promise<void>((resolve) => { finishRecovery = resolve; })),
+        recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
+    };
+    const bootstrapService = new PlayRecoveryBootstrapService(
+        playsMock as unknown as PlaysService,
+    );
+
+    try {
+        const starting = bootstrapService.onApplicationBootstrap();
+
+        let closed = false;
+        const closing = bootstrapService.onModuleDestroy()
+            .then(() => { closed = true; });
+        await vi.advanceTimersByTimeAsync(0);
+
+        expect(closed).toBe(false);
+        expect(playsMock.recoverPendingPlayResults.mock.calls[0][0].aborted)
+            .toBe(true);
+
+        finishRecovery();
+        await Promise.all([starting, closing]);
+        await vi.advanceTimersByTimeAsync(120_000);
+
+        expect(playsMock.recoverPendingPlayResults).toHaveBeenCalledOnce();
+        expect(playsMock.recoverPendingPlayResultsV2).not.toHaveBeenCalled();
+    } finally {
+        vi.useRealTimers();
+    }
+});
+
+test('Nest 종료는 진행 중인 두 작업이 끝난 뒤 DB와 Redis를 닫는다', async () => {
+    vi.stubEnv('NODE_ENV', 'test');
+    function deferred<T>() {
+        let resolve!: (value: T) => void;
+        const promise = new Promise<T>((finish) => { resolve = finish; });
+        return { promise, resolve };
+    }
+    const cleanupStarted = deferred<void>();
+    const cleanupFinished = deferred<number>();
+    const recoveryStarted = deferred<void>();
+    const recoveryFinished = deferred<void>();
+    const databaseShutdown = vi.fn();
+    const redisShutdown = vi.fn();
+    const moduleRef = await Test.createTestingModule({ imports: [PlaysModule] })
+        .overrideProvider(PlaysService)
+        .useValue({
+            recoverPendingPlayResults: vi.fn(() => {
+                recoveryStarted.resolve();
+                return recoveryFinished.promise;
+            }),
+            recoverPendingPlayResultsV2: vi.fn(),
+        })
+        .overrideProvider(DatabaseService)
+        .useValue({
+            deleteExpiredGuestSessions: vi.fn(() => {
+                cleanupStarted.resolve();
+                return cleanupFinished.promise;
+            }),
+            onApplicationShutdown: databaseShutdown,
+        })
+        .overrideProvider(RedisService)
+        .useValue({
+            getPendingResultUserIds: vi.fn().mockResolvedValue([]),
+            onApplicationShutdown: redisShutdown,
+        })
+        .compile();
+    await moduleRef.init();
+
+    vi.stubEnv('NODE_ENV', 'development');
+    const recovery = moduleRef.get(PlayRecoveryBootstrapService).onApplicationBootstrap();
+    const cleanup = moduleRef.get(GuestCleanupService).runOnce();
+    await Promise.all([recoveryStarted.promise, cleanupStarted.promise]);
+
+    const closing = moduleRef.close();
+    try {
+        cleanupFinished.resolve(0);
+        await cleanup;
+        expect(databaseShutdown).not.toHaveBeenCalled();
+        expect(redisShutdown).not.toHaveBeenCalled();
+    } finally {
+        recoveryFinished.resolve();
+        await Promise.all([closing, recovery]);
+    }
+
+    expect(databaseShutdown).toHaveBeenCalledOnce();
+    expect(redisShutdown).toHaveBeenCalledOnce();
 });

@@ -1,7 +1,7 @@
 import {
     Injectable,
     type OnApplicationBootstrap,
-    type OnApplicationShutdown,
+    type OnModuleDestroy,
 } from '@nestjs/common';
 
 import { PlaysService } from './plays.service.js';
@@ -10,10 +10,11 @@ const RECOVERY_INTERVAL_MS = 60_000;
 
 @Injectable()
 export class PlayRecoveryBootstrapService
-    implements OnApplicationBootstrap, OnApplicationShutdown {
+    implements OnApplicationBootstrap, OnModuleDestroy {
 
     private recoveryTimer: ReturnType<typeof setInterval> | null = null;
-    private recoveryInProgress = false;
+    private running: Promise<void> | null = null;
+    private readonly shutdown = new AbortController();
 
     constructor(
         private readonly playsService: PlaysService,
@@ -27,8 +28,8 @@ export class PlayRecoveryBootstrapService
         // 서버 시작 시 즉시 한 번 복구
         await this.recoverOnce();
 
-        // 중복 타이머 생성 방지
-        if (this.recoveryTimer !== null) {
+        // 중복 타이머 생성 방지. 최초 복구 중에 종료가 시작됐다면 예약하지 않음
+        if (this.recoveryTimer !== null || this.shutdown.signal.aborted) {
             return;
         }
 
@@ -40,41 +41,56 @@ export class PlayRecoveryBootstrapService
         this.recoveryTimer.unref();
     }
 
-    onApplicationShutdown(): void {
+    // DB와 Redis 연결은 이 훅이 모두 끝난 뒤에 닫히므로 진행 중인 복구를 기다립니다.
+    async onModuleDestroy(): Promise<void> {
+        this.shutdown.abort();
+
         if (this.recoveryTimer !== null) {
             clearInterval(this.recoveryTimer);
             this.recoveryTimer = null;
         }
+
+        await this.running;
     }
 
     private async recoverOnce(): Promise<void> {
         // 동일 인스턴스에서 복구 작업 중복 실행 방지
-        if (this.recoveryInProgress) {
+        if (this.running !== null || this.shutdown.signal.aborted) {
             return;
         }
 
-        this.recoveryInProgress = true;
+        this.running = this.recover();
 
         try {
-            try {
-                await this.playsService.recoverPendingPlayResults();
-            } catch (error: unknown) {
-                console.error(
-                    'V1 pending 복구 실행 실패:',
-                    error,
-                );
-            }
-
-            try {
-                await this.playsService.recoverPendingPlayResultsV2();
-            } catch (error: unknown) {
-                console.error(
-                    'V2 pending 복구 실행 실패:',
-                    error,
-                );
-            }
+            await this.running;
         } finally {
-            this.recoveryInProgress = false;
+            this.running = null;
+        }
+    }
+
+    private async recover(): Promise<void> {
+        const { signal } = this.shutdown;
+
+        try {
+            await this.playsService.recoverPendingPlayResults(signal);
+        } catch (error: unknown) {
+            console.error(
+                'V1 pending 복구 실행 실패:',
+                error,
+            );
+        }
+
+        if (signal.aborted) {
+            return;
+        }
+
+        try {
+            await this.playsService.recoverPendingPlayResultsV2(signal);
+        } catch (error: unknown) {
+            console.error(
+                'V2 pending 복구 실행 실패:',
+                error,
+            );
         }
     }
 }

@@ -1,6 +1,6 @@
-import { Injectable, OnModuleInit, OnModuleDestroy, } from '@nestjs/common';
+import { Injectable, OnModuleInit, OnApplicationShutdown, } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createPool, type Pool,  } from 'mysql2/promise';
+import { createPool, type Pool, type PoolConnection } from 'mysql2/promise';
 import type { ResultSetHeader, RowDataPacket  } from 'mysql2';
 
 import type { LegacyPendingPlayData } from '../plays/types/legacy-pending-play.js';
@@ -8,11 +8,15 @@ import type { LegacyPendingPlayData } from '../plays/types/legacy-pending-play.j
 import type { PlayDataV2 } from '../plays/types/play-v2.js';
 
 import { isDeepStrictEqual } from 'node:util';
+import { setTimeout as delay } from 'node:timers/promises';
 
 import {
   EXPIRED_SESSION_GRACE_DAYS,
   GUEST_SESSION_TTL_DAYS,
 } from '../config/session-policy.js';
+
+const MAX_TRANSACTION_ATTEMPTS = 3;
+const DEADLOCK_RETRY_DELAY_MS = 50;
 
 interface GuestSessionRow extends RowDataPacket {
   user_no: number;
@@ -20,7 +24,6 @@ interface GuestSessionRow extends RowDataPacket {
 
 interface ExpiredSessionRow extends RowDataPacket {
   token_hash: string;
-  user_no: number;
 }
 
 interface PlayResultRow extends RowDataPacket {
@@ -44,7 +47,7 @@ interface PlayResultV2Row extends RowDataPacket {
 
 
 @Injectable()
-export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
+export class DatabaseService implements OnModuleInit, OnApplicationShutdown  {
     private readonly pool: Pool;
 
     constructor(private readonly configService: ConfigService) {
@@ -67,8 +70,57 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
         await this.checkConnection();
     }
 
-    async onModuleDestroy(): Promise<void> {
+    // HTTP 요청과 주기 작업이 모두 끝난 뒤에 실행되는 훅에서 연결을 닫습니다.
+    async onApplicationShutdown(): Promise<void> {
         await this.pool.end();
+    }
+
+    // 교착으로 취소된 경우에만 트랜잭션 전체를 제한된 횟수만큼 다시 실행합니다.
+    // 실패한 시도는 모두 롤백되므로 다시 실행해도 행이 중복되지 않습니다.
+    private async runInTransaction<T>(
+        work: (connection: PoolConnection) => Promise<T>,
+        isolationLevel?: 'READ COMMITTED',
+    ): Promise<T> {
+        for (let attempt = 1; ; attempt += 1) {
+            const connection = await this.pool.getConnection();
+            let reusable = true;
+
+            try {
+                if (isolationLevel !== undefined) {
+                    // 바로 다음 트랜잭션 하나에만 적용됩니다.
+                    await connection.query(
+                        `SET TRANSACTION ISOLATION LEVEL ${isolationLevel}`,
+                    );
+                }
+
+                await connection.beginTransaction();
+                const result = await work(connection);
+                await connection.commit();
+
+                return result;
+            } catch (error: unknown) {
+                try {
+                    await connection.rollback();
+                } catch {
+                    // 상태를 알 수 없는 연결은 재사용하지 않고, 원래 오류를 전달합니다.
+                    reusable = false;
+                    connection.destroy();
+                }
+
+                const isDeadlock =
+                    error instanceof Error &&
+                    'code' in error &&
+                    error.code === 'ER_LOCK_DEADLOCK';
+
+                if (!isDeadlock || attempt >= MAX_TRANSACTION_ATTEMPTS) {
+                    throw error;
+                }
+            } finally {
+                if (reusable) connection.release();
+            }
+
+            await delay(Math.random() * DEADLOCK_RETRY_DELAY_MS * attempt);
+        }
     }
 
     async createGuestUser(): Promise<number> {
@@ -94,49 +146,38 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
     }
 
     async createGuestWithSession(tokenHash: string): Promise<number> {
-        const connection = await this.pool.getConnection();
-
-        try {
-            await connection.beginTransaction();
-
+        return this.runInTransaction(async (connection) => {
             // 사용자 생성
             const [result] = await connection.execute<ResultSetHeader>(
-            'INSERT INTO users (user_type) VALUES (?)',
-            [0],
+                'INSERT INTO users (user_type) VALUES (?)',
+                [0],
             );
 
             // 게스트 세션 생성
             await connection.execute(
-            `INSERT INTO guest_sessions
-            (token_hash, user_no, expires_at)
+                `INSERT INTO guest_sessions
+                (token_hash, user_no, expires_at)
                 VALUES (?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? DAY))`,
                 [tokenHash, result.insertId, GUEST_SESSION_TTL_DAYS],
             );
 
-            await connection.commit();
-
             return result.insertId;
-        } catch (error: unknown) {
-            await connection.rollback();
-            throw error;
-        } finally {
-            connection.release();
-        }
+        });
     }
 
 
-    // 만료된 세션을 한 묶음 삭제하고, 완료 기록이 없는 게스트는 사용자 행도 삭제합니다.
-    // 삭제한 세션 수를 반환합니다.
-    async deleteExpiredGuests(
+    // 여러 인스턴스가 같은 행을 골라도 다음 묶음을 확인할 수 있도록 조회한 세션 수를 반환합니다.
+    async deleteExpiredGuestSessions(
         excludedUserIds: number[],
         limit: number,
     ): Promise<number> {
         // 삭제 대상을 잠금 없이 먼저 조회해 새 세션 발급을 막지 않습니다.
         const [sessions] = await this.pool.query<ExpiredSessionRow[]>(
-            `SELECT token_hash, user_no
+            `SELECT token_hash
             FROM guest_sessions
             WHERE expires_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? DAY)
             ${excludedUserIds.length > 0 ? 'AND user_no NOT IN (?)' : ''}
+            ORDER BY token_hash
             LIMIT ?`,
             excludedUserIds.length > 0
                 ? [EXPIRED_SESSION_GRACE_DAYS, excludedUserIds, limit]
@@ -147,44 +188,19 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
             return 0;
         }
 
-        const connection = await this.pool.getConnection();
+        // INSERT 중인 세션의 인덱스 범위를 잠그지 않도록 기본 키 순서대로 삭제합니다.
+        // Redis 조회와 사용자 삭제는 원자적이지 않으므로 users 행은 정리하지 않습니다.
+        await this.runInTransaction(async (connection) => {
+            for (const session of sessions) {
+                await connection.execute(
+                    `DELETE FROM guest_sessions WHERE token_hash = ?
+                    AND expires_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? DAY)`,
+                    [session.token_hash, EXPIRED_SESSION_GRACE_DAYS],
+                );
+            }
+        }, 'READ COMMITTED');
 
-        try {
-            await connection.beginTransaction();
-
-            await connection.query(
-                'DELETE FROM guest_sessions WHERE token_hash IN (?)',
-                [sessions.map((session) => session.token_hash)],
-            );
-
-            await connection.query(
-                `DELETE FROM users
-                WHERE user_no IN (?)
-                AND user_type = 0
-                AND NOT EXISTS (
-                    SELECT 1 FROM guest_sessions
-                    WHERE guest_sessions.user_no = users.user_no
-                )
-                AND NOT EXISTS (
-                    SELECT 1 FROM user_play_log
-                    WHERE user_play_log.user_no = users.user_no
-                )
-                AND NOT EXISTS (
-                    SELECT 1 FROM user_play_log_v2
-                    WHERE user_play_log_v2.user_no = users.user_no
-                )`,
-                [sessions.map((session) => session.user_no)],
-            );
-
-            await connection.commit();
-
-            return sessions.length;
-        } catch (error: unknown) {
-            await connection.rollback();
-            throw error;
-        } finally {
-            connection.release();
-        }
+        return sessions.length;
     }
 
     async savePlayResult(
