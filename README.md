@@ -42,7 +42,9 @@ Node.js와 TypeScript(ESM), NestJS 12 및 Express로 REST API를 구현했습니
 
 공개 V2 API 여섯 개는 시나리오 목록, 플레이 생성, 시나리오별 활성 조회, ID 조회, 행동, 포기를 제공합니다. 요청·응답과 오류 복구 흐름은 [V2 API 계약](docs/API_CONTRACT_V2.md)에 있습니다.
 
-공개 목록에는 등록부에서 공개된 콘텐츠만 표시됩니다. 비공개 시나리오의 시작과 V1 `/plays` 접근은 로컬 루프백의 `development` 또는 `test`에서 허용됩니다. `/dev/scenarios`, `/dev/playground`, `/dev/plays/:playId/debug`는 루프백의 `development`에서만 열립니다. 디버그 조회에는 소유자 쿠키가 필요합니다. 운영에서 비공개 시나리오 시작, V1, 개발용 경로는 `404`입니다.
+공개 목록에는 등록부에서 공개된 콘텐츠만 표시됩니다. 비공개 시나리오의 시작은 `test` 모드와 `development` 모드의 루프백 요청에서 허용됩니다. `/dev/scenarios`, `/dev/playground`, `/dev/plays/:playId/debug`는 루프백의 `development`에서만 열립니다. 디버그 조회에는 소유자 쿠키가 필요합니다.
+
+백엔드에서 이전 V1 `/plays` API 경로는 `404`를 반환합니다. 웹의 `/plays/:playId`는 V2 플레이 화면 경로입니다. 서버는 `test` 모드를 제외하고 시작 시와 60초마다 기존 V1 pending을 계속 복구합니다. `user_play_log`에 결과를 멱등 저장한 뒤 Redis pending을 삭제합니다.
 
 ## Docker 실행
 

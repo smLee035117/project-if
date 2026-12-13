@@ -23,6 +23,22 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
+  it('종료된 V1 HTTP 경로는 등록되어 있지 않다', async () => {
+    const client = request(app.getHttpServer());
+    for (const path of [
+      '/plays',
+      '/plays/scenarios/blackout_test_01',
+      '/plays/cookie-check',
+      '/plays/test-play-id',
+    ]) {
+      await client.get(path).expect(404);
+    }
+
+    for (const path of ['/plays', '/plays/echo', '/plays/test-play-id/choices']) {
+      await client.post(path).send({}).expect(404);
+    }
+  });
+
   afterEach(async () => {
     await app.close();
   });

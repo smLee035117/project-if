@@ -15,7 +15,7 @@
 
 ## 코드와 검증 근거
 
-- 공개 목록과 접근 정책은 [등록부](../api/src/plays/scenario-registry-v2.ts), [시나리오 HTTP 테스트](../api/src/plays/scenarios-v2.http.spec.ts), [플레이 HTTP 테스트](../api/src/plays/plays-v2.http.spec.ts), [V1 HTTP 테스트](../api/src/plays/plays.http.spec.ts), [개발용 HTTP 테스트](../api/src/plays/dev-scenarios.http.spec.ts)에서 확인한다.
+- 공개 목록과 접근 정책은 [등록부](../api/src/plays/scenario-registry-v2.ts), [시나리오 HTTP 테스트](../api/src/plays/scenarios-v2.http.spec.ts), [플레이 HTTP 테스트](../api/src/plays/plays-v2.http.spec.ts), [V1 경로 제거 E2E](../api/test/app.e2e-spec.ts), [개발용 HTTP 테스트](../api/src/plays/dev-scenarios.http.spec.ts)에서 확인한다.
 - 행동과 시간은 [행동 엔진](../api/src/plays/action-engine-v2.ts), [시간 엔진](../api/src/plays/time-engine-v2.ts), [시간 통합 테스트](../api/src/plays/action-engine-v2.timeline.spec.ts), [최초 공개 시나리오 HTTP 통합 테스트](../api/src/plays/office-fire-v2.http.integration.spec.ts)에서 확인한다.
 - 저장과 복구는 [Redis 통합 테스트](../api/src/redis/redis.service.integration.spec.ts), [MySQL 통합 테스트](../api/src/database/database-v2.integration.spec.ts), [V2 복구 통합 테스트](../api/src/plays/plays-v2.recovery.integration.spec.ts), [복구 스케줄러](../api/src/plays/play-recovery-bootstrap.service.ts)에서 확인한다.
 

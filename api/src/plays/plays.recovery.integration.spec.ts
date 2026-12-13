@@ -9,7 +9,7 @@ import { beforeAll, afterAll, test, expect, vi } from 'vitest';
 import { PlaysService } from './plays.service.js';
 import { RedisService } from '../redis/redis.service.js';
 import { DatabaseService } from '../database/database.service.js';
-import { createInitialPlayData } from './initial-play-data.js';
+import type { PlayData } from './types/play-storage.js';
 
 import type { RowDataPacket } from 'mysql2';
 
@@ -61,11 +61,7 @@ describe('Plays Recovery Integration', () => {
   });
 
   afterAll(async () => {
-    // 테스트용 Redis 데이터 정리
-    await cleanupClient.del([
-      `play:${playId}`,
-      `pending:play-result:${playId}`,
-    ]);
+    await cleanupClient.del(`pending:play-result:${playId}`);
 
     // 테스트용 MySQL 결과 정리
     await verifyConnection.execute(
@@ -86,65 +82,58 @@ describe('Plays Recovery Integration', () => {
     await moduleRef.close();
   });
 
-  test('Redis pending 결과를 MySQL에 복구한다', async () => {
+  test('기존 V1 pending은 저장 실패 시 유지하고 재시도와 재처리 시 한 번만 저장한다', async () => {
     userId = await databaseService.createGuestUser();
 
-    const playData = createInitialPlayData(
-      'blackout_test_01',
+    const completedData: PlayData = {
       userId,
-      0,
-    );
-    playData.currentStep = 2;
-
-    await redisService.savePlay(playId,playData);
-
-    const completedData = {
-        ...playData,
-        state: 'CLEARED' as const,
+      userType: 0,
+      score: 100,
+      state: 'CLEARED',
+      currentStep: 2,
+      scenarioId: 'blackout_test_01',
     };
+    const pendingKey = `pending:play-result:${playId}`;
+    const serialized = JSON.stringify(completedData);
+    await cleanupClient.set(pendingKey, serialized);
+    expect(await cleanupClient.ttl(pendingKey)).toBe(-1);
+    expect(await redisService.scanPendingPlayIds()).toContain(playId);
 
-    const updated = await redisService.updatePlayIfCurrent(
-        playId,
-        playData.currentStep,
-        completedData,
-    );
-
-
-    // CAS가 성공했는지
-    expect(updated).toBe(true);
-
-    // 실제 Redis에 pending 데이터가 생성됐는지
-    const pending = await redisService.getPendingPlayResult(playId);
-    expect(pending).toEqual(completedData);
-
-
-    const scanSpy = vi.spyOn(redisService, 'scanPendingPlayIds')
-    .mockResolvedValueOnce([playId]);
-
+    const scanSpy = vi.spyOn(redisService, 'scanPendingPlayIds').mockResolvedValue([playId]);
+    const saveSpy = vi.spyOn(databaseService, 'savePlayResult')
+      .mockRejectedValueOnce(new Error('의도적인 V1 결과 저장 실패'));
     try {
-        await playsService.recoverPendingPlayResults();
-
+      const readResults = async () => {
         const [rows] = await verifyConnection.execute<RowDataPacket[]>(
-            `SELECT user_no, scenario_id, score, result_state
-            FROM user_play_log
-            WHERE play_id = ?`,
-            [playId],
+          'SELECT user_no, scenario_id, score, result_state FROM user_play_log WHERE play_id = ?',
+          [playId],
         );
+        return rows;
+      };
 
-        expect(rows.length).toBe(1);
-        expect(rows[0].user_no).toBe(userId);
-        expect(rows[0].scenario_id).toBe(completedData.scenarioId);
-        expect(rows[0].score).toBe(completedData.score);
-        expect(rows[0].result_state).toBe('CLEARED');
+      await playsService.recoverPendingPlayResults();
+      expect(await redisService.getPendingPlayResult(playId)).toEqual(completedData);
+      expect(await readResults()).toHaveLength(0);
 
-        const pendingAfter =
-            await redisService.getPendingPlayResult(playId);
+      await playsService.recoverPendingPlayResults();
+      expect(await redisService.getPendingPlayResult(playId)).toBeNull();
+      const storedRows = await readResults();
+      expect(storedRows).toEqual([{
+        user_no: userId,
+        scenario_id: completedData.scenarioId,
+        score: completedData.score,
+        result_state: completedData.state,
+      }]);
 
-        expect(pendingAfter).toBeNull();
+      // MySQL에 저장한 뒤 pending을 삭제하기 전에 중단된 경우를 재현합니다.
+      await cleanupClient.set(pendingKey, serialized);
+      await playsService.recoverPendingPlayResults();
+      expect(await readResults()).toEqual(storedRows);
+      expect(await redisService.getPendingPlayResult(playId)).toBeNull();
     } finally {
-        scanSpy.mockRestore();
+      saveSpy.mockRestore();
+      scanSpy.mockRestore();
     }
-
   });
 
 

@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { PlaysController } from './plays.controller.js';
 import { PlaysService } from './plays.service.js';
 import { PlayRecoveryBootstrapService } from './play-recovery-bootstrap.service.js';
 
@@ -12,7 +11,7 @@ import { ScenariosV2Controller } from './scenarios-v2.controller.js';
 
 @Module({
   imports: [DatabaseModule , RedisModule],
-    controllers: [PlaysController, PlaysV2Controller, DevPlaygroundController, ScenariosV2Controller,],
+    controllers: [PlaysV2Controller, DevPlaygroundController, ScenariosV2Controller,],
   providers: [PlaysService,PlayRecoveryBootstrapService]
 })
 export class PlaysModule {}
