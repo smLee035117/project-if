@@ -859,3 +859,11 @@ test('timeline 절대 시간 사건이 행동 결과에 반영된다', () => {
     expect(original.scenarioState.world.insideSmoke)
         .toBe(false);
 });
+
+test.each(['CLEARED', 'FAILED', 'GIVEN_UP'] as const)(
+    '이미 끝난 플레이(%s)에서는 행동을 실행하지 않는다',
+    (state) => {
+        expect(() => executeActionV2({ ...playDataV2, state }, scenario, 'ANY'))
+            .toThrow('플레이 상태가 아닙니다.');
+    },
+);
