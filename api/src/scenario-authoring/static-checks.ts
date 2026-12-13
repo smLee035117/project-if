@@ -82,9 +82,10 @@ const group = (conditions: ConditionV2[], moment: Moment): Group => ({ condition
 
 export function analyzeScenario(scenario: ScenarioV2, locations: ReadonlyMap<string, SourceLocation>): AuthoringDiagnostic[] {
     const diagnostics: AuthoringDiagnostic[] = [];
-    function report(code: string, path: string, message: string, related?: string): void {
+    function report(code: string, path: string, message: string, related?: string, analysis?: AuthoringDiagnostic['analysis']): void {
         diagnostics.push({ code, message, status: code === 'PATH_CHECK_REQUIRED' ? 'unverified' : 'potential',
             location: locationFor(locations, path),
+            ...(analysis && { analysis, context: { fieldPath: path } }),
             ...(related && { related: locationFor(locations, related) }) });
     }
 
@@ -112,7 +113,8 @@ export function analyzeScenario(scenario: ScenarioV2, locations: ReadonlyMap<str
                     (mode === 'duration' && possible > 1 && (matches <= 1 || available === undefined))) unresolved = true;
             }
         }
-        if (unresolved) report('PATH_CHECK_REQUIRED', path, '불리언 모델로 결정할 수 없는 규칙은 실제 도달 경로에서 확인해야 합니다.');
+        if (unresolved) report('PATH_CHECK_REQUIRED', path, '불리언 모델로 결정할 수 없는 규칙은 실제 도달 경로에서 확인해야 합니다.', undefined,
+            { check: mode, limitation: axes.length > axisLimit ? 'axis-limit' : 'unsupported-comparison' });
     }
 
     function effectConflicts(path: string, effects: OutcomeEffectV2[], eligible: Group[]) {
@@ -136,7 +138,9 @@ export function analyzeScenario(scenario: ScenarioV2, locations: ReadonlyMap<str
                 if (example) {
                     report('EFFECT_WRITE', `${path}[${index}]`, `${effect.path}에 두 효과가 쓰는 입력이 있습니다. 선언 순서로 적용합니다. ${witness(example)}`, `${path}[${previous}]`);
                 } else if (unresolved) {
-                    report('PATH_CHECK_REQUIRED', `${path}[${index}]`, `${effect.path}의 동시 쓰기 여부는 실제 경로에서 확인해야 합니다.`, `${path}[${previous}]`);
+                    const relatedFieldPath = `${path}[${previous}]`;
+                    report('PATH_CHECK_REQUIRED', `${path}[${index}]`, `${effect.path}의 동시 쓰기 여부는 실제 경로에서 확인해야 합니다.`, relatedFieldPath,
+                        { check: 'effect', limitation: axes.length > axisLimit ? 'axis-limit' : 'unsupported-comparison', relatedFieldPath });
                 }
             }
             writes.set(key, [...earlier, index]);

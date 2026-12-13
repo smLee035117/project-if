@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { executeActionV2 } from '../plays/action-engine-v2.js';
+import { executeActionV2, selectOutcome } from '../plays/action-engine-v2.js';
 import { createInitialPlayDataV2 } from '../plays/play-engine-v2.js';
 import { buildPlayViewV2 } from '../plays/play-view-builder-v2.js';
 import { compileScenario } from './compiler.js';
@@ -266,6 +266,82 @@ describe('공통 결과 목록', () => {
         } });
         await edit(copy, 'actions.yaml', (text) => text.replace('  outcomes:', '  effects: []\n  outcomes:'));
         await expect(compileScenario(join(copy, 'manifest.yaml'))).rejects.toMatchObject({ diagnostic: { code: 'OUTCOME_REFERENCE' } });
+    });
+
+    it('공통 결과 묶음과 인라인 결과를 선언 순서대로 펼치고 선택 중복을 그대로 거부한다', async () => {
+        const copy = await useSharedExit();
+        const manifest = join(copy, 'manifest.yaml');
+        await writeFile(join(copy, 'outcomes.yaml'), 'common_exit:\n  - use: regular_exit\nregular_exit:\n  - text: "일반 종료"\n    when: [regular]\n    end: E_LEFT\n');
+        await edit(copy, 'actions.yaml', (text) => text.replace('outcomes: common_exit',
+            'outcomes:\n    - use: common_exit\n    - text: "추가 이용 종료"\n      when: [service]\n      end: E_LEFT'));
+        const compiled = await compileScenario(manifest, { impact: { kind: 'outcomes', name: 'regular_exit' } });
+        const leave = compiled.scenario.scenes[2].actions[0];
+        expect(leave.outcomes.map(({ resultText }) => resultText)).toEqual(['일반 종료', '추가 이용 종료']);
+        const initial = compiled.scenario.initialState;
+        expect(selectOutcome({ ...initial, player: { ...initial.player, service: false } }, leave.outcomes).resultText).toBe('일반 종료');
+        expect(selectOutcome({ ...initial, player: { ...initial.player, service: true } }, leave.outcomes).resultText).toBe('추가 이용 종료');
+        expect(compiled.impact).toMatchObject({ counts: { definitions: 2, placements: 2, maxDepth: 3 }, placements: [
+            { sceneId: 'sing_loop', actionId: 'leave', useCount: 1, maxDepth: 3 },
+            { sceneId: 'north', actionId: 'leave', useCount: 1, maxDepth: 3 },
+        ] });
+
+        await edit(copy, 'actions.yaml', (text) => text.replace('when: [service]', 'when: []'));
+        const duplicate = (await compileScenario(manifest)).scenario.scenes[2].actions[0].outcomes;
+        expect(() => selectOutcome({ ...initial, player: { ...initial.player, service: false } }, duplicate)).toThrow('잘못된 진행입니다.');
+        await edit(copy, 'outcomes.yaml', (text) => text.replace(/regular_exit:\n[\s\S]*/, 'regular_exit:\n  - use: common_exit\n'));
+        await expect(compileScenario(manifest)).rejects.toMatchObject({ diagnostic: { code: 'OUTCOME_CYCLE' } });
+    });
+});
+
+describe('공통 행동 배치와 참조 추적', () => {
+    it('배치의 when을 추가하고 replaceWhen으로 명시적으로 전체 조건을 교체한다', async () => {
+        const copy = await copySources();
+        const manifest = join(copy, 'manifest.yaml');
+        await edit(copy, 'actions.yaml', (text) => text.replace('  duration:', '  when: [service]\n  duration:'));
+        const placement = (text: string, when: string) => text.replace('  - use: leave', `  - use: leave\n    ${when}`);
+        await edit(copy, 'scenes/north.yaml', (text) => placement(text, 'when: [heard_alarm]'));
+        const first = await compileScenario(manifest);
+        const north = first.scenario.scenes[2].actions[0];
+        const shared = first.scenario.scenes[1].actions.find(({ id }) => id === 'leave')!;
+        expect(north.when).toEqual([...shared.when, { path: 'player.knowsAlarm', op: 'EQ', value: true }]);
+        expect(north.outcomes).toEqual(shared.outcomes);
+        const play = createInitialPlayDataV2(first.scenario, 1, 1);
+        play.currentStageId = 'north';
+        play.scenarioState.player.service = true;
+        play.scenarioState.player.knowsAlarm = false;
+        expect(buildPlayViewV2(play, first.scenario).actions[0].available).toBe(false);
+        play.scenarioState.player.knowsAlarm = true;
+        expect(buildPlayViewV2(play, first.scenario).actions[0].available).toBe(true);
+
+        await edit(copy, 'scenes/north.yaml', (text) => text.replace(/when: \[heard_alarm\](?=\r?\n    text:)/, 'replaceWhen: []'));
+        const second = await compileScenario(manifest);
+        expect(second.scenario.scenes[2].actions[0].when).toEqual([]);
+        expect(second.scenario.scenes[1].actions.find(({ id }) => id === 'leave')!.when).toEqual(shared.when);
+        await edit(copy, 'scenes/north.yaml', (text) => text.replace('    replaceWhen: []', '    replaceWhen: []\n    when: [service]'));
+        await expect(compileScenario(manifest)).rejects.toMatchObject({ diagnostic: { code: 'ACTION_WHEN' } });
+    });
+
+    it('간접 정의를 포함하되 교체된 조건은 실제 배치 영향에서 제외한다', async () => {
+        const copy = await copySources();
+        const manifest = join(copy, 'manifest.yaml');
+        await edit(copy, 'conditions.yaml', (text) => `${text}\nexit_permission: { path: player.playedSong, op: EQ, value: true }\ncan_leave: exit_permission\nunused_alias: can_leave\n`);
+        await edit(copy, 'actions.yaml', (text) => text.replace('  duration:', '  when: [can_leave, can_leave]\n  duration:'));
+        await edit(copy, 'scenes/north.yaml', (text) => text.replace('  - use: leave', '  - use: leave\n    replaceWhen: [heard_alarm]'));
+        const compiled = await compileScenario(manifest, { impact: { kind: 'condition', name: 'exit_permission' } });
+        const conditionsFile = join(copy, 'conditions.yaml');
+        const aliasLine = (await readFile(conditionsFile, 'utf8')).split(/\r?\n/).findIndex((line) => line.startsWith('can_leave:')) + 1;
+        expect(compiled.impact).toMatchObject({
+            definitions: expect.arrayContaining([{ kind: 'condition', name: 'can_leave', depth: 1, location: { file: conditionsFile, line: aliasLine, col: 12 }, useCount: 1 },
+                { kind: 'condition', name: 'unused_alias', depth: 2, location: expect.any(Object), useCount: 1 },
+                { kind: 'action', name: 'leave', depth: 2, location: expect.any(Object), useCount: 2 }]),
+            placements: [{ sceneId: 'sing_loop', actionId: 'leave', location: { file: join(copy, 'scenes/sing-loop.yaml') },
+                useCount: 2, minDepth: 3, maxDepth: 3 }],
+            counts: { placements: 1, directPlacementUses: 0, indirectPlacementUses: 2 },
+        });
+        const action = await compileScenario(manifest, { impact: { kind: 'action', name: 'leave' } });
+        expect(action.impact?.placements.map(({ sceneId }) => sceneId)).toEqual(['sing_loop', 'north']);
+        await expect(compileScenario(manifest, { impact: { kind: 'condition', name: 'missing' } }))
+            .rejects.toMatchObject({ diagnostic: { code: 'REFERENCE_TARGET' } });
     });
 });
 

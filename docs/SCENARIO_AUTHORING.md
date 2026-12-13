@@ -20,8 +20,8 @@ npm run scenario:check-pilot
 | 작성할 내용 | 원본의 표현 |
 | --- | --- |
 | 조건 재사용 | 조건 파일에 이름을 붙인 뒤 `when: [regular]`로 참조한다. `AND`, `OR`, `NOT` 안에서도 이름을 참조할 수 있다. |
-| 행동 재사용 | `use: leave`로 공통 행동을 배치한다. 필요할 때 배치 위치의 `id`와 `text`만 덮어쓴다. |
-| 결과 목록 재사용 | `files.outcomeSets`에 등록한 파일에서 결과 배열에 이름을 붙인다. 각 행동의 `outcomes: ask_counter_about_fire`로 배열 전체를 사용한다. 행동 조건과 소요시간은 배치에 작성한다. |
+| 행동 재사용 | `use: leave`로 공통 행동을 배치한다. `id`와 `text`는 배치 값으로 교체한다. `when`은 조건을 추가하고, `replaceWhen`은 가용 조건 전체를 교체한다. |
+| 결과 목록 재사용 | `files.outcomeSets`에 이름 있는 결과 배열을 작성한다. `outcomes: ask_counter_about_fire`는 배열 전체를 사용하고, 목록 안의 `- use: regular_exit`는 해당 위치에 결과 묶음을 펼친다. |
 | 문단 조합 | 장면·엔딩의 `fragments`에 `text`와 선택적 `when`을 작성한다. 별도 간격은 `extraParagraphBreak: true`로 지정한다. |
 | 조건부 효과 | 효과에 `when`을 둔다. 행동 수준의 `effects`는 각 결과의 고유 효과 앞에 순서대로 펼친다. |
 | 소요시간 | 고정값은 `duration: 0.25`, 동적 목표는 `duration: { until: [...] }`를 사용한다. |
@@ -30,7 +30,42 @@ npm run scenario:check-pilot
 
 조건과 효과는 엔진의 명시적 `path`·`op`·`value` 또는 값 참조 형식을 사용한다. 기존 장면과 엔딩의 `narratives`도 작성할 수 있다. 미사용 공통 행동과 이름 있는 조건은 경고한다. 모든 정의의 작성 문법과 이름 참조 및 순환을 검사하고, 상태 접근과 같은 문맥 제약은 정의가 사용된 곳에서 Validator로 검사한다. [장면 예제](../api/scenario-sources/absence-pilot/scenes/sing-loop.yaml) · [공통 행동 예제](../api/scenario-sources/absence-pilot/actions.yaml)
 
-이름 있는 결과 목록을 배치하면 결과 배열의 순서와 효과를 그대로 전개한다. 배치에 필요한 가용 조건과 소요시간을 작성할 수 있다. 결과에 적용할 효과는 공통 결과 파일에 작성한다. 컴파일러는 미사용 결과 목록을 알려 주며, 문맥 오류에는 참조와 정의 위치를 함께 표시한다. [부재중 안내 데스크 장면](../api/scenario-sources/absence/scenes/normal_counter.yaml) · [공통 결과 목록](../api/scenario-sources/absence/outcome-sets.yaml)
+### 배치의 가용 조건과 결과
+
+`use` 배치의 `when`은 공통 조건 뒤에 이어 붙인다. 공통 조건과 배치 조건이 모두 참이어야 행동을 사용할 수 있다. `replaceWhen`이 있으면 배치 목록 전체가 가용 조건이 되며, `replaceWhen: []`는 가용 조건을 없앤다. 생략 시 공통 조건을 사용한다. 두 키를 한 배치에 함께 쓰면 오류가 난다. 일반 행동의 `when`은 해당 행동의 전체 조건이다.
+
+```yaml
+actions:
+  - use: leave
+    when: [heard_alarm]
+  - use: leave
+    id: leave_during_service
+    replaceWhen: [service]
+```
+
+결과 목록 안에서는 `use` 항목과 인라인 결과를 섞어 쓸 수 있다. 공통 결과 정의 안에서도 같은 방식으로 묶음을 조합한다. 컴파일러는 참조 위치에서 각 결과를 선언 순서대로 펼친다. 순환 참조, `use` 항목의 부분 수정, 공통 결과를 사용하는 행동에 선언한 행동 수준 `effects`는 오류로 처리한다. 전개된 결과의 선택 규칙은 기존과 동일하게 정확히 하나의 결과가 적용되어야 한다.
+
+```yaml
+outcomes:
+  - use: regular_exit
+  - text: "추가 이용을 마치고 밖으로 나온다."
+    when: [service]
+    end: E_LEFT
+```
+
+`regular_exit`에는 일반 이용에서만 적용되는 결과를 넣는다. 다른 장면에서 일부만 공유해야 한다면, 함께 수정할 결과를 별도 묶음에 두고 나머지를 각 배치에 작성한다. [부재중 안내 데스크 장면](../api/scenario-sources/absence/scenes/normal_counter.yaml) · [공통 결과 목록](../api/scenario-sources/absence/outcome-sets.yaml)
+
+### 이름과 참조 범위
+
+새 조건에는 장면에서 그 조건이 나타내는 상태나 편집 의도가 드러나는 이름을 붙인다. 예를 들어 `exposure_started_in_room_or_stairs`는 노출이 시작된 위치를 표현한다. 표현식이 같아도 서로 다른 사건이나 수정 이유를 가진 조건은 별도로 둔다. 함께 수정할 의도가 있는 정의를 공유하고, 값을 바꾸기 전에 참조 보고서를 확인한다.
+
+```sh
+npm run scenario:impact -- scenario-sources/absence/manifest.yaml condition exposure_started_in_room_or_stairs
+npm run scenario:impact -- scenario-sources/absence/manifest.yaml action bath_b2491d6aeb --summary
+npm run scenario:impact -- scenario-sources/absence/manifest.yaml outcomes ask_counter_about_fire
+```
+
+보고서는 정의 파일과 줄·열, 영향을 받는 정의의 최단 참조 단계, 실제 배치의 줄·열과 장면·행동 ID, 참조 횟수와 깊이를 JSON으로 출력한다. 교체된 조건은 배치에서 빠지며, 미사용 정의는 정의 목록에만 남을 수 있다. 같은 YAML 위치에서 펼쳐진 동일 참조는 한 번으로 센다. `--summary`로 전체 개수만 볼 수 있다. 참조 보고서는 수정 시 다시 컴파일되는 범위를 표시한다. 실제 플레이에서 그 분기에 도달하는지는 경로 검증이 판단한다. [대표 장면과 편집 실험](ABSENCE_PHASE6_AUTHORING_REVIEW.md)
 
 파일럿의 일반 이용은 30분에 끝나고 추가 이용은 37분에 경보와 함께 끝난다. 두 경로 모두 북쪽 계단문으로 이어지며, 조건부 문단과 엔딩까지 실제 엔진에서 테스트한다. 공통 행동 파일에서 결과문 한 줄을 수정하면 `sing_loop`와 `north`의 두 배치에 함께 반영된다.
 

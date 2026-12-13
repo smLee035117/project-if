@@ -721,11 +721,6 @@
     - "not_and_player_northknown_eq_true_player_northretried_eq_0bf4c7a9e0"
     - "not_and_player_northknown_eq_true_player_northretried_eq_6aba4dd42a"
     - "not_player_previousscene_eq_north_fd186424ee"
-"and_not_player_exposurefrom_eq_stairs_player_exposurefro_8ee9c9cb8a":
-  "op": "AND"
-  "conditions":
-    - "not_player_exposurefrom_eq_stairs_88be505c6c"
-    - "player_exposurefrom_eq_room_67eb3bcbe1"
 "and_not_player_firesource_eq_none_world_alarm_eq_true_d8aeafaed8":
   "conditions":
     - "not_player_firesource_eq_none_0063e1c40b"
@@ -2360,11 +2355,6 @@
   "conditions":
     - "player_exposed_eq_true_1d420d28b1"
     - "player_jeongtogether_eq_false_d1efad0263"
-"and_player_exposurefrom_eq_stairs_not_player_exposurefro_9becde6b10":
-  "op": "AND"
-  "conditions":
-    - "player_exposurefrom_eq_stairs_4f97399f70"
-    - "not_player_exposurefrom_eq_room_341be8ed9a"
 "and_player_finishedregularsession_eq_false_player_seenfi_1cf7fb6152":
   "op": "AND"
   "conditions":
@@ -5587,11 +5577,17 @@
     - "and_not_world_alarm_eq_true_not_and_ef1ac08f00"
     - "and_not_world_alarm_eq_true_not_and_13c2e8d579"
   "op": "OR"
-"or_and_not_player_exposurefrom_eq_room_and_player_exposu_064b648f19":
+"exposure_started_in_room_or_stairs":
   "op": "OR"
   "conditions":
-    - "and_not_player_exposurefrom_eq_stairs_player_exposurefro_8ee9c9cb8a"
-    - "and_player_exposurefrom_eq_stairs_not_player_exposurefro_9becde6b10"
+    - "op": "AND"
+      "conditions":
+        - "not_player_exposurefrom_eq_stairs_88be505c6c"
+        - "player_exposurefrom_eq_room_67eb3bcbe1"
+    - "op": "AND"
+      "conditions":
+        - "player_exposurefrom_eq_stairs_4f97399f70"
+        - "not_player_exposurefrom_eq_room_341be8ed9a"
 "or_and_not_player_jeongtogether_eq_true_and_player_repor_7d21b32eae":
   "op": "OR"
   "conditions":

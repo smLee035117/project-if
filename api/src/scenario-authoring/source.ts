@@ -24,6 +24,11 @@ export type AuthoringDiagnostic = {
     location: SourceLocation;
     related?: SourceLocation;
     status?: 'confirmed' | 'potential' | 'unverified' | 'notice';
+    analysis?: {
+        check: 'fragment' | 'duration' | 'effect';
+        limitation: 'axis-limit' | 'unsupported-comparison';
+        relatedFieldPath?: string;
+    };
     context?: {
         fieldPath: string;
         sceneId?: string;

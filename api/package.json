@@ -21,6 +21,7 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "scenario:compile": "node dist/scenario-authoring/cli.js",
+    "scenario:impact": "node dist/scenario-authoring/impact-cli.js",
     "scenario:import": "node dist/scenario-authoring/import-cli.js",
     "scenario:migrate-absence": "node dist/scenario-authoring/absence-migration.js",
     "scenario:verify-absence": "node dist/scenario-authoring/absence-parity.js",

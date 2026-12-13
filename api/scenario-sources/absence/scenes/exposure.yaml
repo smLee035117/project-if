@@ -52,12 +52,12 @@
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuraoutside_eq_false_f9510938c5"
-      - "or_and_not_player_exposurefrom_eq_room_and_player_exposu_064b648f19"
+      - "exposure_started_in_room_or_stairs"
   - "text": "유라가 곁에서 기침을 한다. “잠깐만… 너무 매워.”"
     "when":
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
-      - "or_and_not_player_exposurefrom_eq_room_and_player_exposu_064b648f19"
+      - "exposure_started_in_room_or_stairs"
   - "text": "계단 안은 연기가 짙어 앞이 흐리고 방향을 확인하기 어렵다."
     "when":
       - "conditions":

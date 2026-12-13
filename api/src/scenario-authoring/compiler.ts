@@ -4,6 +4,7 @@ import { dirname, extname, isAbsolute, relative, resolve, sep, win32 } from 'nod
 import { ScenarioValidationError, validateScenarioV2 } from '../plays/scenario-validator-v2.js';
 import type { ScenarioV2 } from '../plays/types/scenario-v2.js';
 import { analyzeScenario } from './static-checks.js';
+import { referenceImpact, type ReferenceImpact, type ReferenceTarget } from './impact.js';
 import {
     AuthoringError, emit, fail, fields, items, locationFor, nearestPath, readSource, required, string,
     type AuthoringDiagnostic, type SourceLocation, type SourceNode, type SourceReference,
@@ -14,6 +15,7 @@ export type CompiledScenario = {
     json: string;
     locations: ReadonlyMap<string, SourceLocation>;
     diagnostics: AuthoringDiagnostic[];
+    impact?: ReferenceImpact;
 };
 
 function useDefinition(node: SourceNode, usage: SourceNode, reference: Omit<SourceReference, 'use'>): SourceNode {
@@ -23,6 +25,7 @@ function useDefinition(node: SourceNode, usage: SourceNode, reference: Omit<Sour
 class Definitions {
     private readonly conditions = new Map<string, SourceNode>();
     private readonly actions = new Map<string, SourceNode>();
+    private readonly results = new Map<string, SourceNode>();
 
     constructor(
         private readonly predicates: ReadonlyMap<string, SourceNode>,
@@ -30,8 +33,16 @@ class Definitions {
         private readonly outcomeSets: ReadonlyMap<string, SourceNode>,
     ) {
         for (const [name, node] of predicates) this.resolveCondition(name, node, []);
-        for (const [, node] of outcomeSets) for (const outcome of items(node)) this.outcome(outcome, []);
+        for (const [name, node] of outcomeSets) this.resolveOutcomeSet(name, node, []);
         for (const [name, node] of shared) this.actions.set(name, this.action(node, name));
+    }
+
+    definitions() {
+        return [
+            ...[...this.conditions].map(([name, node]) => ({ kind: 'condition' as const, name, node, location: this.predicates.get(name)!.location })),
+            ...[...this.actions].map(([name, node]) => ({ kind: 'action' as const, name, node, location: this.shared.get(name)!.location })),
+            ...[...this.results].map(([name, node]) => ({ kind: 'outcomes' as const, name, node, location: this.outcomeSets.get(name)!.location })),
+        ];
     }
 
     private resolveCondition(name: string, node: SourceNode, chain: string[]): SourceNode {
@@ -124,6 +135,34 @@ class Definitions {
         return { ...node, value };
     }
 
+    private resolveOutcomeSet(name: string, usage: SourceNode, chain: string[]): SourceNode {
+        const compiled = this.results.get(name);
+        if (compiled) return compiled;
+        const definition = this.outcomeSets.get(name) ?? fail(usage, 'OUTCOME_REFERENCE', `정의되지 않은 공통 결과 ${name}`);
+        if (chain.includes(name)) fail(usage, 'OUTCOME_CYCLE', `순환 공통 결과 ${[...chain, name].join(' → ')}`);
+        const result = { ...definition, value: this.outcomeEntries(definition, undefined, [], [...chain, name]) };
+        this.results.set(name, result);
+        return result;
+    }
+
+    private outcomeSetUse(usage: SourceNode, actionEffects: SourceNode | undefined, chain: string[]): SourceNode {
+        if (actionEffects) fail(actionEffects, 'OUTCOME_REFERENCE', '공통 결과 목록은 행동 수준의 효과와 함께 사용할 수 없습니다.');
+        const name = string(usage);
+        const definition = this.resolveOutcomeSet(name, usage, chain);
+        if (items(definition).length === 0) fail(usage, 'OUTCOME_REFERENCE', `비어 있는 공통 결과 ${name}를 사용할 수 없습니다.`);
+        return useDefinition(definition, usage, { kind: 'outcomes', name, definition: definition.location });
+    }
+
+    private outcomeEntries(node: SourceNode, actionEffects: SourceNode | undefined, commonEffects: SourceNode[], chain: string[]) {
+        return items(node).flatMap((entry) => {
+            const ref = entry.value instanceof Map ? entry.value.get('use') : undefined;
+            if (!ref) return [this.outcome(entry, commonEffects)];
+            fields(entry, ['use']);
+            const block = this.outcomeSetUse(ref, actionEffects, chain);
+            return items(block).map((outcome) => ({ ...outcome, references: [...block.references!, ...(outcome.references ?? [])] }));
+        });
+    }
+
     private action(node: SourceNode, templateName?: string): SourceNode {
         const value = fields(node, ['id', 'text', 'when', 'duration', 'effects', 'outcomes']);
         if (!value.has('id') && templateName !== undefined) value.set('id', { ...node, value: templateName });
@@ -132,14 +171,9 @@ class Definitions {
         const actionEffects = value.get('effects');
         const commonEffects = this.effects(actionEffects ?? { ...node, value: [] });
         value.delete('effects');
-        let outcomes = required(value, 'outcomes', node);
-        if (typeof outcomes.value === 'string') {
-            const name = outcomes.value;
-            if (actionEffects) fail(actionEffects, 'OUTCOME_REFERENCE', '공통 결과 목록은 행동 수준의 효과와 함께 사용할 수 없습니다.');
-            const definition = this.outcomeSets.get(name) ?? fail(outcomes, 'OUTCOME_REFERENCE', `정의되지 않은 공통 결과 ${name}`);
-            outcomes = useDefinition(definition, outcomes, { kind: 'outcomes', name, definition: definition.location });
-        }
-        value.set('outcomes', { ...outcomes, value: items(outcomes).map((outcome) => this.outcome(outcome, commonEffects)) });
+        const outcomes = required(value, 'outcomes', node);
+        value.set('outcomes', typeof outcomes.value === 'string' ? this.outcomeSetUse(outcomes, actionEffects, []) :
+            { ...outcomes, value: this.outcomeEntries(outcomes, actionEffects, commonEffects, []) });
         return { ...node, value };
     }
 
@@ -147,13 +181,23 @@ class Definitions {
         const original = fields(node);
         const reference = original.get('use');
         if (!reference) return this.action(node);
-        const local = fields(node, ['use', 'id', 'text']);
+        const local = fields(node, ['use', 'id', 'text', 'when', 'replaceWhen']);
         const name = string(reference);
         const definition = this.actions.get(name) ?? fail(reference, 'ACTION_REFERENCE', `정의되지 않은 공통 행동 ${name}`);
         const value = fields(definition);
         for (const key of ['id', 'text']) {
             const override = local.get(key);
             if (override) value.set(key, { ...override, localOverride: true });
+        }
+        const extra = local.get('when');
+        const replacement = local.get('replaceWhen');
+        if (extra && replacement) fail(replacement, 'ACTION_WHEN', 'when과 replaceWhen을 함께 사용할 수 없습니다.');
+        const localGuard = replacement ?? extra;
+        if (localGuard) {
+            const inherited = value.get('when')!;
+            const conditions = items(localGuard).map((condition) => ({ ...this.condition(condition), localOverride: true as const }));
+            value.set('when', replacement ? { ...localGuard, value: conditions, localOverride: true } :
+                { ...inherited, value: [...items(inherited), ...conditions] });
         }
         return useDefinition({ ...definition, value }, reference, { kind: 'action', name, definition: definition.location });
     }
@@ -248,7 +292,7 @@ function validatorDiagnostic(
     };
 }
 
-export async function compileScenario(manifestPath: string): Promise<CompiledScenario> {
+export async function compileScenario(manifestPath: string, options: { impact?: ReferenceTarget } = {}): Promise<CompiledScenario> {
     const manifest = await readSource(resolve(manifestPath));
     const root = dirname(await realpath(resolve(manifestPath)));
     const format = required(fields(manifest), 'format', manifest);
@@ -321,7 +365,8 @@ export async function compileScenario(manifestPath: string): Promise<CompiledSce
         throw new AuthoringError(validatorDiagnostic(error, scenario, locations, usages));
     }
     return { scenario, json: `${stringifyScenarioJson(scenario)}\n`, locations,
-        diagnostics: [...analyzeScenario(scenario, locations), ...(symbols?.unused(usages.values()) ?? [])] };
+        diagnostics: [...analyzeScenario(scenario, locations), ...(symbols?.unused(usages.values()) ?? [])],
+        ...(options.impact && { impact: referenceImpact(options.impact, symbols?.definitions() ?? [], scenario, usages, manifest) }) };
 }
 
 export function stringifyScenarioJson(scenario: ScenarioV2): string {
