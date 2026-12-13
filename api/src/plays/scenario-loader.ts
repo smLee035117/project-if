@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 
 import type { ChoiceGrade } from "./types/play.js";
 import type { Scenario } from "./types/scenario.js";
+import { ScenarioNotFoundError } from './scenario-not-found-error.js';
 
 // 기존 Scenario 타입 정의
 // 기존 JSON 검증 함수
@@ -96,15 +97,6 @@ function validateScenario(value: unknown): asserts value is Scenario {
         }
     }
 }
-
-
-export class ScenarioNotFoundError extends Error {
-  constructor(scenarioId: string) {
-    super(`존재하지 않는 시나리오입니다: ${scenarioId}`);
-    this.name = 'ScenarioNotFoundError';
-  }
-}
-
 
 
 // 시나리오 데이터 불러오기

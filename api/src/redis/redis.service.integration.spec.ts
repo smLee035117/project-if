@@ -9,7 +9,7 @@ import {
 } from 'vitest';
 
 import { RedisService } from './redis.service.js';
-import type { PlayData } from '../plays/types/play.js';
+import type { PlayData } from '../plays/types/play-storage.js';
 import e from 'express';
 
 import { createInitialPlayDataV2 } from '../plays/play-engine-v2.js';

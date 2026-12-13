@@ -6,7 +6,8 @@ import {
 
 import { createClient } from 'redis';
 
-import type { PlayData } from '../plays/types/play.js';
+import type { LegacyPendingPlayData } from '../plays/types/legacy-pending-play.js';
+import type { PlayData } from '../plays/types/play-storage.js';
 
 import type { PlayDataV2 } from '../plays/types/play-v2.js';
 
@@ -77,7 +78,7 @@ export class RedisService
   }
 
 
-  async getPendingPlayResult(playId: string): Promise<PlayData | null> {
+  async getPendingPlayResult(playId: string): Promise<LegacyPendingPlayData | null> {
     // 기존 getPlay()를 참고하여 구현
     const value = await this.client.get(`pending:play-result:${playId}`);
 
@@ -85,7 +86,7 @@ export class RedisService
         return null;
     }
 
-     const data: PlayData = JSON.parse(value);
+     const data: LegacyPendingPlayData = JSON.parse(value);
 
      return data;
 

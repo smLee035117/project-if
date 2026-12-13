@@ -46,20 +46,23 @@ const scenario: ScenarioV2 = {
 
 
 test('V2 플레이의 초기 상태를 생성한다', () => {
-  const result = createInitialPlayDataV2(scenario, 4, 0);
+    const result = createInitialPlayDataV2(scenario, 4, 0);
 
-  expect(result.score).toBe(100);
-
-  // 나머지 검증 조건을 작성해 보세요.
-    expect(result.state).toBe('PLAYING');
-    expect(result.currentStep).toBe(0);
-    expect(result.currentStageId).toBe('E01');
-    expect(result.version).toBe(0);
-    expect(result.scenarioVersion).toBe('1.0.0');
-    expect(result.storyTimeMinutes).toBe(0);
-    expect(result.scenarioState.world.fireFloor).toBe(10);
-    expect(result.scenarioState.player.reported119).toBe(false);
-
+    expect(JSON.parse(JSON.stringify(result))).toStrictEqual({
+        userId: 4,
+        userType: 0,
+        score: 100,
+        state: 'PLAYING',
+        currentStep: 0,
+        scenarioId: 'apartment_fire_01',
+        currentStageId: 'E01',
+        scenarioVersion: '1.0.0',
+        version: 0,
+        storyTimeMinutes: 0,
+        actionHistory: [],
+        scenarioState: scenario.initialState,
+        timelineProgress: { pending: {}, processed: [] },
+    });
 });
 
 

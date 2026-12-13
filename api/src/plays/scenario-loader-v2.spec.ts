@@ -4,7 +4,7 @@ import {
     listScenariosV2,
     ScenarioVersionNotFoundError,
  } from './scenario-loader-v2.js';
-import { ScenarioNotFoundError } from './scenario-loader.js';
+import { ScenarioNotFoundError } from './scenario-not-found-error.js';
 import { scenarioRegistry } from './scenario-registry-v2.js';
 
 import { createInitialPlayDataV2 } from './play-engine-v2.js';

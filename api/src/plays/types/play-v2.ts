@@ -1,4 +1,4 @@
-import type { PlayData } from './play.js';
+import type { PlayData } from './play-storage.js';
 
 export type StateValue = string | number | boolean;
 

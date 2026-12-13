@@ -9,7 +9,7 @@ import { describe, beforeEach, expect, test, it, vi } from 'vitest';
 
 
 import { loadScenario } from './scenario-loader.js';
-import { createInitialPlayData } from './play-engine.js';
+import { createInitialPlayData } from './initial-play-data.js';
 import { ConflictException } from '@nestjs/common';
 
 

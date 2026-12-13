@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 
 import type { ScenarioV2 } from './types/scenario-v2.js';
 import { validateScenarioV2 } from './scenario-validator-v2.js';
-import { ScenarioNotFoundError } from './scenario-loader.js';
+import { ScenarioNotFoundError } from './scenario-not-found-error.js';
 
 import { scenarioRegistry } from './scenario-registry-v2.js';
 

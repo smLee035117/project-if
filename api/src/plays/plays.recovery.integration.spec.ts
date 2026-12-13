@@ -9,7 +9,7 @@ import { beforeAll, afterAll, test, expect, vi } from 'vitest';
 import { PlaysService } from './plays.service.js';
 import { RedisService } from '../redis/redis.service.js';
 import { DatabaseService } from '../database/database.service.js';
-import { createInitialPlayData } from './play-engine.js';
+import { createInitialPlayData } from './initial-play-data.js';
 
 import type { RowDataPacket } from 'mysql2';
 

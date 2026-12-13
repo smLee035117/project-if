@@ -5,7 +5,7 @@ import { StartPlayDto } from './dto/start-play.dto.js';
 import { SubmitChoiceDto } from './dto/submit-choice.dto.js';
 
 import type { Request, Response } from 'express';
-import { PlayData } from './types/play.js';
+import { PlayData } from './types/play-storage.js';
 
 import { GUEST_SESSION_TTL_MS } from '../config/session-policy.js';
 

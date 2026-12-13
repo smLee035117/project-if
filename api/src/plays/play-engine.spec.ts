@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import {
-  createInitialPlayData,
-  changeScore,
-} from './play-engine.js';
+import { createInitialPlayData } from './initial-play-data.js';
+import { changeScore } from './play-engine.js';
 
 describe('Play Engine', () => {
 

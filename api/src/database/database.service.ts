@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { createPool, type Pool,  } from 'mysql2/promise';
 import type { ResultSetHeader, RowDataPacket  } from 'mysql2';
 
-import type { PlayData } from '../plays/types/play.js';
+import type { LegacyPendingPlayData } from '../plays/types/legacy-pending-play.js';
 
 import type { PlayDataV2 } from '../plays/types/play-v2.js';
 
@@ -122,7 +122,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy  {
 
     async savePlayResult(
         playId: string,
-        playData: PlayData,
+        playData: LegacyPendingPlayData,
     ): Promise<void> {
          
 

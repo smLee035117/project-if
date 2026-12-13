@@ -1,20 +1,5 @@
-import type { PlayData, ChoiceGrade } from './types/play.js';
-
-// 새로운 플레이의 초기 상태 생성
-export function createInitialPlayData(
-  scenarioId: string,
-  userId: number,
-  userType: number,
-): PlayData {
-  return {
-    userId,
-    userType,
-    score: 100,
-    state: 'PLAYING',
-    currentStep: 0,
-    scenarioId,
-  };
-}
+import type { ChoiceGrade } from './types/play.js';
+import type { PlayData } from './types/play-storage.js';
 
 // 선택 결과에 따른 점수 및 진행 상태 변경
 export function changeScore(

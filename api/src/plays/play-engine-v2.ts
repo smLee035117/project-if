@@ -1,6 +1,6 @@
 import type { PlayDataV2 } from './types/play-v2.js';
 import type { ScenarioV2 } from './types/scenario-v2.js';
-import { createInitialPlayData } from './play-engine.js';
+import { createInitialPlayData } from './initial-play-data.js';
 
 export function createInitialPlayDataV2(
   scenario: ScenarioV2,
