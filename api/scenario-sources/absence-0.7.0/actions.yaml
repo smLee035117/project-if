@@ -104,7 +104,7 @@
       "when":
         - "world_alarm_eq_true_a5170fbe86"
       "goto": "alarm_room"
-    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
       "effects":
         - "path": "player.movementSeen"
           "type": "SET"
@@ -124,7 +124,7 @@
       "when":
         - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
       "goto": "normal_exit"
-    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+    - "text": "노래방 내부 자판기에서 음료를 구매하고 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
       "effects":
         - "from":
             "at": "ACTION_END"
@@ -896,7 +896,7 @@
       "goto": "staff_notice"
 "tell_1e8b03781d":
   "id": "tell"
-  "text": "유라에게 이 소식을 전한다."
+  "text": "지수에게 이 소식을 전한다."
   "when":
     - "and_player_heard_eq_true_or_player_friendknows_eq_false__5922f229f5"
   "duration": 0.25
@@ -974,7 +974,7 @@
           - "player_service_eq_true_850cc1b865"
           - "or_player_minute_eq_27_5_player_minute_eq_27_75_fc5d0e5429"
   "outcomes":
-    - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+    - "text": "지수와 번갈아 노래를 부르며 시간을 보낸다."
       "effects":
         - "path": "player.knowsAlarm"
           "type": "SET"
@@ -1019,7 +1019,7 @@
       "when":
         - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
       "goto": "normal_exit"
-    - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+    - "text": "지수와 번갈아 노래를 부르며 시간을 보낸다."
       "effects": []
       "when":
         - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
@@ -1087,7 +1087,7 @@
       "goto": "alarm_hall"
 "leave_d17f5f6c9f":
   "id": "leave"
-  "text": "유라에게 일단 나가자고 말한다."
+  "text": "지수에게 일단 나가자고 말한다."
   "when": []
   "duration": 0.25
   "outcomes":
@@ -1309,7 +1309,7 @@
       "when":
         - "world_alarm_eq_true_a5170fbe86"
       "goto": "alarm_room"
-    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
       "effects":
         - "path": "player.movementSeen"
           "type": "SET"
@@ -1329,7 +1329,7 @@
       "when":
         - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
       "goto": "normal_exit"
-    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+    - "text": "노래방 출입문을 지나 9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
       "effects":
         - "from":
             "at": "ACTION_END"

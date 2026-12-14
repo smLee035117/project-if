@@ -15,31 +15,31 @@
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_cf9dceaa14"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_96a873b4f8"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_96a873b4f8"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_96a873b4f8"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n유라가 내 옆에 서 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_db341fa456"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n유라가 내 옆에 서 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_db341fa456"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n유라가 내 옆에 서 있다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_not_player_seenfire_eq_true_not_world_firearrival_eq_db341fa456"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
@@ -57,31 +57,31 @@
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_034e2c16c2"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_0d9b066ebf"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_0d9b066ebf"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_0d9b066ebf"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_a59e115cac"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_a59e115cac"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_not_player_seenfire_eq_true_world_firearrival_eq_tru_a59e115cac"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
@@ -99,59 +99,59 @@
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_b0960d25dd"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_e35f62600f"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_e35f62600f"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_e35f62600f"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_0bf452907c"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_0bf452907c"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_0bf452907c"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_37dc3153b5"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_37dc3153b5"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 돌아본다. “어, 저기 봐.”"
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 돌아본다. “어, 저기 봐.”"
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_37dc3153b5"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_73de007f78"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_73de007f78"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페를 바라본다. “진짜 여기였네.”"
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페를 바라본다. “진짜 여기였네.”"
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_73de007f78"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
@@ -169,65 +169,65 @@
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_c2063335ed"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_89586d1b49"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_89586d1b49"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 어디 있는지 아직 확인하지 못했다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 어디 있는지 아직 확인하지 못했다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_89586d1b49"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_e5de9dc60c"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_e5de9dc60c"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다."
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_e5de9dc60c"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_9ca6359b0b"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_9ca6359b0b"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 돌아본다. “어, 저기 봐.”"
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 돌아본다. “어, 저기 봐.”"
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_9ca6359b0b"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
-  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_8e4d87cbbd"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "or_player_previousscene_eq_outside_staff_player_previous_1145cf55b6"
-  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페 쪽을 바라보고 있다."
+  - "text": "차가운 새벽 공기 속에서 건물 쪽을 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_8e4d87cbbd"
       - "or_player_previousscene_eq_outside_player_previousscene__2af4e8deba"
       - "not_or_player_previousscene_eq_outside_staff_player_prev_478a2b53af"
-  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n유라가 내 옆에 서 있다.\n\n유라가 카페를 바라본다. “진짜 여기였네.”"
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 내 옆에 서 있다.\n\n지수가 카페를 바라본다. “진짜 여기였네.”"
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_8e4d87cbbd"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
 "actions":
   - "id": "go"
-    "text": "유라와 함께 자리를 떠난다."
+    "text": "지수와 함께 자리를 떠난다."
     "when":
       - "player_separated_eq_false_d54977b804"
     "duration": 0.25
@@ -1925,7 +1925,7 @@
           - "and_not_player_outsideobserved_eq_false_not_world_firevi_3b9dcabd0a"
         "goto": "outside"
   - "id": "find"
-    "text": "유라가 있는지 안전한 장소에서 확인한다."
+    "text": "지수가 있는지 안전한 장소에서 확인한다."
     "when":
       - "player_separated_eq_true_b6009d417c"
     "duration": 0.5

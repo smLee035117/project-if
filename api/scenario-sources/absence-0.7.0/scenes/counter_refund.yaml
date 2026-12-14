@@ -3,7 +3,7 @@
 "fragments":
   - "text": "직원이 종이에 방 번호를 적는다. 뒤에서 다른 손님이 자기 방의 시간을 말한다."
     "when": []
-  - "text": "유라가 옆에서 기다리고 있다."
+  - "text": "지수가 옆에서 기다리고 있다."
     "when":
       - "player_separated_eq_false_d54977b804"
 "actions":

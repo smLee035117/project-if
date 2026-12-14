@@ -14,11 +14,11 @@
   - "text": "후드를 입은 사람이 나를 본다. “아까 물어보셨죠. 이 건물이래요.”"
     "when":
       - { "op": "EQ", "path": "player.waitedReply", "value": true }
-  - "text": "유라는 아직 방에 있다."
+  - "text": "지수는 아직 방에 있다."
     "when": []
 "actions":
   - "id": "call_yura"
-    "text": "유라에게 전화를 걸며 방으로 간다."
+    "text": "지수에게 전화를 걸며 방으로 간다."
     "when": []
     "duration": 0.5
     "outcomes":

@@ -34,19 +34,19 @@
           - "player_southdoorclosed_eq_true_d21f4f0964"
           - "player_southobserved_eq_true_e222921177"
         "op": "AND"
-  - "text": "유라가 밖으로 나갔다는 연락을 받았다."
+  - "text": "지수가 밖으로 나갔다는 연락을 받았다."
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
       - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
-  - "text": "유라와 떨어져 있다. 어디에 있는지 확인하지 못했다."
+  - "text": "지수와 떨어져 있다. 어디에 있는지 확인하지 못했다."
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuraoutside_eq_false_f9510938c5"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
-  - "text": "유라가 옆에서 숨을 고른다. “괜찮아? 아래로는 못 내려가겠는데…”"
+  - "text": "지수가 옆에서 숨을 고른다. “괜찮아? 아래로는 못 내려가겠는데…”"
     "when":
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
@@ -102,12 +102,12 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 유라와 함께 있으며 둘 다 기침이 난다고 알린다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
+      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 지수와 함께 있으며 둘 다 기침이 난다고 알린다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"
         "end": "E_INJURY"
-      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 기침이 계속된다는 점을 알린다. 유라와 떨어졌다고도 말한다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
+      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 기침이 계속된다는 점을 알린다. 지수와 떨어졌다고도 말한다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_true_b6009d417c"
@@ -140,12 +140,12 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 유라와 함께 있으며 둘 다 기침이 난다고 알린다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
+      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 지수와 함께 있으며 둘 다 기침이 난다고 알린다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"
         "end": "E_INJURY"
-      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 기침이 계속된다는 점을 알린다. 유라와 떨어졌다고도 말한다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
+      - "text": "119에 건물 위치와 2층 공용홀에 나와 있다는 사실, 기침이 계속된다는 점을 알린다. 지수와 떨어졌다고도 말한다. 상황요원이 위치를 전달하고 수색 중 대원이 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_true_b6009d417c"

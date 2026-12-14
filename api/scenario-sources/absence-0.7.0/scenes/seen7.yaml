@@ -3,13 +3,13 @@
 "fragments":
   - "text": "7번 방의 손님은 문을 잡은 채 복도를 보고 있다."
     "when": []
-  - "text": "유라가 내 쪽을 바라본다."
+  - "text": "지수가 내 쪽을 바라본다."
     "when":
       - "conditions":
           - "not_player_separated_eq_true_4cc554204b"
           - "player_separated_eq_false_d54977b804"
         "op": "AND"
-  - "text": "유라가 먼저 계단 쪽으로 갔던 것이 떠오른다."
+  - "text": "지수가 먼저 계단 쪽으로 갔던 것이 떠오른다."
     "when":
       - "conditions":
           - "player_separated_eq_true_b6009d417c"

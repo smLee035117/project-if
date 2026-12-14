@@ -19,7 +19,7 @@
     "when": []
     "duration": 0
     "outcomes":
-      - "text": "유라와 시간제 이용을 하기로 한다."
+      - "text": "지수와 시간제 이용을 하기로 한다."
         "effects": []
         "when": []
         "goto": "service"

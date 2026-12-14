@@ -4,25 +4,25 @@
   - "text": "누군가 방문을 두드린다."
     "when":
       - "and_not_and_not_player_stafftold_eq_true_dc9f69efd0"
-  - "text": "누군가 방문을 두드린다.\n\n유라도 자리에서 일어나 문 쪽을 본다."
+  - "text": "누군가 방문을 두드린다.\n\n지수도 자리에서 일어나 문 쪽을 본다."
     "when":
       - "and_not_and_not_player_stafftold_eq_true_1afd93b947"
   - "text": "누군가 방문을 두드린다.\n\n“아래층에 불이 났대요. 나가셔야 해요!”"
     "when":
       - "and_not_and_not_player_stafftold_eq_true_2773b95483"
-  - "text": "누군가 방문을 두드린다.\n\n“아래층에 불이 났대요. 나가셔야 해요!”\n\n유라도 자리에서 일어나 문 쪽을 본다."
+  - "text": "누군가 방문을 두드린다.\n\n“아래층에 불이 났대요. 나가셔야 해요!”\n\n지수도 자리에서 일어나 문 쪽을 본다."
     "when":
       - "and_not_and_not_player_stafftold_eq_true_d95f70bf80"
   - "text": "누군가 방문을 두드린다.\n\n“아까 1층 카페에서 불이 났다는 얘기를 하셨죠? 지금 경보까지 울려서요. 일단 나가셔야 할 것 같아요.”"
     "when":
       - "and_not_and_player_stafftold_eq_true_3df6850a9d"
-  - "text": "누군가 방문을 두드린다.\n\n“아까 1층 카페에서 불이 났다는 얘기를 하셨죠? 지금 경보까지 울려서요. 일단 나가셔야 할 것 같아요.”\n\n유라도 자리에서 일어나 문 쪽을 본다."
+  - "text": "누군가 방문을 두드린다.\n\n“아까 1층 카페에서 불이 났다는 얘기를 하셨죠? 지금 경보까지 울려서요. 일단 나가셔야 할 것 같아요.”\n\n지수도 자리에서 일어나 문 쪽을 본다."
     "when":
       - "and_not_and_player_stafftold_eq_true_65f3c36eb7"
   - "text": "누군가 방문을 두드린다.\n\n“손님, 지금 밖에 화재경보기가 울리고 있거든요. 고장인지 진짜 불이 난 건지는 확인해 봐야 할 것 같아서요.”"
     "when":
       - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_3725f4303a"
-  - "text": "누군가 방문을 두드린다.\n\n“손님, 지금 밖에 화재경보기가 울리고 있거든요. 고장인지 진짜 불이 난 건지는 확인해 봐야 할 것 같아서요.”\n\n유라도 자리에서 일어나 문 쪽을 본다."
+  - "text": "누군가 방문을 두드린다.\n\n“손님, 지금 밖에 화재경보기가 울리고 있거든요. 고장인지 진짜 불이 난 건지는 확인해 봐야 할 것 같아서요.”\n\n지수도 자리에서 일어나 문 쪽을 본다."
     "when":
       - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_7b77c51fdd"
 "actions":

@@ -11,7 +11,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -31,7 +31,7 @@
           - "world_hallsmoke_eq_true_99689a26c4"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -51,7 +51,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -71,7 +71,7 @@
           - "world_hallsmoke_eq_true_99689a26c4"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -92,7 +92,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -114,7 +114,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -135,7 +135,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -155,7 +155,7 @@
           - "world_hallsmoke_eq_true_99689a26c4"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -175,7 +175,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -195,7 +195,7 @@
           - "world_hallsmoke_eq_true_99689a26c4"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -216,7 +216,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -238,7 +238,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n층수 표시가 바뀐다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "not_world_liftstopped_eq_true_13d54af073"
@@ -259,7 +259,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "world_liftstopped_eq_true_5117d8944a"
@@ -279,7 +279,7 @@
           - "world_hallsmoke_eq_true_99689a26c4"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "world_liftstopped_eq_true_5117d8944a"
@@ -299,7 +299,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "world_liftstopped_eq_true_5117d8944a"
@@ -319,7 +319,7 @@
           - "world_hallsmoke_eq_true_99689a26c4"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n경보음이 들린다.\n\n공용홀 쪽으로 연기가 들어온다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "world_liftstopped_eq_true_5117d8944a"
@@ -340,7 +340,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "world_liftstopped_eq_true_5117d8944a"
@@ -362,7 +362,7 @@
           - "not_world_hallsmoke_eq_true_e4f20fcff0"
           - "not_player_separated_eq_false_e670209e1a"
         "op": "AND"
-  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n유라가 옆에서 층수 표시를 바라본다."
+  - "text": "엘리베이터 층수 표시를 본다.\n\n호출 표시가 꺼져 있다. 버튼을 다시 눌러도 층수 표시가 움직이지 않는다.\n\n주변에서 사람들이 서둘러 이동하고 있다.\n\n경보음이 들린다.\n\n지수가 옆에서 층수 표시를 바라본다."
     "when":
       - "conditions":
           - "world_liftstopped_eq_true_5117d8944a"

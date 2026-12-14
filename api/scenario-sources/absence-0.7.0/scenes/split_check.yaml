@@ -1,13 +1,13 @@
 "id": "split_check"
-"description": "유라가 남쪽 계단으로 향한다. 7번 방 손님은 문을 잡은 채 이쪽을 본다."
+"description": "지수가 남쪽 계단으로 향한다. 7번 방 손님은 문을 잡은 채 이쪽을 본다."
 "location": "2층 · 공용홀"
 "actions":
   - "id": "follow"
-    "text": "손님에게 나오라고 손짓하고 유라를 뒤따른다."
+    "text": "손님에게 나오라고 손짓하고 지수를 뒤따른다."
     "when": []
     "duration": 0.25
     "outcomes":
-      - "text": "손님에게 나오라고 손짓한 뒤 계단 쪽으로 서둘러 가 유라를 따라잡는다."
+      - "text": "손님에게 나오라고 손짓한 뒤 계단 쪽으로 서둘러 가 지수를 따라잡는다."
         "effects":
           - "path": "player.separated"
             "type": "SET"

@@ -1,9 +1,9 @@
 "id": "solo_return"
-"description": "유라가 리모컨을 내려놓고 내 쪽을 바라본다."
+"description": "지수가 리모컨을 내려놓고 내 쪽을 바라본다."
 "location": "2층 · 9번 방"
 "actions":
   - "id": "tell"
-    "text": "확인한 화재 소식을 유라에게 전한다."
+    "text": "확인한 화재 소식을 지수에게 전한다."
     "when":
       - "and_player_heard_eq_true_or_player_friendknows_eq_false__5922f229f5"
     "duration": 0.25
@@ -75,7 +75,7 @@
           - "and_player_locationheard_eq_false_not_world_alarm_eq_tru_47a07c2c8a"
         "goto": "friend_tell"
   - "id": "leave"
-    "text": "유라에게 이제 나가자고 말한다."
+    "text": "지수에게 이제 나가자고 말한다."
     "when": []
     "duration": 0.25
     "effects":
@@ -151,7 +151,7 @@
         "type": "SET"
         "value": false
     "outcomes":
-      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -160,7 +160,7 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "and_player_heard_eq_true_player_friendknows_eq_false_1639a66daf"
         "goto": "alarm_room"
-      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -177,7 +177,7 @@
                 "path": "player.friendLocation"
                 "value": false
         "goto": "alarm_room"
-      - "text": "“뭐래?”\n“잘 모르겠대.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“뭐래?”\n“잘 모르겠대.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -306,13 +306,13 @@
                   "path": "player.friendLocation"
                   "value": false
         "goto": "normal_exit"
-      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
           - "and_player_heard_eq_true_player_friendknows_eq_false_1639a66daf"
         "goto": "sing_loop"
-      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“뭐래?”\n“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
@@ -326,7 +326,7 @@
                 "path": "player.friendLocation"
                 "value": false
         "goto": "sing_loop"
-      - "text": "“뭐래?”\n“잘 모르겠대.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“뭐래?”\n“잘 모르겠대.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"

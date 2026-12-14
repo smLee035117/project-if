@@ -20,7 +20,7 @@
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "or_and_not_or_and_not_not_9aaa3e9f2d"
-  - "text": "유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_northretried_eq_false_c4fca23c6f"
       - "player_separated_eq_false_d54977b804"
@@ -54,7 +54,7 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
-  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다.\n\n유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다.\n\n지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_northretried_eq_false_c4fca23c6f"
       - "player_separated_eq_false_d54977b804"
@@ -63,7 +63,7 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
-  - "text": "북쪽 계단문 앞에 선다.\n\n유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "북쪽 계단문 앞에 선다.\n\n지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_northretried_eq_false_c4fca23c6f"
       - "player_separated_eq_false_d54977b804"
@@ -116,7 +116,7 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
-  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다.\n\n유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다.\n\n지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_doorreported_eq_true_8846c9d374"
       - "player_northretried_eq_false_c4fca23c6f"
@@ -127,7 +127,7 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
-  - "text": "북쪽 계단문 앞에 선다.\n\n유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "북쪽 계단문 앞에 선다.\n\n지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_doorreported_eq_true_8846c9d374"
       - "player_northretried_eq_false_c4fca23c6f"
@@ -162,19 +162,19 @@
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
-  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
       - "player_southobserved_eq_true_e222921177"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
-  - "text": "북쪽 계단문 앞에 선다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "북쪽 계단문 앞에 선다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
-  - "text": "유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
@@ -213,7 +213,7 @@
       - "not_player_northretried_eq_true_d861936e87"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "or_and_not_or_and_player_northknown_eq_true_player_north_1c1e763b51"
-  - "text": "유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
@@ -245,7 +245,7 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "not_player_northretried_eq_true_d861936e87"
       - "or_not_and_and_player_separated_eq_true_player_yuraoutsi_da64d8f23c"
-  - "text": "유라가 곁에서 북쪽 계단문을 살핀다."
+  - "text": "지수가 곁에서 북쪽 계단문을 살핀다."
     "when":
       - "player_doorreported_eq_true_8846c9d374"
       - "not_player_northretried_eq_true_d861936e87"

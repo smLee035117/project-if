@@ -9,16 +9,16 @@
           - "not_player_expired_eq_true_d37fddb030"
           - "not_and_world_rumoravailable_eq_true_world_movement_eq_f_f6c905fb2d"
         "op": "AND"
-  - "text": "유라와 함께 방을 나선다."
+  - "text": "지수와 함께 방을 나선다."
     "when":
       - "and_not_world_movement_eq_true_not_world_movement_eq_fal_db62c3a7d0"
       - "player_finishedregularsession_eq_false_6c1d94a9a7"
-  - "text": "유라가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다."
+  - "text": "지수가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다."
     "when":
       - "and_not_world_movement_eq_true_not_world_movement_eq_fal_db62c3a7d0"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "and_player_previousscene_eq_solo_return_player_heard_eq__c802af3569"
-  - "text": "이용시간이 끝나 유라와 함께 방을 나선다."
+  - "text": "이용시간이 끝나 지수와 함께 방을 나선다."
     "when":
       - "and_not_world_movement_eq_true_not_world_movement_eq_fal_db62c3a7d0"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
@@ -45,72 +45,72 @@
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_284ce5a2b6"
       - "not_or_player_normalexitvisited_eq_true_player_heard_eq__391a9f7820"
-  - "text": "유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다."
+  - "text": "지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_063fb289e7"
       - "player_finishedregularsession_eq_false_6c1d94a9a7"
-  - "text": "유라가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다."
+  - "text": "지수가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_063fb289e7"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "and_player_previousscene_eq_solo_return_player_heard_eq__c802af3569"
-  - "text": "이용시간이 끝나 유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다."
+  - "text": "이용시간이 끝나 지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_063fb289e7"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "not_and_player_previousscene_eq_solo_return_player_heard_e1e19e4059"
-  - "text": "유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n아까 들은 화재 소식이 마음에 걸린다. 복도에서는 웅성거림이 이어진다."
+  - "text": "지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n아까 들은 화재 소식이 마음에 걸린다. 복도에서는 웅성거림이 이어진다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "or_player_normalexitvisited_eq_true_player_heard_eq_true_ae01767d13"
       - "player_heard_eq_true_291b782dcd"
       - "player_finishedregularsession_eq_false_6c1d94a9a7"
-  - "text": "유라가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n아까 들은 화재 소식이 마음에 걸린다. 복도에서는 웅성거림이 이어진다."
+  - "text": "지수가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n아까 들은 화재 소식이 마음에 걸린다. 복도에서는 웅성거림이 이어진다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "or_player_normalexitvisited_eq_true_player_heard_eq_true_ae01767d13"
       - "player_heard_eq_true_291b782dcd"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "and_player_previousscene_eq_solo_return_player_heard_eq__c802af3569"
-  - "text": "이용시간이 끝나 유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n아까 들은 화재 소식이 마음에 걸린다. 복도에서는 웅성거림이 이어진다."
+  - "text": "이용시간이 끝나 지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n아까 들은 화재 소식이 마음에 걸린다. 복도에서는 웅성거림이 이어진다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "or_player_normalexitvisited_eq_true_player_heard_eq_true_ae01767d13"
       - "player_heard_eq_true_291b782dcd"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "not_and_player_previousscene_eq_solo_return_player_heard_e1e19e4059"
-  - "text": "유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 사람들의 웅성거림이 이어진다."
+  - "text": "지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 사람들의 웅성거림이 이어진다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "or_player_normalexitvisited_eq_true_player_heard_eq_true_ae01767d13"
       - "not_player_heard_eq_true_032b19a4f6"
       - "player_finishedregularsession_eq_false_6c1d94a9a7"
-  - "text": "유라가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 사람들의 웅성거림이 이어진다."
+  - "text": "지수가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 사람들의 웅성거림이 이어진다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "or_player_normalexitvisited_eq_true_player_heard_eq_true_ae01767d13"
       - "not_player_heard_eq_true_032b19a4f6"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "and_player_previousscene_eq_solo_return_player_heard_eq__c802af3569"
-  - "text": "이용시간이 끝나 유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 사람들의 웅성거림이 이어진다."
+  - "text": "이용시간이 끝나 지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 사람들의 웅성거림이 이어진다."
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "or_player_normalexitvisited_eq_true_player_heard_eq_true_ae01767d13"
       - "not_player_heard_eq_true_032b19a4f6"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "not_and_player_previousscene_eq_solo_return_player_heard_e1e19e4059"
-  - "text": "유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 몇 사람이 낮은 목소리로 이야기한다. “불 났다던데…”"
+  - "text": "지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 몇 사람이 낮은 목소리로 이야기한다. “불 났다던데…”"
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "not_or_player_normalexitvisited_eq_true_player_heard_eq__391a9f7820"
       - "player_finishedregularsession_eq_false_6c1d94a9a7"
-  - "text": "유라가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 몇 사람이 낮은 목소리로 이야기한다. “불 났다던데…”"
+  - "text": "지수가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 몇 사람이 낮은 목소리로 이야기한다. “불 났다던데…”"
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "not_or_player_normalexitvisited_eq_true_player_heard_eq__391a9f7820"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "and_player_previousscene_eq_solo_return_player_heard_eq__c802af3569"
-  - "text": "이용시간이 끝나 유라와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 몇 사람이 낮은 목소리로 이야기한다. “불 났다던데…”"
+  - "text": "이용시간이 끝나 지수와 함께 방을 나선다.\n\n복도에서 다른 방의 노랫소리가 들린다.\n\n복도 끝에서 몇 사람이 낮은 목소리로 이야기한다. “불 났다던데…”"
     "when":
       - "and_not_world_movement_eq_true_world_movement_eq_false_9310b089e7"
       - "not_or_player_normalexitvisited_eq_true_player_heard_eq__391a9f7820"
@@ -124,23 +124,23 @@
           - "not_player_expired_eq_true_d37fddb030"
           - "not_and_world_rumoravailable_eq_true_world_movement_eq_f_f6c905fb2d"
         "op": "AND"
-  - "text": "유라와 함께 방을 나선다.\n\n복도에서 사람들이 출입문 쪽으로 오간다."
+  - "text": "지수와 함께 방을 나선다.\n\n복도에서 사람들이 출입문 쪽으로 오간다."
     "when":
       - "and_world_movement_eq_true_not_world_movement_eq_false_fce50151eb"
       - "player_finishedregularsession_eq_false_6c1d94a9a7"
-  - "text": "유라가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 사람들이 출입문 쪽으로 오간다."
+  - "text": "지수가 고개를 끄덕인다. 이용시간은 이미 끝나 있다. 함께 방을 나선다.\n\n복도에서 사람들이 출입문 쪽으로 오간다."
     "when":
       - "and_world_movement_eq_true_not_world_movement_eq_false_fce50151eb"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "and_player_previousscene_eq_solo_return_player_heard_eq__c802af3569"
-  - "text": "이용시간이 끝나 유라와 함께 방을 나선다.\n\n복도에서 사람들이 출입문 쪽으로 오간다."
+  - "text": "이용시간이 끝나 지수와 함께 방을 나선다.\n\n복도에서 사람들이 출입문 쪽으로 오간다."
     "when":
       - "and_world_movement_eq_true_not_world_movement_eq_false_fce50151eb"
       - "not_player_finishedregularsession_eq_false_3b9bb21eb7"
       - "not_and_player_previousscene_eq_solo_return_player_heard_e1e19e4059"
 "actions":
   - "id": "follow"
-    "text": "유라와 함께 출입구 쪽으로 향한다."
+    "text": "지수와 함께 출입구 쪽으로 향한다."
     "when": []
     "duration": 0.25
     "effects":

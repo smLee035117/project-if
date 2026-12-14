@@ -22,7 +22,7 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "alarm_room"
-      - "text": "9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+      - "text": "9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -42,7 +42,7 @@
         "when":
           - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
         "goto": "normal_exit"
-      - "text": "9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+      - "text": "9번 방으로 돌아온다.\n“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -86,7 +86,7 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "alarm_room"
-      - "text": "“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+      - "text": "“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -106,7 +106,7 @@
         "when":
           - "or_and_not_player_expired_eq_true_and_not_not_4178b56e8d"
         "goto": "normal_exit"
-      - "text": "“예약해 둔 거 결국 못 불렀네.” 유라가 마이크를 꽂는다."
+      - "text": "“예약해 둔 거 결국 못 불렀네.” 지수가 마이크를 꽂는다."
         "effects":
           - "from":
               "at": "ACTION_END"

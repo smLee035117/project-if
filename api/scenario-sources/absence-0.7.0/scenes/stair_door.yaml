@@ -4,9 +4,9 @@
   - "text": "공용 통로 끝에서 직원이 휴대전화를 귀에 대고 서 있다. 눈이 마주치자 고개를 젓는다. 아직 전화를 받지 않는 모양이다."
     "when":
       - { "op": "EQ", "path": "player.callRoute", "value": "staff" }
-  - "text": "남쪽 계단문 앞에서 유라가 멈춘다.\n“1층이면, 우리 지금 불난 데로 내려가는 거잖아.”"
+  - "text": "남쪽 계단문 앞에서 지수가 멈춘다.\n“1층이면, 우리 지금 불난 데로 내려가는 거잖아.”"
     "when": []
-  - "text": "유라가 노래방 쪽을 돌아본다.\n“방에서 문 닫고 있는 게 낫지 않아?”"
+  - "text": "지수가 노래방 쪽을 돌아본다.\n“방에서 문 닫고 있는 게 낫지 않아?”"
     "when": []
 "actions":
   - "id": "say_exit"
@@ -15,7 +15,7 @@
       - { "op": "EQ", "path": "player.callRoute", "value": "exit" }
     "duration": 0.5
     "outcomes":
-      - "text": "“계단으로?”\n“응. 엘리베이터는 타지 말래.”\n유라가 계단문을 민다. 아래쪽에서 사람들 발소리가 들린다."
+      - "text": "“계단으로?”\n“응. 엘리베이터는 타지 말래.”\n지수가 계단문을 민다. 아래쪽에서 사람들 발소리가 들린다."
         "effects":
           - { "path": "player.escaped", "type": "SET", "value": true }
           - { "path": "player.exitMode", "type": "SET", "value": "stairs" }
@@ -26,7 +26,7 @@
     "when": []
     "duration": 0.5
     "outcomes":
-      - "text": "문을 조금 연다. 아래 계단참까지 훤히 보인다. 유라가 내 어깨 너머로 한참 내려다본다.\n“내려갈 수 있겠다.”\n유라가 먼저 발을 내딛는다."
+      - "text": "문을 조금 연다. 아래 계단참까지 훤히 보인다. 지수가 내 어깨 너머로 한참 내려다본다.\n“내려갈 수 있겠다.”\n지수가 먼저 발을 내딛는다."
         "effects":
           - { "path": "player.escaped", "type": "SET", "value": true }
           - { "path": "player.exitMode", "type": "SET", "value": "stairs" }
@@ -38,7 +38,7 @@
       - { "op": "NEQ", "path": "player.callRoute", "value": "exit" }
     "duration": 0.5
     "outcomes":
-      - "text": "“그럼 지금은 되는지부터 봐야지.”\n유라가 직접 문을 조금 연다. 아래 계단참까지 훤히 보인다.\n“돼. 가자.”"
+      - "text": "“그럼 지금은 되는지부터 봐야지.”\n지수가 직접 문을 조금 연다. 아래 계단참까지 훤히 보인다.\n“돼. 가자.”"
         "effects":
           - { "path": "player.escaped", "type": "SET", "value": true }
           - { "path": "player.exitMode", "type": "SET", "value": "stairs" }

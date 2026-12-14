@@ -1,10 +1,10 @@
 "id": "witness_info"
-"description": "옆에서 듣던 유라가 나를 본다. “우리 바로 밑이잖아.”"
+"description": "옆에서 듣던 지수가 나를 본다. “우리 바로 밑이잖아.”"
 "location": "2층 · 공용홀"
 "actions":
   - "use": "leave_d17f5f6c9f"
     "id": "leave"
-    "text": "유라와 함께 나갈 길을 정한다."
+    "text": "지수와 함께 나갈 길을 정한다."
   - "id": "back"
     "text": "객실로 돌아간다."
     "when":

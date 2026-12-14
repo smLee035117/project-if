@@ -24,7 +24,7 @@
         "when": []
         "goto": "phone_call"
   - "id": "back"
-    "text": "화장실은 미루고 유라에게 돌아간다."
+    "text": "화장실은 미루고 지수에게 돌아간다."
     "when": []
     "duration": 0.25
     "outcomes":

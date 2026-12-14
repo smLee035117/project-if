@@ -1,7 +1,7 @@
 "id": "early_hall"
 "location": "2층 · 공용홀"
 "narratives":
-  - "text": "유라와 공용홀로 나온다."
+  - "text": "지수와 공용홀로 나온다."
     "when":
       - "conditions":
           - "not_and_world_visitor_eq_true_not_6c8b080915"
@@ -10,7 +10,7 @@
           - "not_player_mood_eq_725e06c01c"
           - "not_and_player_minute_gte_34_player_ambientlocationheard_5ceeda3d58"
         "op": "AND"
-  - "text": "유라와 공용홀로 나온다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "conditions":
           - "not_and_world_visitor_eq_true_not_6c8b080915"
@@ -20,7 +20,7 @@
           - "player_minute_gte_34_fce02cae3f"
           - "player_ambientlocationheard_eq_true_e758a5e8cf"
         "op": "AND"
-  - "text": "유라와 공용홀로 나온다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+  - "text": "지수와 공용홀로 나온다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”"
     "when":
       - "conditions":
           - "not_and_world_visitor_eq_true_not_6c8b080915"
@@ -29,7 +29,7 @@
           - "player_mood_eq_f0bd8875bb"
           - "not_and_player_minute_gte_34_player_ambientlocationheard_5ceeda3d58"
         "op": "AND"
-  - "text": "유라와 공용홀로 나온다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "conditions":
           - "not_and_world_visitor_eq_true_not_6c8b080915"
@@ -39,7 +39,7 @@
           - "player_minute_gte_34_fce02cae3f"
           - "player_ambientlocationheard_eq_true_e758a5e8cf"
         "op": "AND"
-  - "text": "유라와 공용홀로 나온다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+  - "text": "지수와 공용홀로 나온다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”"
     "when":
       - "conditions":
           - "not_and_world_visitor_eq_true_not_6c8b080915"
@@ -48,7 +48,7 @@
           - "not_player_mood_eq_725e06c01c"
           - "not_and_player_minute_gte_34_player_ambientlocationheard_5ceeda3d58"
         "op": "AND"
-  - "text": "유라와 공용홀로 나온다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "conditions":
           - "not_and_world_visitor_eq_true_not_6c8b080915"
@@ -58,75 +58,75 @@
           - "player_minute_gte_34_fce02cae3f"
           - "player_ambientlocationheard_eq_true_e758a5e8cf"
         "op": "AND"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다."
     "when":
       - "and_not_and_world_visitor_eq_false_f954a817ad"
       - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다."
     "when":
       - "and_not_and_world_visitor_eq_false_f954a817ad"
       - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "and_not_and_world_visitor_eq_false_89b1e502ee"
       - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "and_not_and_world_visitor_eq_false_89b1e502ee"
       - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”"
     "when":
       - "and_not_and_world_visitor_eq_false_17edbf3111"
       - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”"
     "when":
       - "and_not_and_world_visitor_eq_false_17edbf3111"
       - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "and_not_and_world_visitor_eq_false_2959e4417f"
       - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "and_not_and_world_visitor_eq_false_2959e4417f"
       - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”"
     "when":
       - "and_not_and_world_visitor_eq_false_477aa8445d"
       - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”"
     "when":
       - "and_not_and_world_visitor_eq_false_477aa8445d"
       - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 오가는 사람들을 본다. 불이 어디에서 났는지는 아직 모르겠다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "and_not_and_world_visitor_eq_false_dc799a7d47"
       - "and_player_heard_eq_true_player_locationheard_eq_false_4adb00c0f6"
-  - "text": "유라와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
+  - "text": "지수와 공용홀로 나온다.\n\n공용 통로를 지나가는 사람들과 PC방에서 나오는 손님이 보인다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”\n\nPC방 앞에서는 아래층 카페 화재에 관한 이야기가 이어진다."
     "when":
       - "and_not_and_world_visitor_eq_false_dc799a7d47"
       - "not_and_player_heard_eq_true_player_locationheard_eq_fal_f49affcf60"
-  - "text": "유라와 공용홀로 나온다.\n\nPC방 앞에서 전화를 받던 사람이 주변에 말한다. “지금 아래에 불 났대요!” 같이 있던 사람이 PC방으로 뛰어 들어간다."
+  - "text": "지수와 공용홀로 나온다.\n\nPC방 앞에서 전화를 받던 사람이 주변에 말한다. “지금 아래에 불 났대요!” 같이 있던 사람이 PC방으로 뛰어 들어간다."
     "when":
       - "and_world_visitor_eq_true_not_player_minute_gte_34_a74849262f"
       - "player_witnessarrivalseen_eq_false_468249e935"
-  - "text": "유라와 공용홀로 나온다.\n\n아까 전화를 받고 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다."
+  - "text": "지수와 공용홀로 나온다.\n\n아까 전화를 받고 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다."
     "when":
       - "and_world_visitor_eq_true_not_player_minute_gte_34_a74849262f"
       - "player_witnessarrivalseen_eq_true_a71ece8f25"
-  - "text": "유라와 공용홀로 나온다.\n\nPC방 앞에서 전화를 받던 사람이 주변에 말한다. “지금 아래에 불 났대요!” 같이 있던 사람이 PC방으로 뛰어 들어간다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+  - "text": "지수와 공용홀로 나온다.\n\nPC방 앞에서 전화를 받던 사람이 주변에 말한다. “지금 아래에 불 났대요!” 같이 있던 사람이 PC방으로 뛰어 들어간다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”"
     "when":
       - "and_world_visitor_eq_true_not_player_minute_gte_34_081098e505"
       - "player_witnessarrivalseen_eq_false_468249e935"
-  - "text": "유라와 공용홀로 나온다.\n\n아까 전화를 받고 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다.\n\n유라가 숨을 고른다. “갑자기 나가면 어떡해.”"
+  - "text": "지수와 공용홀로 나온다.\n\n아까 전화를 받고 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다.\n\n지수가 숨을 고른다. “갑자기 나가면 어떡해.”"
     "when":
       - "and_world_visitor_eq_true_not_player_minute_gte_34_081098e505"
       - "player_witnessarrivalseen_eq_true_a71ece8f25"
-  - "text": "유라와 공용홀로 나온다.\n\nPC방 앞에서 전화를 받던 사람이 주변에 말한다. “지금 아래에 불 났대요!” 같이 있던 사람이 PC방으로 뛰어 들어간다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+  - "text": "지수와 공용홀로 나온다.\n\nPC방 앞에서 전화를 받던 사람이 주변에 말한다. “지금 아래에 불 났대요!” 같이 있던 사람이 PC방으로 뛰어 들어간다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”"
     "when":
       - "and_world_visitor_eq_true_not_player_minute_gte_34_6c7beb131f"
       - "player_witnessarrivalseen_eq_false_468249e935"
-  - "text": "유라와 공용홀로 나온다.\n\n아까 전화를 받고 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다.\n\n유라가 팔을 문지른다. “말로 하면 되잖아.”"
+  - "text": "지수와 공용홀로 나온다.\n\n아까 전화를 받고 아래층에 불이 났다고 말했던 사람이 PC방 쪽에 있다.\n\n지수가 팔을 문지른다. “말로 하면 되잖아.”"
     "when":
       - "and_world_visitor_eq_true_not_player_minute_gte_34_6c7beb131f"
       - "player_witnessarrivalseen_eq_true_a71ece8f25"
@@ -220,7 +220,7 @@
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "witness_info"
   - "id": "leave"
-    "text": "유라와 함께 나갈 길을 정한다."
+    "text": "지수와 함께 나갈 길을 정한다."
     "when": []
     "duration": 0.25
     "effects":
@@ -237,7 +237,7 @@
         "path": "player.obs_hallSmoke"
         "type": "SET_FROM"
     "outcomes":
-      - "text": "유라가 고개를 끄덕인다."
+      - "text": "지수가 고개를 끄덕인다."
         "effects":
           - "path": "player.witnessArrivalSeen"
             "type": "SET"
@@ -245,7 +245,7 @@
         "when":
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "escape_hall"
-      - "text": "유라가 고개를 끄덕인다."
+      - "text": "지수가 고개를 끄덕인다."
         "effects": []
         "when":
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"

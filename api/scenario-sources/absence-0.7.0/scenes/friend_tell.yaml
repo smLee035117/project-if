@@ -1,7 +1,7 @@
 "id": "friend_tell"
 "location": "2층 · 9번 방"
 "fragments":
-  - "text": "유라가 의아한 얼굴로 나를 본다."
+  - "text": "지수가 의아한 얼굴로 나를 본다."
     "when":
       - "op": "OR"
         "conditions":
@@ -72,7 +72,7 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "“밖에서 보고 있는 사람이 전화한 거래.” 유라가 일어난다. “그래, 일단 나가 보자.”\n경보음이 들리기 시작한다."
+      - "text": "“밖에서 보고 있는 사람이 전화한 거래.” 지수가 일어난다. “그래, 일단 나가 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendSource"
             "type": "SET"
@@ -248,7 +248,7 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "or_and_world_visitor_eq_true_not_not_and_24ab9463e3"
         "goto": "alarm_hall"
-      - "text": "“밖에서 보고 있는 사람이 전화한 거래.” 유라가 일어난다. “그래, 일단 나가 보자.”"
+      - "text": "“밖에서 보고 있는 사람이 전화한 거래.” 지수가 일어난다. “그래, 일단 나가 보자.”"
         "effects":
           - "path": "player.friendSource"
             "type": "SET"
@@ -342,7 +342,7 @@
         "type": "SET"
         "value": "hearsay"
     "outcomes":
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -387,7 +387,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -426,7 +426,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -468,7 +468,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -504,7 +504,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -545,7 +545,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -577,7 +577,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -615,7 +615,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -644,7 +644,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”"
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”"
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -678,7 +678,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”"
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”"
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -709,7 +709,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”"
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”"
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -726,7 +726,7 @@
               - "and_not_player_ambientlocationheard_eq_true_not_and_82f40bd8fc"
             "op": "OR"
         "goto": "early_hall"
-      - "text": "유라가 자리에서 일어난다. “그래, 한번 보자.”"
+      - "text": "지수가 자리에서 일어난다. “그래, 한번 보자.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -750,7 +750,7 @@
         "type": "SET"
         "value": "불만"
     "outcomes":
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -788,7 +788,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_f14a5b7974"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -820,7 +820,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d1f2473ddf"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -858,7 +858,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_fe0f9b7a10"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -893,7 +893,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_78b19ce0ce"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -922,7 +922,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_4ad6cacce9"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -957,7 +957,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_ac55002a8f"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -986,7 +986,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_664e66ba26"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1021,7 +1021,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_75dfe678d6"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1053,7 +1053,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_11fa13c246"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1079,7 +1079,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d78e12887d"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1117,7 +1117,7 @@
         "when":
           - "or_and_player_ambientlocationheard_eq_true_not_and_playe_2aa0a2dffb"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1152,7 +1152,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_774057fdc7"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1178,7 +1178,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_9afa10c3a6"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1213,7 +1213,7 @@
         "when":
           - "or_and_player_ambientlocationheard_eq_true_not_and_playe_7f38276754"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1245,7 +1245,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_b9da1dd446"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1268,7 +1268,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_8d81202011"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1300,7 +1300,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_44d3333f60"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1326,7 +1326,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_8880a4bf3f"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1358,7 +1358,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_71b9ef2d07"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1387,7 +1387,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_9d87d6e050"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1410,7 +1410,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_e0e49fca0e"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1439,7 +1439,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_b6ac1b6615"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1462,7 +1462,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_99200732ce"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1491,7 +1491,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_80a23d0966"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1517,7 +1517,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_287988936e"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1537,7 +1537,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_5df737917c"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -1566,7 +1566,7 @@
         "when":
           - "or_and_not_not_and_not_not_c66ffd1129"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -1592,7 +1592,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_3fdfbc642f"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -1609,7 +1609,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_af862ddc88"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -1635,7 +1635,7 @@
         "when":
           - "or_and_not_not_and_not_not_4596aee89f"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -1658,7 +1658,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_c7e3058d74"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -1672,7 +1672,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_17e6345a15"
         "goto": "alarm_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1701,7 +1701,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_a9b94b15d2"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1727,7 +1727,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_af06b14313"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1753,7 +1753,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_92b879650a"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1776,7 +1776,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_73fa9d0fb0"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1799,7 +1799,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_d25b7ca61d"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1819,7 +1819,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_cd90d13ec2"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1842,7 +1842,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_cb71c745ca"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1862,7 +1862,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_133353eb0a"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1882,7 +1882,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_8584fd38d8"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -1899,7 +1899,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_1976a2e044"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -1913,7 +1913,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_82f40bd8fc"
         "goto": "early_hall"
-      - "text": "“아, 알았어. 놓으라고.” 유라가 따라 나온다."
+      - "text": "“아, 알았어. 놓으라고.” 지수가 따라 나온다."
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -1934,7 +1934,7 @@
         "type": "SET"
         "value": "당황"
     "outcomes":
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -1972,7 +1972,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_f14a5b7974"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2004,7 +2004,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d1f2473ddf"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2042,7 +2042,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_fe0f9b7a10"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2077,7 +2077,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_78b19ce0ce"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2106,7 +2106,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_4ad6cacce9"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2141,7 +2141,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_ac55002a8f"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2170,7 +2170,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_664e66ba26"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2205,7 +2205,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_75dfe678d6"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2237,7 +2237,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_11fa13c246"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2263,7 +2263,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d78e12887d"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2301,7 +2301,7 @@
         "when":
           - "or_and_player_ambientlocationheard_eq_true_not_and_playe_2aa0a2dffb"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2336,7 +2336,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_774057fdc7"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2362,7 +2362,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_9afa10c3a6"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2397,7 +2397,7 @@
         "when":
           - "or_and_player_ambientlocationheard_eq_true_not_and_playe_7f38276754"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2429,7 +2429,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_b9da1dd446"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2452,7 +2452,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_8d81202011"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2484,7 +2484,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_44d3333f60"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2510,7 +2510,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_8880a4bf3f"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2542,7 +2542,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_71b9ef2d07"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2571,7 +2571,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_9d87d6e050"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2594,7 +2594,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_e0e49fca0e"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2623,7 +2623,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_b6ac1b6615"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2646,7 +2646,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_99200732ce"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2675,7 +2675,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_80a23d0966"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2701,7 +2701,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_287988936e"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -2721,7 +2721,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_5df737917c"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -2750,7 +2750,7 @@
         "when":
           - "or_and_not_not_and_not_not_c66ffd1129"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -2776,7 +2776,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_3fdfbc642f"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -2793,7 +2793,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_af862ddc88"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -2819,7 +2819,7 @@
         "when":
           - "or_and_not_not_and_not_not_4596aee89f"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -2842,7 +2842,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_c7e3058d74"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다.\n경보음이 들리기 시작한다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -2856,7 +2856,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_17e6345a15"
         "goto": "alarm_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2885,7 +2885,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_a9b94b15d2"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2911,7 +2911,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_af06b14313"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2937,7 +2937,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_92b879650a"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2960,7 +2960,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_73fa9d0fb0"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -2983,7 +2983,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_d25b7ca61d"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.friendKnows"
             "type": "SET"
@@ -3003,7 +3003,7 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_cd90d13ec2"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -3026,7 +3026,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_cb71c745ca"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -3046,7 +3046,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_133353eb0a"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -3066,7 +3066,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_8584fd38d8"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -3083,7 +3083,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_1976a2e044"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -3097,7 +3097,7 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_82f40bd8fc"
         "goto": "early_hall"
-      - "text": "“야, 어디 가!” 유라가 뒤따라 나온다."
+      - "text": "“야, 어디 가!” 지수가 뒤따라 나온다."
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -3109,7 +3109,7 @@
           - "and_not_player_ambientlocationheard_eq_true_not_and_ed90c57d0d"
         "goto": "early_hall"
   - "id": "solo_check"
-    "text": "유라에게 잠깐 확인하고 오겠다고 말한다."
+    "text": "지수에게 잠깐 확인하고 오겠다고 말한다."
     "when":
       - "conditions":
           - "player_heard_eq_true_291b782dcd"
@@ -3130,7 +3130,7 @@
         "type": "SET"
         "value": false
     "outcomes":
-      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 유라는 객실에 남아 있다.\n경보음이 들리기 시작한다."
+      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 지수는 객실에 남아 있다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -3150,7 +3150,7 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "solo_alarm"
-      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 유라는 객실에 남아 있다."
+      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 지수는 객실에 남아 있다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -3186,7 +3186,7 @@
               - "end_minute_gte_34_f6a936e05b"
             "op": "AND"
         "goto": "solo_hall"
-      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 유라는 객실에 남아 있다."
+      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 지수는 객실에 남아 있다."
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -3207,7 +3207,7 @@
               - "not_end_minute_gte_34_6b6b3388a9"
             "op": "AND"
         "goto": "solo_hall"
-      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 유라는 객실에 남아 있다."
+      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 지수는 객실에 남아 있다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -3240,7 +3240,7 @@
               - "end_minute_gte_34_f6a936e05b"
             "op": "AND"
         "goto": "solo_hall"
-      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 유라는 객실에 남아 있다."
+      - "text": "“잠깐만, 밖에 무슨 일이 있는지 보고 올게.” 지수는 객실에 남아 있다."
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -3276,7 +3276,7 @@
             - "player_service_eq_true_850cc1b865"
             - "or_player_minute_eq_27_5_player_minute_eq_27_75_fc5d0e5429"
     "outcomes":
-      - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -3321,7 +3321,7 @@
         "when":
           - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
         "goto": "normal_exit"
-      - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"

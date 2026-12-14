@@ -701,7 +701,7 @@
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
   - "id": "back"
-    "text": "객실로 돌아가 유라와 이야기한다."
+    "text": "객실로 돌아가 지수와 이야기한다."
     "when": []
     "duration": 0.25
     "effects":

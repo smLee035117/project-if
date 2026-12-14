@@ -13,7 +13,7 @@
             "conditions":
               - "not_player_exposurefrom_eq_stairs_88be505c6c"
               - "or_not_and_and_player_separated_eq_true_player_yuraoutsi_da64d8f23c"
-  - "text": "유라와 떨어져 있다. 지금 어디에 있는지는 알 수 없다."
+  - "text": "지수와 떨어져 있다. 지금 어디에 있는지는 알 수 없다."
     "when":
       - "conditions":
           - "not_player_exposurefrom_eq_stairs_88be505c6c"
@@ -22,7 +22,7 @@
           - "player_separated_eq_true_b6009d417c"
           - "player_yuraoutside_eq_false_f9510938c5"
         "op": "AND"
-  - "text": "유라가 곁에서 기침을 한다. “잠깐만… 너무 매워.”"
+  - "text": "지수가 곁에서 기침을 한다. “잠깐만… 너무 매워.”"
     "when":
       - "conditions":
           - "not_player_exposurefrom_eq_stairs_88be505c6c"
@@ -48,12 +48,12 @@
           - "not_player_separated_eq_false_e670209e1a"
           - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
         "op": "AND"
-  - "text": "유라와 떨어져 있다. 지금 어디에 있는지는 알 수 없다."
+  - "text": "지수와 떨어져 있다. 지금 어디에 있는지는 알 수 없다."
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuraoutside_eq_false_f9510938c5"
       - "exposure_started_in_room_or_stairs"
-  - "text": "유라가 곁에서 기침을 한다. “잠깐만… 너무 매워.”"
+  - "text": "지수가 곁에서 기침을 한다. “잠깐만… 너무 매워.”"
     "when":
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
@@ -95,7 +95,7 @@
         "when":
           - "player_separated_eq_true_b6009d417c"
         "goto": "injury"
-      - "text": "유라와 왔던 길을 되돌아 계단을 올라간다. 2층으로 올라와 방화문을 닫고 공용홀로 돌아온다. 유라도 기침을 한다."
+      - "text": "지수와 왔던 길을 되돌아 계단을 올라간다. 2층으로 올라와 방화문을 닫고 공용홀로 돌아온다. 지수도 기침을 한다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"
@@ -140,7 +140,7 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "몸을 제대로 가누지 못한다. 유라가 내 이름을 부르는 소리가 희미하게 들린다."
+      - "text": "몸을 제대로 가누지 못한다. “현서야, 현서야.” 지수가 부르는 소리가 희미하게 들린다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"

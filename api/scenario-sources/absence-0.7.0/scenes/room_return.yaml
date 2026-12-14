@@ -1,6 +1,6 @@
 "id": "room_return"
 "fragments":
-  - "text": "9번 방에 돌아오자 유라가 리모컨을 내려놓는다."
+  - "text": "9번 방에 돌아오자 지수가 리모컨을 내려놓는다."
     "when": []
   - "text": "“왔네. 이제 그거 부르자.”"
     "when":
@@ -44,7 +44,7 @@
             - "player_service_eq_true_850cc1b865"
             - "or_player_minute_eq_27_5_player_minute_eq_27_75_fc5d0e5429"
     "outcomes":
-      - "text": "“조금 있다가 말해 줄게.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -60,7 +60,7 @@
                 "path": "player.soloChecked"
                 "value": true
         "goto": "alarm_room"
-      - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -188,7 +188,7 @@
                   "path": "player.soloChecked"
                   "value": true
         "goto": "normal_exit"
-      - "text": "“조금 있다가 말해 줄게.”\n유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
@@ -201,7 +201,7 @@
                 "path": "player.soloChecked"
                 "value": true
         "goto": "sing_loop"
-      - "text": "유라와 번갈아 노래를 부르며 시간을 보낸다."
+      - "text": "지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"

@@ -1,11 +1,11 @@
 "id": "wait7"
 "location": "2층 · 7번 방"
 "fragments":
-  - "text": "경보음이 계속 들린다. 문 밖의 소리를 기다린다."
+  - "text": "경보음이 계속 들린다. 복도에서는 다른 소리가 나지 않는다."
     "when":
       - "player_previousscene_eq_wait7_4e258f449d"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_298a2973fa"
-  - "text": "경보음 사이로 발소리가 들렸다가 멀어진다. 방 안도 처음보다 답답하게 느껴진다."
+  - "text": "경보음 사이로 문 앞을 지나가는 발소리가 들렸다가 멀어진다. 방 안도 처음보다 답답하게 느껴진다."
     "when":
       - "not_player_previousscene_eq_wait7_88b77320b7"
       - "op": "OR"
@@ -38,14 +38,14 @@
       - "and_not_player_reportcomplete_eq_true_not_player_jeongto_c0fd4b42d1"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_wait7_88b77320b7"
-  - "text": "유라가 밖으로 나갔다는 연락을 받았다."
+  - "text": "지수가 밖으로 나갔다는 연락을 받았다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
       - "player_separated_eq_true_b6009d417c"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
-  - "text": "휴대전화를 확인한다. 유라에게서 온 연락은 없다."
+  - "text": "휴대전화를 확인한다. 지수에게서 온 연락은 없다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -55,7 +55,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "wait7"
-  - "text": "유라가 문 쪽에 귀를 기울인다."
+  - "text": "지수가 문 쪽에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -63,7 +63,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "유라가 곁에서 경보음 사이로 들려오는 소리에 귀를 기울인다."
+  - "text": "지수가 곁에서 경보음 사이로 들려오는 소리에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -118,13 +118,13 @@
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_wait7_88b77320b7"
       - "or_and_not_or_and_player_reportcomplete_eq_true_not_50ba6e254a"
-  - "text": "유라가 밖으로 나갔다는 연락을 받았다."
+  - "text": "지수가 밖으로 나갔다는 연락을 받았다."
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
       - "or_and_not_player_jeongtogether_eq_true_and_player_repor_7d21b32eae"
-  - "text": "휴대전화를 확인한다. 유라에게서 온 연락은 없다."
+  - "text": "휴대전화를 확인한다. 지수에게서 온 연락은 없다."
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuraoutside_eq_false_f9510938c5"
@@ -133,7 +133,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "wait7"
-  - "text": "유라가 문 쪽에 귀를 기울인다."
+  - "text": "지수가 문 쪽에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "player_jeongtogether_eq_true_549e488bac"
@@ -141,7 +141,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "유라가 곁에서 경보음 사이로 들려오는 소리에 귀를 기울인다."
+  - "text": "지수가 곁에서 경보음 사이로 들려오는 소리에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "player_jeongtogether_eq_true_549e488bac"
@@ -149,7 +149,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "not_player_previousscene_eq_wait7_88b77320b7"
-  - "text": "유라가 내 쪽을 바라본다. 함께 문 밖의 소리를 기다린다."
+  - "text": "지수가 내 쪽을 바라본다. 함께 문 밖의 소리를 기다린다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -157,7 +157,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "유라가 문 쪽을 바라본다. “우리 방 번호도 말했지?”"
+  - "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”"
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -230,14 +230,14 @@
                           - "and_player_reportcomplete_eq_true_player_jeongtogether_e_fded90a64b"
                   - "and_player_separated_eq_true_player_yuraoutside_eq_true_7f58816e82"
           - "and_player_separated_eq_true_player_yuraoutside_eq_false_29de23aa5c"
-  - "text": "유라가 밖으로 나갔다는 연락을 받았다."
+  - "text": "지수가 밖으로 나갔다는 연락을 받았다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
       - "player_separated_eq_true_b6009d417c"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
-  - "text": "휴대전화를 확인한다. 유라에게서 온 연락은 없다."
+  - "text": "휴대전화를 확인한다. 지수에게서 온 연락은 없다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
@@ -247,7 +247,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "wait7"
-  - "text": "유라가 내 쪽을 바라본다. 함께 문 밖의 소리를 기다린다."
+  - "text": "지수가 내 쪽을 바라본다. 함께 문 밖의 소리를 기다린다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
@@ -255,7 +255,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "유라가 문 쪽을 바라본다. “우리 방 번호도 말했지?”"
+  - "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”"
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
@@ -348,12 +348,12 @@
           - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
         "goto": "wait7"
   - "id": "risk"
-    "text": "복도에서 들린 소리가 어디서 나는지 확인하러 나간다."
+    "text": "문을 열고 복도로 나가 누가 있는지 확인한다."
     "when":
       - "player_obs_hallsmoke_eq_true_5c39eb6cde"
     "duration": 0.5
     "outcomes":
-      - "text": "7번 방 손님이 말한다. “저는 여기 있을게요.” 문을 열자 복도에 연기가 퍼져 있다. 목이 따갑고 기침이 난다."
+      - "text": "7번 방 손님이 말한다. “저는 여기 있을게요.” 문을 열자 복도에 연기가 퍼져 있다. 사람은 보이지 않는다. 목이 따갑고 기침이 난다."
         "effects":
           - "path": "player.exposed"
             "type": "SET"
