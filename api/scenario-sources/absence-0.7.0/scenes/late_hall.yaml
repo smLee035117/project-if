@@ -883,14 +883,31 @@
     "when": []
     "duration": 0.25
     "outcomes":
-      - "effects":
+      - "text": "복도를 지나 9번 방까지 간다. 지수가 문을 열고 나를 먼저 들여보낸다."
+        "effects":
           - "path": "player.room"
             "type": "SET"
             "value": "9"
           - "path": "player.jeongTogether"
             "type": "SET"
             "value": false
-        "when": []
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+        "goto": "shelter9"
+      - "text": "혼자 복도를 지나 9번 방까지 간다."
+        "effects":
+          - "path": "player.room"
+            "type": "SET"
+            "value": "9"
+          - "path": "player.jeongTogether"
+            "type": "SET"
+            "value": false
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
         "goto": "shelter9"
   - "id": "near"
     "text": "가까운 객실 쪽으로 가본다."
@@ -1205,7 +1222,8 @@
         "op": "AND"
     "duration": 0.25
     "outcomes":
-      - "effects":
+      - "text": "출입문 밖을 내다보며 지수를 찾는다. 보이지 않는다."
+        "effects":
           - "from":
               "at": "ACTION_END"
               "kind": "STATE"

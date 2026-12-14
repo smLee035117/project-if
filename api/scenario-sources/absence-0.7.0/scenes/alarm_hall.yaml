@@ -36,7 +36,8 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "effects":
+      - "text": "사람들 사이로 다가가 직원을 부른다."
+        "effects":
           - "path": "player.heard"
             "type": "SET"
             "value": true
@@ -52,7 +53,8 @@
         "when":
           - "or_and_world_staffconfirmed_eq_true_or_and_world_staffco_19190398a3"
         "goto": "counter_reply"
-      - "effects":
+      - "text": "사람들 사이로 다가가 직원을 부른다."
+        "effects":
           - "path": "player.heard"
             "type": "SET"
             "value": true
@@ -65,7 +67,8 @@
         "when":
           - "and_world_staffconfirmed_eq_true_not_and_4c2ea85834"
         "goto": "counter_reply"
-      - "effects": []
+      - "text": "사람들 사이로 다가가 직원을 부른다."
+        "effects": []
         "when":
           - "and_not_world_staffconfirmed_eq_true_not_and_675b5c90f6"
         "goto": "counter_reply"
@@ -83,7 +86,8 @@
         "op": "AND"
     "duration": 0.75
     "outcomes":
-      - "effects":
+      - "text": "“저희는 9번 방이요.”"
+        "effects":
           - "path": "player.refundAsked"
             "type": "SET"
             "value": true

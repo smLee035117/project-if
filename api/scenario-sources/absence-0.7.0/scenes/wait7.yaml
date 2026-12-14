@@ -332,7 +332,8 @@
     "when": []
     "duration": 1
     "outcomes":
-      - "effects": []
+      - "text": "얼마 지나지 않아 복도에서 발소리 여럿이 가까워진다."
+        "effects": []
         "when":
           - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
         "goto": "rescue7"

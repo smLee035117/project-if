@@ -4,6 +4,11 @@
 "state": "CLEARED"
 "title": "새벽의 구급차"
 "fragments":
+  - "text": "노래방 쪽에서 전화벨이 울린다. 아무도 받지 않는다."
+    "when":
+      - "op": "EQ"
+        "path": "player.separated"
+        "value": false
   - "text": "구급대원의 처치를 받는다. 기침이 가라앉지 않는다. 지금은 치료와 상태 확인이 필요하다."
     "when": []
   - "text": "지수도 구급대원의 도움을 받는다. 서로의 상태를 확인한다."
@@ -19,7 +24,7 @@
             "conditions":
               - "player_yuracontact_eq_true_7d0b45d1bd"
               - "player_yuraoutside_eq_false_f9510938c5"
-  - "text": "밖으로 나온 지수의 연락이 떠오른다."
+  - "text": "구급대원이 지수가 걸어왔던 번호로 대신 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuracontact_eq_true_7d0b45d1bd"

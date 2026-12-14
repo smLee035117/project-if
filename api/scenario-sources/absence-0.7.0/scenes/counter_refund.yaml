@@ -12,7 +12,8 @@
     "when": []
     "duration": 0.5
     "outcomes":
-      - "effects":
+      - "text": "종이에 전화번호를 적는다. 뒤에 있던 손님이 볼펜을 받아 간다."
+        "effects":
           - "path": "player.refundRecorded"
             "type": "SET"
             "value": true

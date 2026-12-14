@@ -3,7 +3,14 @@
 "fragments":
   - "text": "“왔네. 이제 이거 부르자.” 지수가 마이크를 건넨다."
     "when":
-      - { "op": "OR", "conditions": [{ "op": "EQ", "path": "player.previousScene", "value": "bath" }, { "op": "EQ", "path": "player.previousScene", "value": "post_bath_check" }] }
+      - "op": "OR"
+        "conditions":
+          - "op": "EQ"
+            "path": "player.previousScene"
+            "value": "bath"
+          - "op": "EQ"
+            "path": "player.previousScene"
+            "value": "post_bath_check"
   - "text": "지수와 다시 노래를 부를 준비를 한다. 들었던 화재 소식이 마음에 걸린다."
     "when":
       - "player_heard_eq_true_291b782dcd"
@@ -232,6 +239,54 @@
             "type": "SET_FROM"
         "when":
           - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다."
         "effects":
@@ -249,6 +304,51 @@
             "type": "SET_FROM"
         "when":
           - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
   - "use": "tell_1e8b03781d"
     "id": "tell"

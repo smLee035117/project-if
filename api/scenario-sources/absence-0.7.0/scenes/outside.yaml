@@ -317,7 +317,7 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -367,7 +367,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_cd55edac48"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -408,7 +408,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_5cdc1c73f0"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -431,7 +431,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_c8b3d336dc"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -481,7 +481,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_f9cfbd94bc"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -522,7 +522,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_2922299c4e"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -545,7 +545,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_dfe53fe242"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -589,7 +589,7 @@
               - "and_not_player_outsideobserved_eq_false_world_firevisibl_a9ee86e432"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -624,7 +624,7 @@
               - "and_not_player_outsideobserved_eq_false_world_firevisibl_aa4deef56c"
             "op": "OR"
         "goto": "outside"
-      - "text": "카페 위치와 연기가 나는 모습을 알린다. 상황요원이 이미 신고가 접수됐다고 설명한다."
+      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -1930,7 +1930,8 @@
       - "player_separated_eq_true_b6009d417c"
     "duration": 0.5
     "outcomes":
-      - "effects":
+      - "text": "길 건너에 모인 사람들 사이에서 지수를 찾는다."
+        "effects":
           - "path": "player.separated"
             "type": "SET"
             "value": false

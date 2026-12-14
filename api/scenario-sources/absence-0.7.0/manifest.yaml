@@ -25,6 +25,7 @@
     - "scenes/last_song.yaml"
     - "scenes/last_hall.yaml"
     - "scenes/after_song.yaml"
+    - "scenes/time_up.yaml"
     - "scenes/street_exit.yaml"
     - "scenes/info.yaml"
     - "scenes/info_result.yaml"

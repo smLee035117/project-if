@@ -42,7 +42,8 @@
         "op": "AND"
     "duration": 0.5
     "outcomes":
-      - "effects":
+      - "text": "“그럼 남은 시간은 어떻게 돼요?”"
+        "effects":
           - "path": "player.refundAsked"
             "type": "SET"
             "value": true

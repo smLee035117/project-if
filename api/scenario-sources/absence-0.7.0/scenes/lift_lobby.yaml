@@ -1809,7 +1809,8 @@
         "value": true
     "duration": 0.5
     "outcomes":
-      - "effects":
+      - "text": "“여기 계속 서 있을 순 없어.” 지수가 노래방 쪽을 가리킨다."
+        "effects":
           - "from":
               "at": "ACTION_END"
               "kind": "STATE"
@@ -1828,5 +1829,95 @@
               "path": "world.staffEvacuated"
             "path": "player.obs_staffEvacuated"
             "type": "SET_FROM"
-        "when": []
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": false
+        "goto": "late_hall"
+      - "text": "지수가 내 팔을 부축한다. 둘 다 기침을 하며 노래방 쪽으로 간다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": true
+        "goto": "late_hall"
+      - "text": "벽을 짚고 노래방 쪽으로 간다. 기침이 자꾸 난다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": true
+        "goto": "late_hall"
+      - "text": "한 번 더 주위를 둘러본다. 지수는 보이지 않는다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": false
         "goto": "late_hall"

@@ -51,6 +51,54 @@
             "type": "SET_FROM"
         "when":
           - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_01ec1bf42e"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_01ec1bf42e"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "직원이 문을 확인하고 안내문을 붙인다."
         "effects":
@@ -68,6 +116,51 @@
             "type": "SET_FROM"
         "when":
           - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_1048ede523"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "직원이 문을 확인하고 안내문을 붙인다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_1048ede523"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "직원이 문을 확인하고 안내문을 붙인다."
         "effects": []

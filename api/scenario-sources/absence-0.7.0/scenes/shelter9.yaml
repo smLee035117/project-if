@@ -538,7 +538,8 @@
       - "and_player_checkedfriend_eq_false_player_separated_eq_fa_0960f38b27"
     "duration": 0.25
     "outcomes":
-      - "effects":
+      - "text": "“괜찮아? 어디 아픈 데 없어?”"
+        "effects":
           - "path": "player.checkedFriend"
             "type": "SET"
             "value": true
@@ -597,11 +598,13 @@
         "type": "SET"
         "value": "9"
     "outcomes":
-      - "effects": []
+      - "text": "문에서 떨어져 앉아 기다린다. 얼마 지나지 않아 복도에서 발소리 여럿이 가까워진다."
+        "effects": []
         "when":
           - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
         "goto": "rescue9"
-      - "effects":
+      - "text": "지수와 문에서 떨어져 바닥에 앉는다."
+        "effects":
           - "from":
               "at": "ACTION_END"
               "kind": "STATE"
@@ -610,4 +613,21 @@
             "type": "SET_FROM"
         "when":
           - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+        "goto": "wait9"
+      - "text": "문에서 떨어져 바닥에 앉는다. 휴대전화를 손에 쥔다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
         "goto": "wait9"

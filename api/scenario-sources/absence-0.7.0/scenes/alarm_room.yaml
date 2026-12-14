@@ -274,7 +274,8 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "effects":
+      - "text": "“오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
+        "effects":
           - "path": "player.heard"
             "type": "SET"
             "value": true
@@ -295,8 +296,38 @@
             "value": "1층 카페 화재에 관한 정보를 들었다."
         "when":
           - "or_and_or_or_and_or_not_2b8279249b"
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": false
         "goto": "staff_knock"
-      - "effects":
+      - "text": "지수가 문 쪽과 나를 번갈아 본다. 경보음은 그치지 않는다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_or_or_and_or_not_2b8279249b"
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": true
+        "goto": "staff_knock"
+      - "text": "“오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
+        "effects":
           - "path": "player.heard"
             "type": "SET"
             "value": true
@@ -314,8 +345,35 @@
             "value": "1층 카페 화재에 관한 정보를 들었다."
         "when":
           - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": false
         "goto": "staff_knock"
-      - "effects":
+      - "text": "지수가 문 쪽과 나를 번갈아 본다. 경보음은 그치지 않는다."
+        "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": true
+        "goto": "staff_knock"
+      - "text": "“오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
+        "effects":
           - "from":
               "at": "ACTION_END"
               "kind": "STATE"
@@ -324,6 +382,23 @@
             "type": "SET_FROM"
         "when":
           - "and_not_or_not_and_067ca7d37e"
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": false
+        "goto": "staff_knock"
+      - "text": "지수가 문 쪽과 나를 번갈아 본다. 경보음은 그치지 않는다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_or_not_and_067ca7d37e"
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": true
         "goto": "staff_knock"
   - "id": "leave"
     "text": "지수에게 그만 나가자고 말한다."

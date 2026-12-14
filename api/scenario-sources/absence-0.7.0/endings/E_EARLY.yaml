@@ -66,7 +66,7 @@
       - "player_locationheard_eq_false_89befb0c8f"
       - "player_heard_eq_false_ccc36373f4"
       - "player_exitrumoroverheard_eq_false_f13a4f9a84"
-  - "text": "지수가 건물 쪽을 한 번 돌아본다. “서비스 받았으면 우리 아직 저기 있었겠네.”"
+  - "text": "지수가 건물 쪽을 한 번 돌아본다. “한 곡만 더 불렀으면 우리 아직 저기 있었겠네.”"
     "when":
       - "player_finishedregularsession_eq_true_1deeeb5454"
       - "player_seenfire_eq_true_8bb8a99011"
@@ -126,7 +126,7 @@
           - "op": "EQ"
             "path": "player.refundRecorded"
             "value": true
-  - "text": "“노래방 사람들은 알고 있을까?”\n“……말 안 하고 나왔네.”"
+  - "text": "“노래방 사람들은 알고 있을까?”\n“……말 안 하고 나왔네.”\n지수가 노래방 번호를 찾아 전화를 건다. 한참 울려도 받지 않는다."
     "when":
       - "op": "OR"
         "conditions":
@@ -156,7 +156,7 @@
       - "op": "EQ"
         "path": "player.refundRecorded"
         "value": false
-  - "text": "“아까 그 얘기, 물어보고 나올 걸 그랬나.” 지수는 대답 대신 어깨를 으쓱한다."
+  - "text": "“아까 그 얘기, 물어보고 나올 걸 그랬나.”\n지수가 노래방 번호를 찾아 전화를 건다. 한참 울려도 받지 않는다."
     "when":
       - "op": "EQ"
         "path": "player.seenFire"

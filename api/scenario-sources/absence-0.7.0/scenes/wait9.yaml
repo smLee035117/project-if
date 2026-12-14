@@ -314,7 +314,7 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "상황요원에게 7번 방에 손님 한 명이 남아 있다고 알린다."
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방에도 한 분 남아 있어요.”\n“네, 같이 전달할게요.”"
         "effects": []
         "when":
           - "conditions":
@@ -328,7 +328,7 @@
             "path": "player.jeongStay"
             "value": true
         "goto": "rescue9"
-      - "text": "상황요원에게 7번 방 앞에서 손님을 마지막으로 본 시점을 말하고 현재 위치는 모른다고 덧붙인다."
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방 앞에서도 손님 한 분을 봤어요. 지금은 어디 계신지 모르겠어요.”\n“네, 같이 전달할게요.”"
         "effects": []
         "when":
           - "conditions":
@@ -342,7 +342,7 @@
             "path": "player.jeongStay"
             "value": false
         "goto": "rescue9"
-      - "text": "상황요원에게 7번 방에 손님 한 명이 남아 있다고 알린다."
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방에도 한 분 남아 있어요.”\n“네, 같이 전달할게요.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -359,7 +359,7 @@
             "path": "player.jeongStay"
             "value": true
         "goto": "wait9"
-      - "text": "상황요원에게 7번 방 앞에서 손님을 마지막으로 본 시점을 말하고 현재 위치는 모른다고 덧붙인다."
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방 앞에서도 손님 한 분을 봤어요. 지금은 어디 계신지 모르겠어요.”\n“네, 같이 전달할게요.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -409,7 +409,8 @@
     "when": []
     "duration": 1
     "outcomes":
-      - "effects": []
+      - "text": "얼마 지나지 않아 복도에서 발소리 여럿이 가까워진다."
+        "effects": []
         "when":
           - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
         "goto": "rescue9"

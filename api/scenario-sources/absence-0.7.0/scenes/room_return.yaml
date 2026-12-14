@@ -105,6 +105,62 @@
               - "op": "EQ"
                 "path": "player.soloChecked"
                 "value": true
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "“조금 있다가 말해 줄게.”\n남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+          - "op": "AND"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.previousScene"
+                "value": "staff_notice"
+              - "op": "EQ"
+                "path": "player.soloChecked"
+                "value": true
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
         "effects":
@@ -135,6 +191,64 @@
                 - "op": "EQ"
                   "path": "player.soloChecked"
                   "value": true
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.previousScene"
+                  "value": "staff_notice"
+                - "op": "EQ"
+                  "path": "player.soloChecked"
+                  "value": true
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "“조금 있다가 말해 줄게.”\n남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
         "effects":
@@ -160,6 +274,59 @@
               - "op": "EQ"
                 "path": "player.soloChecked"
                 "value": true
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "“조금 있다가 말해 줄게.”\n남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+          - "op": "AND"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.previousScene"
+                "value": "staff_notice"
+              - "op": "EQ"
+                "path": "player.soloChecked"
+                "value": true
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
         "effects":
@@ -187,6 +354,61 @@
                 - "op": "EQ"
                   "path": "player.soloChecked"
                   "value": true
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "text": "남은 시간 동안 노래를 부르다 마이크를 내려놓고 소지품을 챙긴다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.previousScene"
+                  "value": "staff_notice"
+                - "op": "EQ"
+                  "path": "player.soloChecked"
+                  "value": true
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "text": "“조금 있다가 말해 줄게.”\n지수와 번갈아 노래를 부르며 시간을 보낸다."
         "effects": []
@@ -375,6 +597,53 @@
             "type": "SET_FROM"
         "when":
           - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"
       - "effects":
           - "from":
@@ -391,4 +660,48 @@
             "type": "SET_FROM"
         "when":
           - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
         "goto": "normal_exit"

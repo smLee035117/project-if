@@ -40,7 +40,7 @@
       - "player_separated_eq_true_b6009d417c"
       - "player_yuracontact_eq_true_7d0b45d1bd"
       - "player_yuraoutside_eq_false_f9510938c5"
-  - "text": "지수가 빌린 전화로 밖에 있다고 알려 줬던 말이 떠오른다. 안전한 곳에서 다시 만날 생각이다."
+  - "text": "지수가 걸어왔던 번호로 다시 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
     "when":
       - "player_exposed_eq_false_55ad026b8d"
       - "player_jeongtogether_eq_false_d1efad0263"
@@ -74,7 +74,7 @@
       - "player_yuracontact_eq_true_7d0b45d1bd"
       - "player_yuraoutside_eq_false_f9510938c5"
       - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
-  - "text": "지수가 빌린 전화로 밖에 있다고 알려 줬던 말이 떠오른다. 안전한 곳에서 다시 만날 생각이다."
+  - "text": "지수가 걸어왔던 번호로 다시 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuracontact_eq_true_7d0b45d1bd"
@@ -106,7 +106,7 @@
       - "player_separated_eq_true_b6009d417c"
       - "player_yuracontact_eq_true_7d0b45d1bd"
       - "player_yuraoutside_eq_false_f9510938c5"
-  - "text": "지수가 빌린 전화로 밖에 있다고 알려 줬던 말이 떠오른다. 안전한 곳에서 다시 만날 생각이다."
+  - "text": "지수가 걸어왔던 번호로 다시 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
     "when":
       - "player_exposed_eq_true_1d420d28b1"
       - "player_jeongtogether_eq_true_549e488bac"

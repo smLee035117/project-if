@@ -93,7 +93,8 @@
         "when":
           - "world_hallsmoke_eq_false_d4f4abfc5c"
         "goto": "room_delay"
-      - "effects": []
+      - "text": "유리창에 얼굴을 가까이 댄다."
+        "effects": []
         "when":
           - "world_hallsmoke_eq_true_99689a26c4"
         "goto": "room_delay"
@@ -146,7 +147,8 @@
       - "player_obs_hallsmoke_eq_true_5c39eb6cde"
     "duration": 0.25
     "outcomes":
-      - "effects":
+      - "text": "지수가 외투를 벗어 문틈을 막는다."
+        "effects":
           - "path": "player.room"
             "type": "SET"
             "value": "9"

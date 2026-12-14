@@ -260,7 +260,8 @@
       - "player_northretried_eq_false_c4fca23c6f"
     "duration": 0.25
     "outcomes":
-      - "effects":
+      - "text": "손잡이를 두 손으로 잡고 힘껏 민다."
+        "effects":
           - "path": "player.northKnown"
             "type": "SET"
             "value": true
@@ -281,7 +282,8 @@
       - "player_southobserved_eq_false_04fbc32f0f"
     "duration": 0.5
     "outcomes":
-      - "effects":
+      - "text": "“여긴 안 되겠다. 저쪽으로 가자.”\n지수가 먼저 몸을 돌린다."
+        "effects":
           - "path": "player.southDoorClosed"
             "type": "SET"
             "value": false
@@ -306,7 +308,78 @@
             "type": "SET_FROM"
             "when":
               - "world_southblocked_eq_true_244110738a"
-        "when": []
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.northRetried"
+            "value": true
+        "goto": "south"
+      - "text": "“그냥 저쪽으로 가자.”\n지수와 공용홀을 가로지른다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "not_world_southblocked_eq_true_6fac3210ae"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.northRetried"
+            "value": false
+        "goto": "south"
+      - "text": "혼자 공용홀을 가로질러 남쪽으로 간다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "not_world_southblocked_eq_true_6fac3210ae"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+            "when":
+              - "world_southblocked_eq_true_244110738a"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
         "goto": "south"
   - "use": "room_47875af6f0"
     "id": "retreat"
