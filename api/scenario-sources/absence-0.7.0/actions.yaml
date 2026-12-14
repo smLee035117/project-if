@@ -12,6 +12,8 @@
       "when":
         - "world_alarm_eq_true_a5170fbe86"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "화장실로 향한다."
       "effects":
         - "path": "player.bathDone"
@@ -20,11 +22,15 @@
       "when":
         - "or_and_not_world_rumoravailable_eq_false_and_not_world_r_f8fb3709b1"
       "goto": "bath"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "화장실로 향한다."
       "effects": []
       "when":
         - "or_and_not_world_rumoravailable_eq_false_and_not_not_080af8a256"
       "goto": "bath"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "화장실 쪽으로 가다 객실로 돌아온다."
       "effects":
         - "path": "player.movementSeen"
@@ -175,6 +181,8 @@
       "when":
         - "and_not_world_alarm_eq_true_not_world_rumoravailable_eq__1e7fc7417c"
       "goto": "errand_hall"
+      "narrateEvents":
+        - "fireArrival"
 "drink_4573fff529":
   "id": "drink"
   "text": "노래방으로 돌아가 음료를 구매한다."
@@ -362,6 +370,8 @@
       "when":
         - "and_player_firesource_eq_none_world_alarm_eq_true_b1aebcf902"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "발걸음을 늦춘다.\n경보음이 들리기 시작한다."
       "effects":
         - "path": "player.knowsAlarm"
@@ -370,6 +380,8 @@
       "when":
         - "and_not_player_firesource_eq_none_world_alarm_eq_true_d8aeafaed8"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "발걸음을 늦춘다."
       "effects":
         - "path": "player.fireSource"
@@ -380,6 +392,8 @@
       "when":
         - "not_world_alarm_eq_true_26f3706ba7"
       "goto": "rumor"
+      "narrateEvents":
+        - "fireArrival"
 "new_witness_8f7d4d4e25":
   "id": "new_witness"
   "text": "전화를 받은 사람에게 어디에서 불이 났는지 묻는다."
@@ -415,6 +429,8 @@
         - "world_alarm_eq_true_a5170fbe86"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "“1층 카페요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”\n경보음이 들리기 시작한다."
       "effects":
         - "path": "player.knowsAlarm"
@@ -427,6 +443,8 @@
         - "world_alarm_eq_true_a5170fbe86"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "“1층 카페요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”"
       "effects":
         - "from":
@@ -445,6 +463,8 @@
         - "not_world_alarm_eq_true_26f3706ba7"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "info_result"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "“1층 카페요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”"
       "effects":
         - "from":
@@ -460,6 +480,8 @@
         - "not_world_alarm_eq_true_26f3706ba7"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "info_result"
+      "narrateEvents":
+        - "fireArrival"
 "return_62418c4693":
   "id": "return"
   "text": "객실로 돌아간다."
@@ -827,6 +849,8 @@
         - "world_alarm_eq_true_a5170fbe86"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "용변을 보고 손을 씻은 뒤 공용홀로 나온다.\n경보음이 들리기 시작한다."
       "effects":
         - "path": "player.knowsAlarm"
@@ -836,6 +860,8 @@
         - "world_alarm_eq_true_a5170fbe86"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.witnessArrivalSeen"
           "type": "SET"
@@ -844,11 +870,15 @@
         - "not_world_alarm_eq_true_26f3706ba7"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "bath"
+      "narrateEvents":
+        - "fireArrival"
     - "effects": []
       "when":
         - "not_world_alarm_eq_true_26f3706ba7"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "bath"
+      "narrateEvents":
+        - "fireArrival"
 "buy_continue_61836811ad":
   "id": "buy_continue"
   "text": "음료를 구매하고 객실로 돌아간다."
@@ -1223,6 +1253,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_none_6eab3d7a90"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1235,6 +1267,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_none_6eab3d7a90"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1250,6 +1284,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_rumo_9904db524f"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1262,6 +1298,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_rumo_9904db524f"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1277,6 +1315,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_hear_0738a6b1ed"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1289,6 +1329,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_hear_0738a6b1ed"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1304,6 +1346,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_witn_458eed9586"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1316,6 +1360,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_witn_458eed9586"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1331,6 +1377,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_dire_283c6a16b6"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.staffSource"
@@ -1343,6 +1391,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_dire_283c6a16b6"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.knowsAlarm"
@@ -1355,6 +1405,8 @@
         - "and_not_player_staffsource_eq_none_world_alarm_eq_true_c12c11b843"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음이 들리기 시작한다."
       "effects":
         - "path": "player.knowsAlarm"
@@ -1364,6 +1416,8 @@
         - "and_not_player_staffsource_eq_none_world_alarm_eq_true_c12c11b843"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "solo_alarm"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1375,6 +1429,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_none_43636cb1be"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1383,6 +1439,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_none_43636cb1be"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1394,6 +1452,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_rumo_03b40179ee"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1402,6 +1462,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_rumo_03b40179ee"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1413,6 +1475,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_hear_7dd1866c89"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1421,6 +1485,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_hear_7dd1866c89"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1432,6 +1498,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_witn_522adecfab"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1440,6 +1508,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_witn_522adecfab"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1451,6 +1521,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_dire_f5212ee002"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.staffSource"
           "type": "SET"
@@ -1459,6 +1531,8 @@
         - "and_player_staffsource_eq_none_player_firesource_eq_dire_f5212ee002"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "path": "player.witnessArrivalSeen"
           "type": "SET"
@@ -1467,11 +1541,15 @@
         - "and_not_player_staffsource_eq_none_not_world_alarm_eq_tr_9b23dbcb3e"
         - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
     - "effects": []
       "when":
         - "and_not_player_staffsource_eq_none_not_world_alarm_eq_tr_9b23dbcb3e"
         - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
       "goto": "staff_notice"
+      "narrateEvents":
+        - "fireArrival"
 "tell_1e8b03781d":
   "id": "tell"
   "text": "지수에게 이 소식을 전한다."
@@ -1728,6 +1806,8 @@
       "when":
         - "or_and_or_or_and_or_not_2b8279249b"
       "goto": "alarm_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "문을 열자 경보음이 훨씬 크게 들린다. 지수가 뒤따라 나온다."
       "effects":
         - "path": "player.heard"
@@ -1748,6 +1828,8 @@
       "when":
         - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
       "goto": "alarm_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "문을 열자 경보음이 훨씬 크게 들린다. 지수가 뒤따라 나온다."
       "effects":
         - "from":
@@ -1759,6 +1841,8 @@
       "when":
         - "and_not_or_not_and_067ca7d37e"
       "goto": "alarm_hall"
+      "narrateEvents":
+        - "fireArrival"
 "leave_d17f5f6c9f":
   "id": "leave"
   "text": "지수에게 일단 나가자고 말한다."
@@ -1784,6 +1868,8 @@
           "path": "world.alarm"
           "value": true
       "goto": "escape_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "effects":
         - "from":
             "at": "ACTION_END"
@@ -1802,6 +1888,8 @@
           "path": "world.alarm"
           "value": false
       "goto": "escape_hall"
+      "narrateEvents":
+        - "fireArrival"
 "wait_4b6b4351ff":
   "id": "wait"
   "text": "일단 방에서 조금 더 상황을 지켜본다."
@@ -1859,6 +1947,8 @@
           "path": "player.separated"
           "value": false
       "goto": "south"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "경보음 속에서 혼자 남쪽 계단으로 간다."
       "effects":
         - "path": "player.southDoorClosed"
@@ -1890,6 +1980,8 @@
           "path": "player.separated"
           "value": true
       "goto": "south"
+      "narrateEvents":
+        - "fireArrival"
 "north_66ad7b466f":
   "id": "north"
   "text": "북쪽 계단문을 확인한다."
@@ -1920,6 +2012,8 @@
           "path": "player.northKnown"
           "value": true
       "goto": "north"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "“저쪽에도 계단이 있을걸.”\n지수와 반대편으로 걸음을 옮긴다."
       "effects":
         - "path": "player.northKnown"
@@ -1943,6 +2037,8 @@
           "path": "player.northKnown"
           "value": false
       "goto": "north"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "지수와 벽을 짚어 가며 반대편으로 간다. 걸음을 뗄 때마다 기침이 난다."
       "effects":
         - "path": "player.northKnown"
@@ -1963,6 +2059,8 @@
           "path": "player.exposed"
           "value": true
       "goto": "north"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "벽을 짚어 가며 반대편으로 간다. 걸음을 뗄 때마다 기침이 난다."
       "effects":
         - "path": "player.northKnown"
@@ -1983,6 +2081,8 @@
           "path": "player.exposed"
           "value": true
       "goto": "north"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "혼자 반대편 계단문까지 간다."
       "effects":
         - "path": "player.northKnown"
@@ -2003,6 +2103,8 @@
           "path": "player.exposed"
           "value": false
       "goto": "north"
+      "narrateEvents":
+        - "fireArrival"
 "lift_dfa7f4f90c":
   "id": "lift"
   "text": "엘리베이터 쪽으로 가 본다."
@@ -2047,6 +2149,8 @@
           "type": "SET_FROM"
       "when": []
       "goto": "lift_lobby"
+      "narrateEvents":
+        - "fireArrival"
 "room_47875af6f0":
   "id": "room"
   "text": "노래방으로 돌아간다."
@@ -2082,6 +2186,8 @@
           "path": "player.exposed"
           "value": false
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "지수가 내 팔을 부축한다. 둘 다 기침을 하며 노래방 쪽으로 간다."
       "effects":
         - "from":
@@ -2110,6 +2216,8 @@
           "path": "player.exposed"
           "value": true
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "벽을 짚고 노래방 쪽으로 간다. 기침이 자꾸 난다."
       "effects":
         - "from":
@@ -2138,6 +2246,8 @@
           "path": "player.exposed"
           "value": true
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "한 번 더 주위를 둘러본다. 지수는 보이지 않는다."
       "effects":
         - "from":
@@ -2166,6 +2276,8 @@
           "path": "player.exposed"
           "value": false
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
 "room_smoke_9e7a838673":
   "id": "room_smoke"
   "text": "노래방으로 돌아간다."
@@ -2201,6 +2313,8 @@
           "path": "player.exposed"
           "value": false
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "지수가 내 팔을 부축한다. 둘 다 기침을 하며 노래방 쪽으로 간다."
       "effects":
         - "from":
@@ -2229,6 +2343,8 @@
           "path": "player.exposed"
           "value": true
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "벽을 짚고 노래방 쪽으로 간다. 기침이 자꾸 난다."
       "effects":
         - "from":
@@ -2257,6 +2373,8 @@
           "path": "player.exposed"
           "value": true
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
     - "text": "한 번 더 주위를 둘러본다. 지수는 보이지 않는다."
       "effects":
         - "from":
@@ -2285,6 +2403,8 @@
           "path": "player.exposed"
           "value": false
       "goto": "late_hall"
+      "narrateEvents":
+        - "fireArrival"
 "respond_ca1edbf5c2":
   "id": "respond"
   "text": "안에 있는 인원과 현재 상태를 알리고 대원의 지시에 따른다."

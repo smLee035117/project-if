@@ -39,17 +39,14 @@
       - "op": "NEQ"
         "path": "player.callRoute"
         "value": "call"
-  - "text": "소방차가 건물 앞에 선다. 대원이 더 물러서라고 손짓한다."
+  - "text": "멀리서 사이렌 소리가 들리기 시작한다. 모여 있던 사람들이 길 쪽을 돌아본다."
     "when": []
-  - "text": "대원에게 2층 노래방에 아직 사람들이 있다고 말한다."
+  - "text": "119에 전화한다. “2층 노래방에 아직 손님들이 있어요.”\n“네, 출동 중인 대원들한테 전달할게요. 건물에서 떨어져 계세요.”"
     "when":
       - "op": "NEQ"
         "path": "player.callRoute"
         "value": "staff"
-      - "op": "NEQ"
-        "path": "player.callRoute"
-        "value": "call"
-  - "text": "대원에게 말한다. “2층 노래방에 아직 손님들이 있어요. 직원은 전화로 알아보는 중이었고요.”\n대원이 고개를 끄덕이고 무전기를 든다."
+  - "text": "119에 전화한다. “2층 노래방에 아직 손님들이 있어요. 직원은 전화로 알아보는 중이었고요.”\n“네, 출동 중인 대원들한테 전달할게요. 건물에서 떨어져 계세요.”"
     "when":
       - "op": "EQ"
         "path": "player.callRoute"
@@ -59,12 +56,12 @@
       - "op": "EQ"
         "path": "player.callRoute"
         "value": "staff"
-  - "text": "지수가 뒷걸음질하다가 2층을 올려다본다.\n“그 노래, 지금 혼자 나오고 있겠다.”"
+  - "text": "지수가 2층을 올려다본다.\n“그 노래, 지금 혼자 나오고 있겠다.”"
     "when":
       - "op": "NEQ"
         "path": "player.lastSong"
         "value": "sang"
-  - "text": "지수가 뒷걸음질하다가 2층을 올려다본다.\n“한 곡 부르는 사이에 이렇게 된 거야?”"
+  - "text": "지수가 2층을 올려다본다.\n“한 곡 부르는 사이에 이렇게 된 거야?”"
     "when":
       - "op": "EQ"
         "path": "player.lastSong"

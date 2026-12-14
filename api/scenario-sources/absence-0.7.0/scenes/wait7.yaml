@@ -63,7 +63,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "지수가 곁에서 경보음 사이로 들려오는 소리에 귀를 기울인다."
+  - "text": "지수가 경보음 사이로 들려오는 소리에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -141,7 +141,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "지수가 곁에서 경보음 사이로 들려오는 소리에 귀를 기울인다."
+  - "text": "지수가 경보음 사이로 들려오는 소리에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "player_jeongtogether_eq_true_549e488bac"

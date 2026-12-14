@@ -55,6 +55,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_f14a5b7974"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -87,6 +89,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d1f2473ddf"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -125,6 +129,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_fe0f9b7a10"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -160,6 +166,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_78b19ce0ce"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -189,6 +197,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_4ad6cacce9"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -224,6 +234,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_ac55002a8f"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -253,6 +265,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_664e66ba26"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -288,6 +302,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_75dfe678d6"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -320,6 +336,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_11fa13c246"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -346,6 +364,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_d78e12887d"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -384,6 +404,8 @@
         "when":
           - "or_and_player_ambientlocationheard_eq_true_not_and_playe_2aa0a2dffb"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -419,6 +441,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_774057fdc7"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -445,6 +469,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_9afa10c3a6"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -480,6 +506,8 @@
         "when":
           - "or_and_player_ambientlocationheard_eq_true_not_and_playe_7f38276754"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -512,6 +540,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_b9da1dd446"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.friendKnows"
@@ -535,6 +565,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_not_and_8d81202011"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -567,6 +599,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_44d3333f60"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -593,6 +627,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_8880a4bf3f"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -625,6 +661,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_71b9ef2d07"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -654,6 +692,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_9d87d6e050"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -677,6 +717,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_e0e49fca0e"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -706,6 +748,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_b6ac1b6615"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -729,6 +773,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_99200732ce"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -758,6 +804,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_80a23d0966"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -784,6 +832,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_287988936e"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -804,6 +854,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_5df737917c"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -833,6 +885,8 @@
         "when":
           - "or_and_not_not_and_not_not_c66ffd1129"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -859,6 +913,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_3fdfbc642f"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -876,6 +932,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_af862ddc88"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -902,6 +960,8 @@
         "when":
           - "or_and_not_not_and_not_not_4596aee89f"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -925,6 +985,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_c7e3058d74"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -939,6 +1001,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_not_and_17e6345a15"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -968,6 +1032,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_0c6de66eaa"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -994,6 +1060,8 @@
         "when":
           - "and_player_ambientlocationheard_eq_true_world_visitor_eq_b831a45954"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1043,6 +1111,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1089,6 +1159,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1140,6 +1212,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1188,6 +1262,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1234,6 +1310,8 @@
               - "player_locationheard_eq_false_89befb0c8f"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1264,6 +1342,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1307,6 +1387,8 @@
               - "player_locationheard_eq_false_89befb0c8f"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.friendKnows"
@@ -1334,6 +1416,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1357,6 +1441,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_97ee3b3c3e"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1377,6 +1463,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_2776197025"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1397,6 +1485,8 @@
         "when":
           - "and_not_player_ambientlocationheard_eq_true_world_visito_a037e665ce"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1427,6 +1517,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.movementSeen"
@@ -1460,6 +1552,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.movementSeen"
@@ -1489,6 +1583,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.movementSeen"
@@ -1519,6 +1615,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.movementSeen"
@@ -1545,6 +1643,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.movementSeen"
@@ -1591,6 +1691,8 @@
               - "player_locationheard_eq_false_89befb0c8f"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.movementSeen"
@@ -1612,6 +1714,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1642,6 +1746,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1668,6 +1774,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1691,6 +1799,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "path": "player.heard"
@@ -1734,6 +1844,8 @@
               - "player_locationheard_eq_false_89befb0c8f"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“그래? 그럼 잠깐 나가 보자.” 지수가 일어난다."
         "effects":
           - "from":
@@ -1752,6 +1864,8 @@
               - "not_and_end_minute_gte_34_player_locationheard_eq_false_4b1b6da7c6"
             "op": "AND"
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "explain_fire"
     "text": "지금까지 알게 된 화재 소식을 설명한다."
     "when":
@@ -1861,12 +1975,16 @@
           - "not_world_alarm_eq_true_198c1c7037"
         "effects": []
         "goto": "early_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수가 소지품을 챙긴다. “그래, 일단 나가자.”\n경보음이 들리기 시작한다."
         "when":
           - "legacy_explain_fire_source"
           - "world_alarm_eq_true_2ebce18142"
         "effects": []
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "leave"
     "text": "그만 부르고 가자고 말한다."
     "when": []
@@ -1888,6 +2006,8 @@
             "type": "SET_FROM"
         "when": []
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "use": "sing_until_0aa7def2cd"
     "id": "stay_until"
     "text": "조금 더 부르고 가자고 말한다."

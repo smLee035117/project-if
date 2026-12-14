@@ -19,10 +19,10 @@
   - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n직원이 사장에게 전화하며 손님들에게 아래층 카페에서 불이 났다는 얘기를 들었다고 설명한다. “시간은 나중에 확인해 드릴게요. 일단 나가세요.”\n\n지수가 내 옆에서 카운터 쪽을 바라본다."
     "when":
       - "and_not_and_player_stafftold_eq_true_65f3c36eb7"
-  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n“아, 죄송합니다. 저도 이런 건 처음이라서요. 사장님한테 확인해 볼게요. 방 번호랑 남은 시간, 연락처 좀 남겨 주실 수 있을까요?”"
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n“아, 죄송합니다. 점검한다고 꺼 둔 경보기인데 갑자기 울려서요. 사장님한테 확인해 볼게요. 방 번호랑 남은 시간, 연락처 좀 남겨 주실 수 있을까요?”"
     "when":
       - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_3725f4303a"
-  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n“아, 죄송합니다. 저도 이런 건 처음이라서요. 사장님한테 확인해 볼게요. 방 번호랑 남은 시간, 연락처 좀 남겨 주실 수 있을까요?”\n\n지수가 내 옆에서 카운터 쪽을 바라본다."
+  - "text": "경보음이 계속 울린다. 일부 손님은 이미 출입구 쪽으로 갔고 몇 명은 카운터 앞에 모여 있다.\n“저희 아직 시간이 남았는데요?”\n“이거 다시 켜 주시는 거예요?”\n\n“아, 죄송합니다. 점검한다고 꺼 둔 경보기인데 갑자기 울려서요. 사장님한테 확인해 볼게요. 방 번호랑 남은 시간, 연락처 좀 남겨 주실 수 있을까요?”\n\n지수가 내 옆에서 카운터 쪽을 바라본다."
     "when":
       - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_7b77c51fdd"
 "actions":
@@ -53,6 +53,8 @@
         "when":
           - "or_and_world_staffconfirmed_eq_true_or_and_world_staffco_19190398a3"
         "goto": "counter_reply"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "사람들 사이로 다가가 직원을 부른다."
         "effects":
           - "path": "player.heard"
@@ -67,11 +69,15 @@
         "when":
           - "and_world_staffconfirmed_eq_true_not_and_4c2ea85834"
         "goto": "counter_reply"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "사람들 사이로 다가가 직원을 부른다."
         "effects": []
         "when":
           - "and_not_world_staffconfirmed_eq_true_not_and_675b5c90f6"
         "goto": "counter_reply"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "refund"
     "text": "우리 방의 남은 이용시간도 알려준다."
     "when":
@@ -96,6 +102,8 @@
             "value": true
         "when": []
         "goto": "counter_refund"
+        "narrateEvents":
+          - "fireArrival"
   - "use": "leave_d17f5f6c9f"
     "id": "leave"
     "text": "지수와 함께 공용홀로 나간다."

@@ -20,7 +20,7 @@
           - "player_separated_eq_true_b6009d417c"
           - "player_yuraoutside_eq_false_f9510938c5"
         "op": "AND"
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n지수가 바로 곁에 서 있다."
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다."
     "when":
       - "conditions":
           - "not_world_southblocked_eq_false_1e30bea54d"
@@ -29,7 +29,7 @@
           - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
           - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
         "op": "AND"
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다."
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다. 건물 밖에서 확성기 소리가 웅웅거리지만 무슨 말인지 알아들을 수 없다."
     "when":
       - "conditions":
           - "not_world_southblocked_eq_false_1e30bea54d"
@@ -38,7 +38,7 @@
           - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
           - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
         "op": "AND"
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n지수가 먼저 내려간 계단이다. “지수야!” 아래에 대고 불러 보지만 경보음에 묻힌다. 대답은 들리지 않는다."
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다. 건물 밖에서 확성기 소리가 웅웅거리지만 무슨 말인지 알아들을 수 없다.\n\n지수가 먼저 내려간 계단이다. “지수야!” 아래에 대고 불러 보지만 경보음에 묻힌다. 대답은 들리지 않는다."
     "when":
       - "conditions":
           - "not_world_southblocked_eq_false_1e30bea54d"
@@ -51,7 +51,7 @@
       - "op": "EQ"
         "path": "player.stairCalled"
         "value": false
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n지수가 내려간 쪽은 여전히 보이지 않는다."
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다. 건물 밖에서 확성기 소리가 웅웅거리지만 무슨 말인지 알아들을 수 없다.\n\n지수가 내려간 쪽은 여전히 보이지 않는다."
     "when":
       - "conditions":
           - "not_world_southblocked_eq_false_1e30bea54d"
@@ -64,7 +64,7 @@
       - "op": "EQ"
         "path": "player.stairCalled"
         "value": true
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n지수가 바로 곁에 서 있다."
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다. 건물 밖에서 확성기 소리가 웅웅거리지만 무슨 말인지 알아들을 수 없다."
     "when":
       - "conditions":
           - "not_world_southblocked_eq_false_1e30bea54d"
@@ -73,7 +73,7 @@
           - "not_and_player_separated_eq_false_world_southblocked_eq__185b8fbb77"
           - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
         "op": "AND"
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다.\n\n지수가 바로 곁에 서 있다.\n\n지수가 아래쪽을 바라보다 말한다. “연기 때문에 안 보여.”"
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단 아래쪽에서 짙은 연기가 올라온다. 아래층이 보이지 않는다. 건물 밖에서 확성기 소리가 웅웅거리지만 무슨 말인지 알아들을 수 없다.\n\n지수가 아래쪽을 바라보다 말한다. “연기 때문에 안 보여.”"
     "when":
       - "conditions":
           - "not_world_southblocked_eq_false_1e30bea54d"
@@ -100,7 +100,7 @@
           - "player_separated_eq_true_b6009d417c"
           - "player_yuraoutside_eq_false_f9510938c5"
         "op": "AND"
-  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단이 아래층으로 이어진다.\n\n지수가 바로 곁에 서 있다."
+  - "text": "남쪽 계단문 앞에서 문을 조금 열어 계단 쪽을 살핀다.\n\n계단이 아래층으로 이어진다."
     "when":
       - "conditions":
           - "world_southblocked_eq_false_34ee8dfdde"
@@ -1962,6 +1962,8 @@
             "path": "player.separated"
             "value": false
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "내려가려는 순간 아래쪽에서 연기가 보인다. 지수가 먼저 내려간 계단이다. “지수야!” 불러 보지만 대답이 없다. 2층으로 되돌아와 방화문을 닫는다."
         "effects":
           - "path": "player.southObserved"
@@ -1991,6 +1993,8 @@
             "path": "player.separated"
             "value": true
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "north"
     "text": "북쪽 계단문을 확인한다."
     "when":
@@ -2021,6 +2025,8 @@
                 "value": true
         "when": []
         "goto": "north"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "back"
     "text": "연기를 피해 공용홀로 되돌아간다."
     "when":
@@ -2058,6 +2064,8 @@
                 "value": true
         "when": []
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "risk"
     "text": "금방 내려갈 수 있다고 생각하며 계단으로 들어선다."
     "when":

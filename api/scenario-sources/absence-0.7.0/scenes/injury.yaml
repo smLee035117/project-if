@@ -94,6 +94,8 @@
             "path": "player.exposed"
             "value": false
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수가 내 팔을 부축한다. 둘 다 기침을 하며 노래방 쪽으로 간다."
         "effects":
           - "from":
@@ -122,6 +124,8 @@
             "path": "player.exposed"
             "value": true
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "벽을 짚고 노래방 쪽으로 간다. 기침이 자꾸 난다."
         "effects":
           - "from":
@@ -150,6 +154,8 @@
             "path": "player.exposed"
             "value": true
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "한 번 더 주위를 둘러본다. 지수는 보이지 않는다."
         "effects":
           - "from":
@@ -178,6 +184,8 @@
             "path": "player.exposed"
             "value": false
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "call_full"
     "text": "119에 현재 위치와 인원, 증상을 알린다."
     "when":

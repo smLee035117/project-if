@@ -40,6 +40,8 @@
         "when":
           - "or_and_or_or_and_or_not_2b8279249b"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "노래방 출입문을 지나 9번 방으로 돌아간다. 지수가 꺼진 반주기 앞에서 일어나 나를 따라 나온다."
         "effects":
           - "path": "player.heard"
@@ -60,6 +62,8 @@
         "when":
           - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "노래방 출입문을 지나 9번 방으로 돌아간다. 지수가 꺼진 반주기 앞에서 일어나 나를 따라 나온다."
         "effects":
           - "from":
@@ -71,6 +75,8 @@
         "when":
           - "and_not_or_not_and_067ca7d37e"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "call"
     "text": "지수에게 전화해 객실에서 만나자고 말하고 돌아간다."
     "when": []
@@ -109,6 +115,8 @@
         "when":
           - "or_and_or_or_and_or_not_2b8279249b"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수가 전화를 받는다. “너 어디야? 기계가 꺼졌어.” 9번 방 앞에서 만나 함께 카운터 쪽으로 나온다."
         "effects":
           - "path": "player.heard"
@@ -129,6 +137,8 @@
         "when":
           - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수가 전화를 받는다. “너 어디야? 기계가 꺼졌어.” 9번 방 앞에서 만나 함께 카운터 쪽으로 나온다."
         "effects":
           - "from":
@@ -140,3 +150,5 @@
         "when":
           - "and_not_or_not_and_067ca7d37e"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"

@@ -31,6 +31,8 @@
             "type": "SET_FROM"
         "when": []
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "use": "leave_d17f5f6c9f"
     "id": "stop"
     "text": "지금은 됐다며 나간다."

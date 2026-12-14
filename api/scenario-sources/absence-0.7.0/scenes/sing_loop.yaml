@@ -114,6 +114,8 @@
         "when":
           - "or_and_world_movement_eq_true_world_alarm_eq_true_and_wo_7926ac4611"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -140,6 +142,8 @@
         "when":
           - "and_world_movement_eq_true_world_alarm_eq_true_2bb3f27184"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -157,6 +161,8 @@
         "when":
           - "and_world_movement_eq_true_world_alarm_eq_true_39a0ce3c91"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -183,6 +189,8 @@
         "when":
           - "or_and_not_world_alarm_eq_true_and_not_world_alarm_eq_tr_7e78c90da8"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -206,6 +214,8 @@
         "when":
           - "and_not_world_movement_eq_true_world_alarm_eq_true_31398849ab"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다.\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -220,6 +230,8 @@
         "when":
           - "and_not_world_movement_eq_true_world_alarm_eq_true_f04083ba6a"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "마이크를 내려놓는다. 지수가 “벌써 가게?”라고 묻는다. 나는 소지품을 챙긴다."
         "effects":
           - "path": "player.movementSeen"

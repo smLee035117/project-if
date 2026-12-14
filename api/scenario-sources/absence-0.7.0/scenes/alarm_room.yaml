@@ -103,6 +103,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아까 밖에서 불이 났다는 이야기를 들었어. 무슨 일인지 확인해 보자.” 지수가 일어나 함께 나온다."
         "effects":
           - "path": "player.friendLocation"
@@ -137,6 +139,8 @@
               - "not_player_firesource_eq_none_0063e1c40b"
             "op": "AND"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아까 밖에서 불이 났다는 이야기를 들었어. 무슨 일인지 확인해 보자.” 지수가 일어나 함께 나온다."
         "effects":
           - "path": "player.friendLocation"
@@ -161,6 +165,8 @@
               - "not_and_or_or_ef93b9b362"
             "op": "AND"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아까 1층 카페에 불이 났다는 말을 들었어.” 지수가 일어나 함께 나온다."
         "effects":
           - "path": "player.friendLocation"
@@ -205,6 +211,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아까 1층 카페에 불이 났다는 말을 들었어.” 지수가 일어나 함께 나온다."
         "effects":
           - "path": "player.friendLocation"
@@ -239,6 +247,8 @@
               - "not_player_firesource_eq_none_0063e1c40b"
             "op": "AND"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아까 1층 카페에 불이 났다는 말을 들었어.” 지수가 일어나 함께 나온다."
         "effects":
           - "path": "player.friendLocation"
@@ -263,6 +273,8 @@
               - "not_and_or_or_ef93b9b362"
             "op": "AND"
         "goto": "alarm_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "use": "counter_0a3a6780e4"
     "id": "counter"
   - "id": "wait"
@@ -274,7 +286,7 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "“오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
+      - "text": "“점검 중이라고 붙어 있던데. 오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -326,7 +338,7 @@
             "path": "player.friendKnows"
             "value": true
         "goto": "staff_knock"
-      - "text": "“오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
+      - "text": "“점검 중이라고 붙어 있던데. 오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
         "effects":
           - "path": "player.heard"
             "type": "SET"
@@ -372,7 +384,7 @@
             "path": "player.friendKnows"
             "value": true
         "goto": "staff_knock"
-      - "text": "“오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
+      - "text": "“점검 중이라고 붙어 있던데. 오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -421,3 +433,5 @@
             "type": "SET_FROM"
         "when": []
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"

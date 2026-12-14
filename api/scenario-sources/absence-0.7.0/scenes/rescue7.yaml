@@ -8,7 +8,7 @@
     "when":
       - "and_not_player_separated_eq_false_player_separated_eq_tr_35b0618927"
       - "player_yuraoutside_eq_true_f23b053209"
-  - "text": "지수가 내 옆에서 문 쪽을 바라본다."
+  - "text": "지수가 벌떡 일어난다. “여기요!”"
     "when":
       - "and_player_separated_eq_false_not_and_b313758d1f"
 "actions":

@@ -57,12 +57,12 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "player_southobserved_eq_true_e222921177"
@@ -87,7 +87,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다. "
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "player_southobserved_eq_true_e222921177"
@@ -114,12 +114,12 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -144,7 +144,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -232,7 +232,7 @@
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
       - "player_southobserved_eq_true_e222921177"
@@ -257,7 +257,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
       - "player_southobserved_eq_true_e222921177"
@@ -289,7 +289,7 @@
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -314,7 +314,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_abcf70cec8"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -402,7 +402,7 @@
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
       - "player_southobserved_eq_true_e222921177"
@@ -427,7 +427,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
       - "player_southobserved_eq_true_e222921177"
@@ -459,7 +459,7 @@
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -484,7 +484,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_d74f55faad"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -567,12 +567,12 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "player_southobserved_eq_true_e222921177"
@@ -597,7 +597,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "player_southobserved_eq_true_e222921177"
@@ -624,12 +624,12 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -654,7 +654,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -742,7 +742,7 @@
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
       - "player_southobserved_eq_true_e222921177"
@@ -767,7 +767,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
       - "player_southobserved_eq_true_e222921177"
@@ -799,7 +799,7 @@
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -824,7 +824,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_dd2bee8dfb"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -912,7 +912,7 @@
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
       - "player_southobserved_eq_true_e222921177"
@@ -937,7 +937,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
       - "player_southobserved_eq_true_e222921177"
@@ -969,7 +969,7 @@
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -994,7 +994,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_92b9533c31"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1077,12 +1077,12 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "player_southobserved_eq_true_e222921177"
@@ -1107,7 +1107,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "player_southobserved_eq_true_e222921177"
@@ -1134,12 +1134,12 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1164,7 +1164,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1252,7 +1252,7 @@
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
       - "player_southobserved_eq_true_e222921177"
@@ -1277,7 +1277,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
       - "player_southobserved_eq_true_e222921177"
@@ -1309,7 +1309,7 @@
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1334,7 +1334,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_dcafdff737"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1422,7 +1422,7 @@
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
       - "player_southobserved_eq_true_e222921177"
@@ -1447,7 +1447,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
       - "player_southobserved_eq_true_e222921177"
@@ -1479,7 +1479,7 @@
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1504,7 +1504,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_a0168775d4"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1587,12 +1587,12 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "player_southobserved_eq_true_e222921177"
@@ -1617,7 +1617,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "player_southobserved_eq_true_e222921177"
@@ -1644,12 +1644,12 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 닫힌 계단문 쪽을 돌아본다. “다른 데로 나갈 수 있을까?”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1674,7 +1674,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1762,7 +1762,7 @@
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
       - "player_southobserved_eq_true_e222921177"
@@ -1787,7 +1787,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
       - "player_southobserved_eq_true_e222921177"
@@ -1819,7 +1819,7 @@
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1844,7 +1844,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_9552e0522a"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1932,7 +1932,7 @@
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
       - "player_southobserved_eq_true_e222921177"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
       - "player_southobserved_eq_true_e222921177"
@@ -1957,7 +1957,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
       - "player_southobserved_eq_true_e222921177"
@@ -1989,7 +1989,7 @@
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "and_player_previousscene_eq_south_player_southobserved_e_d59bda5fba"
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n노래방 문 안쪽에 아직 나오지 않은 손님이 보인다. 7번 방 문을 잡은 채 복도를 두리번거린다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -2014,7 +2014,7 @@
           - "op": "EQ"
             "path": "player.jeongSeen"
             "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다.\n\n지수가 곁에 있다."
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n북쪽 문이 열리지 않았던 것이 떠오른다."
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_3f5a77426d"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -2069,6 +2069,8 @@
             "value": "북쪽 계단문이 열리지 않는다."
         "when": []
         "goto": "exit_info"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "ask_known"
     "text": "주변 이용객에게 다른 출구가 있는지 묻는다."
     "when":
@@ -2089,6 +2091,8 @@
             "value": "북쪽 계단문이 열리지 않는다."
         "when": []
         "goto": "exit_info"
+        "narrateEvents":
+          - "fireArrival"
   - "use": "room_47875af6f0"
     "id": "room"
   - "id": "split"
@@ -2117,6 +2121,8 @@
             "value": true
         "when": []
         "goto": "split_check"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "observe7"
     "text": "노래방 복도 쪽으로 돌아가 상황을 확인한다."
     "when":

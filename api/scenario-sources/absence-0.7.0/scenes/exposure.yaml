@@ -95,11 +95,15 @@
         "when":
           - "player_separated_eq_true_b6009d417c"
         "goto": "injury"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수와 왔던 길을 되돌아 계단을 올라간다. 2층으로 올라와 방화문을 닫고 공용홀로 돌아온다. 지수도 기침을 한다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"
         "goto": "injury"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "retreat_room"
     "text": "방금 나온 객실로 되돌아가 문을 닫는다."
     "when":
@@ -160,3 +164,5 @@
         "effects": []
         "when": []
         "goto": "injury"
+        "narrateEvents":
+          - "fireArrival"

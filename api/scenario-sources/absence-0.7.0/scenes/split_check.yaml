@@ -41,6 +41,8 @@
             "value": true
         "when": []
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "warn"
     "text": "손님에게 대피하라고 말하고 뒤따른다."
     "when": []
@@ -86,6 +88,8 @@
             "path": "player.locationHeard"
             "value": true
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“경보가 울려요. 나가셔야 할 것 같아요.” 손님이 방 안을 돌아본다. “짐만 챙겨서 나갈게요.”"
         "effects":
           - "path": "player.separated"
@@ -126,6 +130,8 @@
             "path": "player.locationHeard"
             "value": false
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "help"
     "text": "손님이 짐을 챙겨 나올 때까지 기다린다."
     "when": []
@@ -162,3 +168,5 @@
             "value": true
         "when": []
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"

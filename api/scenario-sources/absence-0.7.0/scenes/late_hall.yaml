@@ -46,7 +46,7 @@
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__200a0939cd"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__200a0939cd"
       - "player_exposed_eq_true_1d420d28b1"
@@ -56,7 +56,7 @@
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__200a0939cd"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__200a0939cd"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -225,7 +225,7 @@
       - "op": "EQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__8aa001201f"
       - "player_exposed_eq_true_1d420d28b1"
@@ -233,7 +233,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__8aa001201f"
       - "player_exposed_eq_true_1d420d28b1"
@@ -257,7 +257,7 @@
       - "op": "EQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__8aa001201f"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -265,7 +265,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_not_player_separated_eq__8aa001201f"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -337,82 +337,82 @@
       - "op": "EQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d365ceacf1"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d365ceacf1"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d365ceacf1"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d365ceacf1"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d73179b367"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d73179b367"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d73179b367"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_d73179b367"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_930e31d533"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_930e31d533"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_930e31d533"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_930e31d533"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_2c6ca5042c"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_2c6ca5042c"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n직원이 카운터 앞에 남아 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_2c6ca5042c"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n직원이 카운터 앞에 남아 있다."
     "when":
       - "and_not_world_hallsmoke_eq_true_player_separated_eq_fals_2c6ca5042c"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -462,7 +462,7 @@
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_05cb31c231"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_05cb31c231"
       - "player_exposed_eq_true_1d420d28b1"
@@ -472,7 +472,7 @@
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_05cb31c231"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_05cb31c231"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -641,7 +641,7 @@
       - "op": "EQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_aff74734de"
       - "player_exposed_eq_true_1d420d28b1"
@@ -649,7 +649,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_aff74734de"
       - "player_exposed_eq_true_1d420d28b1"
@@ -673,7 +673,7 @@
       - "op": "EQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수에게서는 아직 연락이 없다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_aff74734de"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -681,7 +681,7 @@
       - "op": "NEQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_world_hallsmoke_eq_true_not_player_separated_eq_fals_aff74734de"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -753,82 +753,82 @@
       - "op": "EQ"
         "path": "player.previousScene"
         "value": "late_hall"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_64ed9d99ff"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_64ed9d99ff"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_64ed9d99ff"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_64ed9d99ff"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_831981dbc6"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_831981dbc6"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_831981dbc6"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_831981dbc6"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_b28c9c1759"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_b28c9c1759"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_b28c9c1759"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n카운터에는 직원이 보이지 않는다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n카운터에는 직원이 보이지 않는다. 안쪽 방에서 문 닫히는 소리가 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_b28c9c1759"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_54b181f1dc"
       - "player_exposed_eq_true_1d420d28b1"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n직원이 카운터 앞에 남아 있다.\n\n연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_54b181f1dc"
       - "player_exposed_eq_true_1d420d28b1"
       - "not_player_previousscene_eq_late_hall_898efdeeb9"
-  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다."
+  - "text": "카운터 부근에 서 있다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n직원이 카운터 앞에 남아 있다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_54b181f1dc"
       - "not_player_exposed_eq_true_d74bf96de2"
       - "player_previousscene_eq_late_hall_96d972839c"
-  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n지수가 곁에 서 있다.\n\n직원이 카운터 앞에 남아 있다."
+  - "text": "노래방 출입문을 지나 카운터 부근에 선다. 안쪽으로 객실들이 이어져 있다.\n\n노래방 입구 쪽에도 옅은 연기가 보인다.\n\n직원이 카운터 앞에 남아 있다."
     "when":
       - "and_world_hallsmoke_eq_true_player_separated_eq_false_54b181f1dc"
       - "not_player_exposed_eq_true_d74bf96de2"
@@ -873,11 +873,15 @@
         "when":
           - "world_staffevacuated_eq_false_a85a9bca67"
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다."
         "effects": []
         "when":
           - "world_staffevacuated_eq_true_7ded2d2b35"
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "own"
     "text": "이용하던 9번 방으로 돌아가 문을 닫는다."
     "when": []
@@ -1238,3 +1242,5 @@
             "type": "SET_FROM"
         "when": []
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"

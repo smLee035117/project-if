@@ -6,7 +6,7 @@
       "value": true
   "eventId": "ignited"
   "when": []
-- "atMinute": 27
+- "atMinute": 30
   "description": "외부에서 선행 119 신고"
   "effects":
     - "path": "world.initialReport"
@@ -46,7 +46,7 @@
       "value": true
   "eventId": "movement"
   "when": []
-- "atMinute": 34
+- "atMinute": 38
   "description": "소방대 현장 도착"
   "effects":
     - "path": "world.fireArrival"
@@ -54,8 +54,31 @@
       "value": true
   "eventId": "fireArrival"
   "when": []
+  "narration":
+    "text": "경보음 사이로 사이렌 소리가 가까워지더니 건물 앞에서 멎는다."
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "path": "player.location"
+            "op": "EQ"
+            "value": "2층 · 공용홀"
+          - "path": "player.location"
+            "op": "EQ"
+            "value": "2층 · 공용홀 엘리베이터 앞"
+          - "path": "player.location"
+            "op": "EQ"
+            "value": "2층 · 북쪽 계단문"
+          - "path": "player.location"
+            "op": "EQ"
+            "value": "2층 · 남쪽 계단 입구"
+          - "path": "player.location"
+            "op": "EQ"
+            "value": "2층 · 카운터"
+          - "path": "player.location"
+            "op": "EQ"
+            "value": "2층 · 노래방 카운터 부근"
 - "atMinute": 37
-  "description": "화재경보 및 영상음향 차단 동시 발생"
+  "description": "관리실에서 꺼 두었던 경보기를 다시 켜면서 화재경보 및 영상음향 차단 동시 발생"
   "effects":
     - "path": "world.alarm"
       "type": "SET"
@@ -109,7 +132,7 @@
   "eventId": "rescueSearch"
   "when": []
 - "atMinute": 42
-  "description": "직원도 카운터에서 대피한다 (잠정)"
+  "description": "계단이 막혀 직원이 남은 손님들과 안쪽 객실로 피한다"
   "effects":
     - "path": "world.staffEvacuated"
       "type": "SET"

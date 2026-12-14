@@ -179,6 +179,8 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n화장실로 향한다."
         "effects":
           - "path": "player.bathDone"
@@ -187,6 +189,8 @@
         "when":
           - "or_and_not_player_northknown_eq_true_and_not_player_nort_dbdeb88a3a"
         "goto": "bath"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "path": "player.movementSeen"
@@ -657,11 +661,15 @@
         "when":
           - "and_not_world_alarm_eq_true_player_northknown_eq_true_1660c3e98f"
         "goto": "errand_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_northknown_eq_tru_f90834aa6c"
         "goto": "bath_approach"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "both"
     "text": "화장실에 다녀온 뒤 음료를 구매한다."
     "when": []
@@ -679,6 +687,8 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n화장실로 향한다."
         "effects":
           - "path": "player.bathDone"
@@ -687,6 +697,8 @@
         "when":
           - "or_and_not_player_northknown_eq_true_and_not_player_nort_dbdeb88a3a"
         "goto": "bath"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n화장실로 향한다."
         "effects": []
         "when":
@@ -710,6 +722,8 @@
                 "op": "AND"
             "op": "OR"
         "goto": "bath"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "path": "player.movementSeen"
@@ -1210,11 +1224,15 @@
         "when":
           - "and_not_world_alarm_eq_true_player_northknown_eq_true_1660c3e98f"
         "goto": "errand_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_northknown_eq_tru_f90834aa6c"
         "goto": "bath_approach"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "stay_until"
     "text": "지수와 계속 노래를 부른다."
     "when":

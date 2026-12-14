@@ -91,6 +91,8 @@
           - "and_world_movement_eq_true_world_alarm_eq_true_cfefa9aa44"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -106,6 +108,8 @@
           - "and_world_movement_eq_true_world_alarm_eq_true_cfefa9aa44"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -121,6 +125,8 @@
           - "and_not_world_movement_eq_true_world_alarm_eq_true_c7eb652cae"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -133,6 +139,8 @@
           - "and_not_world_movement_eq_true_world_alarm_eq_true_c7eb652cae"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”"
         "effects":
           - "path": "player.movementSeen"
@@ -157,6 +165,8 @@
           - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”"
         "effects":
           - "path": "player.movementSeen"
@@ -178,6 +188,8 @@
           - "and_world_movement_eq_true_not_world_alarm_eq_true_f34464ee64"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”"
         "effects":
           - "from":
@@ -199,6 +211,8 @@
           - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“1층 카페에 불 났대요. 먼저 나간 친구가 길 건너에서 보고 전화했어요.”"
         "effects":
           - "from":
@@ -217,6 +231,8 @@
           - "and_not_world_movement_eq_true_not_world_alarm_eq_true_cd58b019e6"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "ask"
     "text": "주변 이용객에게 무슨 일인지 물어본다."
     "when":
@@ -247,6 +263,8 @@
           - "and_world_visitor_eq_false_world_movement_eq_true_fb5160373f"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.movementSeen"
@@ -259,6 +277,8 @@
           - "and_world_visitor_eq_false_world_movement_eq_true_fb5160373f"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -271,6 +291,8 @@
           - "and_world_visitor_eq_false_not_world_movement_eq_true_0d4bf3d1e0"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
@@ -280,6 +302,8 @@
           - "and_world_visitor_eq_false_not_world_movement_eq_true_0d4bf3d1e0"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "path": "player.movementSeen"
@@ -316,6 +340,8 @@
           - "and_world_visitor_eq_false_world_movement_eq_true_c864e57a16"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "path": "player.movementSeen"
@@ -349,6 +375,8 @@
           - "and_world_visitor_eq_false_world_movement_eq_true_c864e57a16"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "path": "player.movementSeen"
@@ -370,6 +398,8 @@
           - "and_world_visitor_eq_false_world_movement_eq_true_c3bc13ce4d"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "path": "player.movementSeen"
@@ -388,6 +418,8 @@
           - "and_world_visitor_eq_false_world_movement_eq_true_c3bc13ce4d"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "path": "player.heard"
@@ -421,6 +453,8 @@
           - "and_world_visitor_eq_false_not_world_movement_eq_true_9953342d50"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "path": "player.heard"
@@ -451,6 +485,8 @@
           - "and_world_visitor_eq_false_not_world_movement_eq_true_9953342d50"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "from":
@@ -469,6 +505,8 @@
           - "and_world_visitor_eq_false_not_world_movement_eq_true_9f41905a34"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“저도 무슨 일인지 잘 모르겠어요.”"
         "effects":
           - "from":
@@ -484,6 +522,8 @@
           - "and_world_visitor_eq_false_not_world_movement_eq_true_9f41905a34"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -511,6 +551,8 @@
           - "and_world_visitor_eq_true_world_movement_eq_true_5f4acb8318"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -535,6 +577,8 @@
           - "and_world_visitor_eq_true_world_movement_eq_true_5f4acb8318"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -559,6 +603,8 @@
           - "and_world_visitor_eq_true_not_world_movement_eq_true_1969534c5c"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.heard"
@@ -580,6 +626,8 @@
           - "and_world_visitor_eq_true_not_world_movement_eq_true_1969534c5c"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”"
         "effects":
           - "path": "player.heard"
@@ -613,6 +661,8 @@
           - "and_world_visitor_eq_true_world_movement_eq_true_bd47a7cf46"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”"
         "effects":
           - "path": "player.heard"
@@ -643,6 +693,8 @@
           - "and_world_visitor_eq_true_world_movement_eq_true_bd47a7cf46"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”"
         "effects":
           - "path": "player.heard"
@@ -673,6 +725,8 @@
           - "and_world_visitor_eq_true_not_world_movement_eq_true_37520c2177"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "“아래층 카페에 불이 났다고 하던데요.”"
         "effects":
           - "path": "player.heard"
@@ -700,6 +754,8 @@
           - "and_world_visitor_eq_true_not_world_movement_eq_true_37520c2177"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "back"
     "text": "객실로 돌아가 지수와 이야기한다."
     "when": []
@@ -787,6 +843,8 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "경보음이 들리기 시작한다."
         "effects":
           - "from":
@@ -805,6 +863,8 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "path": "player.soloWaiting"
@@ -823,6 +883,8 @@
           - "world_alarm_eq_false_b466a894a5"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "path": "player.soloWaiting"
@@ -838,6 +900,8 @@
           - "world_alarm_eq_false_b466a894a5"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "wait_until_from_31_5"
     "text": "공용홀에서 조금 더 상황을 지켜본다."
     "when":
@@ -874,6 +938,8 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "경보음이 들리기 시작한다."
         "effects":
           - "from":
@@ -895,6 +961,8 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "path": "player.soloWaiting"
@@ -916,6 +984,8 @@
           - "world_alarm_eq_false_b466a894a5"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "path": "player.soloWaiting"
@@ -934,6 +1004,8 @@
           - "world_alarm_eq_false_b466a894a5"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "wait_until_from_32"
     "text": "공용홀에서 조금 더 상황을 지켜본다."
     "when":
@@ -970,6 +1042,8 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "경보음이 들리기 시작한다."
         "effects":
           - "from":
@@ -991,6 +1065,8 @@
           - "world_alarm_eq_true_a5170fbe86"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_alarm"
+        "narrateEvents":
+          - "fireArrival"
       - "effects":
           - "path": "player.soloWaiting"
             "type": "SET"
@@ -1027,6 +1103,8 @@
           - "player_locationheard_eq_false_89befb0c8f"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "effects":
           - "path": "player.soloWaiting"
             "type": "SET"
@@ -1060,6 +1138,8 @@
           - "player_locationheard_eq_false_89befb0c8f"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "건물 밖에서 사이렌 소리가 들린다."
         "effects":
           - "path": "player.soloWaiting"
@@ -1082,6 +1162,8 @@
           - "player_locationheard_eq_true_b500ef109f"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "건물 밖에서 사이렌 소리가 들린다."
         "effects":
           - "path": "player.soloWaiting"
@@ -1101,6 +1183,8 @@
           - "player_locationheard_eq_true_b500ef109f"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "wait_until_from_34"
     "text": "공용홀에서 조금 더 상황을 지켜본다."
     "when":
@@ -1137,6 +1221,7 @@
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "narrateEvents":
           - "alarm"
+          - "fireArrival"
         "goto": "solo_alarm"
       - "effects":
           - "from":
@@ -1159,6 +1244,7 @@
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "narrateEvents":
           - "alarm"
+          - "fireArrival"
         "goto": "solo_alarm"
       - "effects":
           - "path": "player.soloWaiting"
@@ -1196,6 +1282,8 @@
           - "player_locationheard_eq_false_89befb0c8f"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "effects":
           - "path": "player.soloWaiting"
             "type": "SET"
@@ -1229,6 +1317,8 @@
           - "player_locationheard_eq_false_89befb0c8f"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "path": "player.soloWaiting"
@@ -1251,6 +1341,8 @@
           - "player_locationheard_eq_true_b500ef109f"
           - "and_start_world_visitor_eq_true_start_minute_lt_34_f8dcb27c18"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "path": "player.soloWaiting"
@@ -1270,3 +1362,5 @@
           - "player_locationheard_eq_true_b500ef109f"
           - "not_and_start_world_visitor_eq_true_start_minute_lt_34_0422bc3184"
         "goto": "solo_hall"
+        "narrateEvents":
+          - "fireArrival"

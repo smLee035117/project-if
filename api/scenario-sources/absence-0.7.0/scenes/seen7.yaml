@@ -53,6 +53,8 @@
             "value": true
         "when": []
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "staff"
     "text": "직원에게 7번 방에도 사람이 있었다고 알린다."
     "when":
@@ -80,6 +82,8 @@
           - "world_staffevacuated_eq_false_a85a9bca67"
           - "player_southobserved_eq_false_04fbc32f0f"
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "직원에게 내가 본 방 번호를 전달한다. 남쪽 계단 쪽으로 향한다."
         "effects":
           - "path": "player.southDoorClosed"
@@ -96,6 +100,8 @@
           - "world_staffevacuated_eq_false_a85a9bca67"
           - "player_southobserved_eq_false_04fbc32f0f"
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "직원에게 내가 본 방 번호를 전달한다. 공용홀로 나온다."
         "effects":
           - "from":
@@ -114,6 +120,8 @@
           - "world_staffevacuated_eq_false_a85a9bca67"
           - "player_southobserved_eq_true_e222921177"
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다. 남쪽 계단 쪽으로 향한다."
         "effects":
           - "path": "player.southDoorClosed"
@@ -133,6 +141,8 @@
           - "world_staffevacuated_eq_true_7ded2d2b35"
           - "player_southobserved_eq_false_04fbc32f0f"
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다. 남쪽 계단 쪽으로 향한다."
         "effects":
           - "path": "player.southDoorClosed"
@@ -149,6 +159,8 @@
           - "world_staffevacuated_eq_true_7ded2d2b35"
           - "player_southobserved_eq_false_04fbc32f0f"
         "goto": "south"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "카운터 쪽으로 다가가 보지만 직원이 이미 자리를 떠났다. 공용홀로 나온다."
         "effects":
           - "from":
@@ -167,6 +179,8 @@
           - "world_staffevacuated_eq_true_7ded2d2b35"
           - "player_southobserved_eq_true_e222921177"
         "goto": "escape_hall"
+        "narrateEvents":
+          - "fireArrival"
   - "id": "shelter"
     "text": "손님에게 객실 쪽으로 돌아가자고 말한다."
     "when":
@@ -195,3 +209,5 @@
             "type": "SET_FROM"
         "when": []
         "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
