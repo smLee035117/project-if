@@ -1802,7 +1802,7 @@
   - "use": "north_66ad7b466f"
     "id": "north"
   - "id": "retreat"
-    "text": "노래방 안쪽으로 물러난다."
+    "text": "노래방으로 돌아간다."
     "when":
       - "op": "EQ"
         "path": "player.obs_southBlocked"

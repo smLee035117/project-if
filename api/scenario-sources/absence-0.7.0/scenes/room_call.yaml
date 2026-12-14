@@ -9,7 +9,7 @@
   - "text": "“왜 이제 와. 이거부터 부르자.”"
     "when":
       - { "op": "EQ", "path": "player.extraPaid", "value": false }
-  - "text": "화면에 둘이 부르자던 노래 제목이 떠 있다."
+  - "text": "화면에 같이 부르자던 노래 제목이 떠 있다."
     "when": []
 "actions":
   - "id": "tell_now"

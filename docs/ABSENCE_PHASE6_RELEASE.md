@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `0.6.0-candidate.8.1` | `data/absence_01.json` | `3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add` |
 | `0.6.0` | `data/versions/absence_01/0.6.0.json` | `2bc0a772667ca59ac28bd0296f4c8f5a4aa48b5855a500bb6175e19536db60f8` |
-| `0.7.0` | `data/versions/absence_01/0.7.0.json` | `35cfd891c23e01f748ddb3e0e3a24e91ec5e68ba4b40ea8100dcc77e89da465e` |
+| `0.7.0` | `data/versions/absence_01/0.7.0.json` | `59f20c65a6ea2e43297c8182de6579bf5fd501bf718c8c843b900ee5bad1a950` |
 
 `0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. `0.7.0` 파일은 `api/scenario-sources/absence-0.7.0/`에서 생성한 `api/scenario-examples/absence-0.7.0.json`과 같다. `scenario:check-absence`는 현재 버전인 `0.7.0`을 검사한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
 

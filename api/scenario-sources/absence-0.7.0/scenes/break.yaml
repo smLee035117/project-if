@@ -1,5 +1,5 @@
 "id": "break"
-"description": "한동안 번갈아 노래를 부르다 보니 기본 이용시간이 얼마 남지 않았다. 지수가 다음 곡을 고르고, 듀엣곡 하나도 예약해 둔다."
+"description": "한동안 번갈아 노래를 부르다 보니 기본 이용시간이 얼마 남지 않았다. 지수가 다음 곡을 고르고, 올 때마다 같이 부르는 노래도 예약해 둔다."
 "location": "2층 · 9번 방"
 "actions":
   - "id": "drink"
@@ -78,7 +78,7 @@
         "type": "SET"
         "value": "bath"
     "outcomes":
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”\n경보음이 들리기 시작한다."
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -86,7 +86,7 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "solo_alarm"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”\n화장실로 향한다."
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n화장실로 향한다."
         "effects":
           - "path": "player.bathDone"
             "type": "SET"
@@ -94,7 +94,7 @@
         "when":
           - "or_and_not_player_northknown_eq_true_and_not_player_nort_dbdeb88a3a"
         "goto": "bath"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -178,7 +178,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "normal_exit"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -259,7 +259,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "normal_exit"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "conditions":
@@ -305,7 +305,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "sing_loop"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "conditions":
@@ -332,7 +332,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "room_return"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -343,7 +343,7 @@
         "when":
           - "and_not_world_alarm_eq_true_player_northknown_eq_true_1660c3e98f"
         "goto": "errand_hall"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_northknown_eq_tru_f90834aa6c"
@@ -357,7 +357,7 @@
         "type": "SET"
         "value": "both"
     "outcomes":
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”\n경보음이 들리기 시작한다."
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n경보음이 들리기 시작한다."
         "effects":
           - "path": "player.knowsAlarm"
             "type": "SET"
@@ -365,7 +365,7 @@
         "when":
           - "world_alarm_eq_true_a5170fbe86"
         "goto": "solo_alarm"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”\n화장실로 향한다."
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n화장실로 향한다."
         "effects":
           - "path": "player.bathDone"
             "type": "SET"
@@ -373,7 +373,7 @@
         "when":
           - "or_and_not_player_northknown_eq_true_and_not_player_nort_dbdeb88a3a"
         "goto": "bath"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”\n화장실로 향한다."
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”\n화장실로 향한다."
         "effects": []
         "when":
           - "conditions":
@@ -396,7 +396,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "bath"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "path": "player.movementSeen"
             "type": "SET"
@@ -486,7 +486,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "normal_exit"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -573,7 +573,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "normal_exit"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "conditions":
@@ -623,7 +623,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "sing_loop"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "conditions":
@@ -652,7 +652,7 @@
                 "op": "AND"
             "op": "OR"
         "goto": "room_return"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects":
           - "from":
               "at": "ACTION_END"
@@ -663,7 +663,7 @@
         "when":
           - "and_not_world_alarm_eq_true_player_northknown_eq_true_1660c3e98f"
         "goto": "errand_hall"
-      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 예약해 둔 거 둘이 부르는 거야.”"
+      - "text": "지수에게 먼저 노래하라고 하고 나온다.\n“빨리 와. 그건 같이 불러야지.”"
         "effects": []
         "when":
           - "and_not_world_alarm_eq_true_not_player_northknown_eq_tru_f90834aa6c"
