@@ -3,9 +3,6 @@
 "fragments":
   - "text": "남쪽 계단을 내려간다."
     "when": []
-  - "text": "유라가 한 칸 앞서 내려가며 끊긴 소절을 흥얼거린다."
-    "when":
-      - { "op": "EQ", "path": "player.lastSong", "value": "sang" }
   - "text": "유라가 한 칸 앞서 내려가며 못 부른 노래를 흥얼거린다."
     "when":
       - { "op": "EQ", "path": "player.lastSong", "value": "missed" }

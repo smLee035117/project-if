@@ -4,9 +4,6 @@
 "state": "CLEARED"
 "title": "새벽의 귀갓길"
 "fragments":
-  - "text": "유라가 같은 소절을 다시 부르다 멈춘다.\n“그다음이 뭐더라.”\n나도 모른다.\n“다음에 와서 처음부터 부르자.”"
-    "when":
-      - { "op": "EQ", "path": "player.lastSong", "value": "sang" }
   - "text": "“그 노래 결국 못 불렀네.” 유라가 말한다.\n“다음엔 그것부터 부르자.”"
     "when":
       - { "op": "EQ", "path": "player.lastSong", "value": "missed" }

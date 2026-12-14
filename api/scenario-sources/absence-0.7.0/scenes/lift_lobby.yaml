@@ -1,5 +1,5 @@
 "id": "lift_lobby"
-"location": "2층 · 공용홀 왼쪽 엘리베이터 앞"
+"location": "2층 · 공용홀 엘리베이터 앞"
 "narratives":
   - "text": "엘리베이터 층수 표시를 본다."
     "when":

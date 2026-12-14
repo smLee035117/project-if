@@ -24,6 +24,7 @@
     - "scenes/stair_door.yaml"
     - "scenes/last_song.yaml"
     - "scenes/last_hall.yaml"
+    - "scenes/after_song.yaml"
     - "scenes/street_exit.yaml"
     - "scenes/info.yaml"
     - "scenes/info_result.yaml"
