@@ -1,0 +1,200 @@
+"id": "errand_hall"
+"location": "2층 · 공용홀"
+"narratives":
+  - "text": "화장실 쪽으로 가는 길, 공용홀에 두 사람이 서서 이야기하고 있다."
+    "when":
+      - "not_and_world_rumoravailable_eq_true_player_rumorseen_eq_3a17333009"
+  - "text": "화장실 쪽으로 가는 길, 공용홀에 두 사람이 서서 이야기하고 있다.\n\n“야, … 났다는데?”\n나머지 말은 잘 들리지 않는다."
+    "when":
+      - "and_world_rumoravailable_eq_true_player_rumorseen_eq_fal_467be6312a"
+"actions":
+  - "use": "listen_59dd266078"
+    "id": "listen"
+  - "id": "ignore"
+    "text": "크게 관심을 갖지 않는다."
+    "when":
+      - "and_player_obs_rumoravailable_eq_true_player_rumorseen_e_bbbbf7468d"
+    "duration": 0.75
+    "effects":
+      - "path": "player.rumorSeen"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다.\n경보음이 들리기 시작한다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "solo_alarm"
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects":
+          - "path": "player.bathDone"
+            "type": "SET"
+            "value": true
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "player_errand_eq_bath_1c0bb056ec"
+                  - "player_bathdone_eq_false_ba613bb7fb"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "player_errand_eq_both_0bf1c19ead"
+                  - "player_bathdone_eq_false_ba613bb7fb"
+                "op": "AND"
+            "op": "OR"
+        "goto": "bath"
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects": []
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+              - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+              - "player_errand_eq_both_0bf1c19ead"
+              - "player_bathdone_eq_true_4823944b40"
+              - "player_drank_eq_false_e7649572c1"
+            "op": "AND"
+        "goto": "bath"
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "player_expired_eq_true_3baf9b2992"
+                  - "not_and_player_heard_eq_true_or_2b2dffec9e"
+                  - "world_movement_eq_true_a2642abecb"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "not_and_player_expired_eq_true_not_3177d0b77f"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "player_expired_eq_true_3baf9b2992"
+                  - "world_movement_eq_true_a2642abecb"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "not_and_player_expired_eq_true_not_3177d0b77f"
+                  - "not_player_heard_eq_false_797cd47d5d"
+                  - "not_and_player_heard_eq_true_or_2b2dffec9e"
+                  - "player_expired_eq_true_3baf9b2992"
+                  - "world_movement_eq_true_a2642abecb"
+                "op": "AND"
+            "op": "OR"
+        "goto": "normal_exit"
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "player_expired_eq_true_3baf9b2992"
+                  - "not_and_player_heard_eq_true_or_2b2dffec9e"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "not_and_player_expired_eq_true_not_3177d0b77f"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "player_expired_eq_true_3baf9b2992"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "not_and_player_expired_eq_true_not_3177d0b77f"
+                  - "not_player_heard_eq_false_797cd47d5d"
+                  - "not_and_player_heard_eq_true_or_2b2dffec9e"
+                  - "player_expired_eq_true_3baf9b2992"
+                  - "not_world_movement_eq_true_f21f1eae56"
+                "op": "AND"
+            "op": "OR"
+        "goto": "normal_exit"
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects": []
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "not_and_player_expired_eq_true_not_3177d0b77f"
+                  - "player_heard_eq_false_ccc36373f4"
+                  - "not_player_expired_eq_true_d37fddb030"
+                "op": "AND"
+              - "conditions":
+                  - "not_world_alarm_eq_true_26f3706ba7"
+                  - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+                  - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+                  - "not_and_player_expired_eq_true_not_3177d0b77f"
+                  - "not_player_heard_eq_false_797cd47d5d"
+                  - "not_and_player_heard_eq_true_or_2b2dffec9e"
+                  - "not_player_expired_eq_true_d37fddb030"
+                "op": "AND"
+            "op": "OR"
+        "goto": "sing_loop"
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects": []
+        "when":
+          - "conditions":
+              - "not_world_alarm_eq_true_26f3706ba7"
+              - "not_and_player_errand_eq_bath_player_bathdone_eq_false_614159b500"
+              - "not_and_player_errand_eq_both_player_bathdone_eq_false_13e3497b93"
+              - "not_and_player_errand_eq_both_player_bathdone_eq_true_0609de7bf6"
+              - "not_and_player_expired_eq_true_not_3177d0b77f"
+              - "not_player_heard_eq_false_797cd47d5d"
+              - "player_heard_eq_true_291b782dcd"
+              - "or_player_friendknows_eq_false_and_player_locationheard__9bcf494178"
+            "op": "AND"
+        "goto": "room_return"

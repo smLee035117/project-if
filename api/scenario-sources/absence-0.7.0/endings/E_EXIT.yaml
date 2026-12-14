@@ -1,0 +1,43 @@
+"description": "건물 밖의 공기가 차갑다. 이제 건물 안의 일은 소방대원들의 몫이다. 유라와 함께 안전한 곳으로 걸음을 옮긴다."
+"id": "E_EXIT"
+"requirements": []
+"state": "CLEARED"
+"title": "건물 밖"
+"fragments":
+  - "text": "유라와 함께 안전한 곳으로 걸음을 옮긴다."
+    "when": []
+  - "text": "유라가 건물에서 시선을 떼며 말한다. “조금 더 멀리 가자.”"
+    "when":
+      - "player_otherreported_eq_false_033f059cac"
+      - "op": "EQ"
+        "path": "player.northReportedOutside"
+        "value": false
+  - "text": "PC방 쪽 계단문이 열리지 않았다는 사실은 현장 대원에게 알렸다."
+    "when":
+      - "player_otherreported_eq_false_033f059cac"
+      - "player_northreportedoutside_eq_true_a94775aea5"
+  - "text": "7번 방 앞에서 마지막으로 봤던 손님의 위치는 현장 대원에게 전달했다."
+    "when":
+      - "player_otherreported_eq_true_127ed83755"
+  - "text": "유라가 건물에서 시선을 떼며 말한다. “조금 더 멀리 가자.”"
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "player_otherreported_eq_false_033f059cac"
+              - "player_northreportedoutside_eq_true_a94775aea5"
+          - "op": "AND"
+            "conditions":
+              - "player_otherreported_eq_true_127ed83755"
+              - "op": "EQ"
+                "path": "player.northReportedOutside"
+                "value": false
+  - "text": "PC방 쪽 계단문이 열리지 않았다는 사실도 대원에게 알렸다."
+    "when":
+      - "player_otherreported_eq_true_127ed83755"
+      - "player_northreportedoutside_eq_true_a94775aea5"
+  - "text": "유라가 건물에서 시선을 떼며 말한다. “조금 더 멀리 가자.”"
+    "when":
+      - "player_otherreported_eq_true_127ed83755"
+      - "player_northreportedoutside_eq_true_a94775aea5"

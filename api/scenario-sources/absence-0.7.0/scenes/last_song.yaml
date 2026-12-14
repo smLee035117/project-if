@@ -1,0 +1,66 @@
+"id": "last_song"
+"location": "2층 · 9번 방"
+"fragments":
+  - "text": "“왔다. 이거 하나 남았어.”\n유라가 마이크를 내민다. 화면에 남은 시간은 1분이 안 된다."
+    "when":
+      - { "op": "EQ", "path": "player.expired", "value": false }
+  - "text": "“왔어? 방금 끝났어.”\n화면에 둘이 부르자던 노래 제목이 그대로 남아 있다."
+    "when":
+      - { "op": "EQ", "path": "player.expired", "value": true }
+"actions":
+  - "id": "sing"
+    "text": "마이크를 받는다."
+    "when":
+      - { "op": "EQ", "path": "player.expired", "value": false }
+    "duration": { "until": [{ "minute": 30, "when": [] }] }
+    "outcomes":
+      - "text": "첫 소절을 한 줄씩 나눠 부른다. 둘이 같이 부르는 부분에서 화면이 멈춘다.\n‘이용시간이 종료되었습니다.’\n“아, 여기부터가 좋은데.”\n유라가 아쉬운 얼굴로 마이크를 꽂는다."
+        "effects":
+          - { "path": "player.friendKnows", "type": "SET", "value": true }
+          - { "path": "player.friendSource", "type": "SET", "value": "rumor" }
+          - { "path": "player.finishedRegularSession", "type": "SET", "value": true }
+          - { "path": "player.lastSong", "type": "SET", "value": "sang" }
+        "when": []
+        "goto": "last_hall"
+  - "id": "tell"
+    "text": "밖에서 들은 말을 전한다."
+    "when":
+      - { "op": "EQ", "path": "player.expired", "value": false }
+    "duration": { "until": [{ "minute": 30, "when": [] }] }
+    "outcomes":
+      - "text": "“밖에서 불이 났다던데. 어딘지는 모른대.”\n유라가 마이크를 내린다.\n“이 건물?”\n“그것도 모른대.”\n전주가 흐르다 끊긴다.\n‘이용시간이 종료되었습니다.’\n“어차피 끝났네. 나가자.”"
+        "effects":
+          - { "path": "player.friendKnows", "type": "SET", "value": true }
+          - { "path": "player.friendSource", "type": "SET", "value": "rumor" }
+          - { "path": "player.finishedRegularSession", "type": "SET", "value": true }
+          - { "path": "player.lastSong", "type": "SET", "value": "told" }
+        "when": []
+        "goto": "last_hall"
+  - "id": "tell_expired"
+    "text": "밖에서 들은 말을 전한다."
+    "when":
+      - { "op": "EQ", "path": "player.expired", "value": true }
+    "duration": 0.25
+    "outcomes":
+      - "text": "“밖에서 불이 났다던데. 어딘지는 모른대.”\n유라가 가방을 들다가 나를 본다.\n“이 건물?”\n“그것도 모른대.”\n“어차피 끝났네. 나가자.”"
+        "effects":
+          - { "path": "player.friendKnows", "type": "SET", "value": true }
+          - { "path": "player.friendSource", "type": "SET", "value": "rumor" }
+          - { "path": "player.finishedRegularSession", "type": "SET", "value": true }
+          - { "path": "player.lastSong", "type": "SET", "value": "told" }
+        "when": []
+        "goto": "last_hall"
+  - "id": "leave"
+    "text": "소지품을 챙겨 나간다."
+    "when":
+      - { "op": "EQ", "path": "player.expired", "value": true }
+    "duration": 0.25
+    "outcomes":
+      - "text": "유라가 마이크를 꽂고 가방을 든다."
+        "effects":
+          - { "path": "player.friendKnows", "type": "SET", "value": true }
+          - { "path": "player.friendSource", "type": "SET", "value": "rumor" }
+          - { "path": "player.finishedRegularSession", "type": "SET", "value": true }
+          - { "path": "player.lastSong", "type": "SET", "value": "missed" }
+        "when": []
+        "goto": "last_hall"

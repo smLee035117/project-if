@@ -1,0 +1,28 @@
+"id": "check9"
+"description": "유라가 목이 따갑다고 말한다. 숨이 차지는 않냐고 묻자 유라가 고개를 젓는다."
+"location": "2층 · 9번 방"
+"actions":
+  - "id": "call"
+    "text": "119에 객실 위치와 인원, 고립 상황을 알린다."
+    "when": []
+    "duration": 1.25
+    "outcomes": "call_for_rescue_from_9"
+  - "id": "wait"
+    "text": "함께 구조를 기다린다."
+    "when": []
+    "duration": 1
+    "outcomes":
+      - "effects": []
+        "when":
+          - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
+        "goto": "rescue9"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
+        "goto": "wait9"

@@ -1,13 +1,14 @@
 # 부재중 Phase 6 공개 버전 전환
 
-개발 브랜치의 `absence_01.currentVersion`은 `0.6.0`이다. 레지스트리는 두 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
+개발 브랜치의 `absence_01.currentVersion`은 `0.7.0`이다. 레지스트리는 세 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
 
 | 버전 | 등록 파일 | SHA-256 |
 | --- | --- | --- |
 | `0.6.0-candidate.8.1` | `data/absence_01.json` | `3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add` |
 | `0.6.0` | `data/versions/absence_01/0.6.0.json` | `2bc0a772667ca59ac28bd0296f4c8f5a4aa48b5855a500bb6175e19536db60f8` |
+| `0.7.0` | `data/versions/absence_01/0.7.0.json` | `c01dd1f343793286ce31402eb650e8eb3d4ff9942bf654f29ad66e33360c9019` |
 
-`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
+`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. `0.7.0` 파일은 `api/scenario-sources/absence-0.7.0/`에서 생성한 `api/scenario-examples/absence-0.7.0.json`과 같다. `scenario:check-absence`는 현재 버전인 `0.7.0`을 검사한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
 
 ## 버전별 플레이 처리
 

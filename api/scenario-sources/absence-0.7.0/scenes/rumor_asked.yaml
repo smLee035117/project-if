@@ -1,0 +1,34 @@
+"id": "rumor_asked"
+"location": "2층 · 공용홀"
+"description": "“동네 사람들 모인 방이라 어디서 보고 쓴 건지 모르겠어요. 물어봤는데 아직 안 읽네요.”"
+"actions":
+  - "id": "wait"
+    "text": "답이 올 때까지 같이 기다린다."
+    "when": []
+    "duration": { "until": [{ "minute": 31.5, "when": [] }] }
+    "outcomes":
+      - "text": "두 사람 옆에서 답을 기다린다."
+        "effects":
+          - { "path": "player.waitedReply", "type": "SET", "value": true }
+          - { "path": "player.errand", "type": "SET", "value": "none" }
+        "when": []
+        "goto": "phone_call"
+  - "id": "back"
+    "text": "유라에게 돌아간다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+        "effects":
+          - { "path": "player.errand", "type": "SET", "value": "none" }
+          - { "path": "player.soloReturn", "type": "SET", "value": false }
+        "when":
+          - { "op": "EQ", "path": "player.service", "value": false }
+        "goto": "last_song"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+        "effects":
+          - { "path": "player.errand", "type": "SET", "value": "none" }
+          - { "path": "player.soloReturn", "type": "SET", "value": false }
+        "when":
+          - { "op": "EQ", "path": "player.service", "value": true }
+        "goto": "room_return"

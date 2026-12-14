@@ -1,0 +1,44 @@
+"id": "rumor"
+"location": "2층 · 공용홀"
+"description": "후드를 입은 사람이 휴대전화를 들여다본다.\n“불 났다는데?”\n“어디?”\n“몰라. 단톡에 그 말만 있어.”"
+"actions":
+  - "id": "ask"
+    "text": "이 건물 이야기인지 물어본다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "후드를 입은 사람이 화면을 돌려 보여 준다. ‘불난 거 같은데’ 한 줄이 전부다."
+        "effects":
+          - { "path": "player.rumorAsked", "type": "SET", "value": true }
+        "when": []
+        "goto": "rumor_asked"
+  - "id": "bath"
+    "text": "화장실에 들른다."
+    "when": []
+    "duration": { "until": [{ "minute": 31.5, "when": [] }] }
+    "outcomes":
+      - "text": "두 사람 곁을 지나 화장실에 다녀온다."
+        "effects":
+          - { "path": "player.bathDone", "type": "SET", "value": true }
+          - { "path": "player.errand", "type": "SET", "value": "none" }
+        "when": []
+        "goto": "phone_call"
+  - "id": "back"
+    "text": "화장실은 미루고 유라에게 돌아간다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+        "effects":
+          - { "path": "player.errand", "type": "SET", "value": "none" }
+          - { "path": "player.soloReturn", "type": "SET", "value": false }
+        "when":
+          - { "op": "EQ", "path": "player.service", "value": false }
+        "goto": "last_song"
+      - "text": "노래방 출입문을 지나 9번 방으로 돌아온다."
+        "effects":
+          - { "path": "player.errand", "type": "SET", "value": "none" }
+          - { "path": "player.soloReturn", "type": "SET", "value": false }
+        "when":
+          - { "op": "EQ", "path": "player.service", "value": true }
+        "goto": "room_return"

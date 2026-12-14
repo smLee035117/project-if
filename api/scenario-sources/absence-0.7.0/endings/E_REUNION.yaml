@@ -1,0 +1,11 @@
+"description": "유라와 다시 만났다. 유라는 내 팔을 한동안 놓지 않는다. 잠시 떨어져 있었던 시간이 길게 느껴진다. 더 이상 건물 쪽으로 돌아가지 않는다."
+"id": "E_REUNION"
+"requirements": []
+"state": "CLEARED"
+"title": "부재중"
+"fragments":
+  - "text": "유라와 다시 만났다. 유라는 내 팔을 한동안 놓지 않는다. 잠시 떨어져 있었던 시간이 길게 느껴진다. 더 이상 건물 쪽으로 돌아가지 않는다."
+    "when": []
+  - "text": "휴대전화에는 빌린 번호와의 통화 기록이 남아 있다."
+    "when":
+      - "player_yuracontact_eq_true_7d0b45d1bd"

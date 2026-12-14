@@ -1,0 +1,28 @@
+"id": "building_entry"
+"description": "금요일 새벽. 유라와 건물 앞에서 만났다.\n“몇 곡만 부르고 갈까?”\n코인노래방은 2층이다."
+"location": "건물 앞"
+"actions":
+  - "id": "stairs"
+    "text": "계단으로 올라간다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "남쪽 계단을 올라 2층 공용홀로 나온다."
+        "effects":
+          - "path": "player.entryMode"
+            "type": "SET"
+            "value": "stairs"
+        "when": []
+        "goto": "arrival_hall"
+  - "id": "lift"
+    "text": "엘리베이터를 타고 올라간다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "2층에서 엘리베이터 문이 열리자 공용홀로 나온다."
+        "effects":
+          - "path": "player.entryMode"
+            "type": "SET"
+            "value": "lift"
+        "when": []
+        "goto": "arrival_hall"

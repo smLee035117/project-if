@@ -1,0 +1,56 @@
+"id": "counter_reply"
+"location": "2층 · 카운터"
+"narratives":
+  - "text": "직원은 휴대전화를 붙들고 있다."
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_dc9f69efd0"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n유라가 옆에서 직원의 말을 듣고 있다."
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_1afd93b947"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n“화재 맞대요. 먼저 나가세요.”"
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_2773b95483"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n“화재 맞대요. 먼저 나가세요.”\n\n유라가 옆에서 직원의 말을 듣고 있다."
+    "when":
+      - "and_not_and_not_player_stafftold_eq_true_d95f70bf80"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n“아래층에 불이 난 것 같다고 들었어요. 먼저 나가세요.”"
+    "when":
+      - "and_not_and_player_stafftold_eq_true_3df6850a9d"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n“아래층에 불이 난 것 같다고 들었어요. 먼저 나가세요.”\n\n유라가 옆에서 직원의 말을 듣고 있다."
+    "when":
+      - "and_not_and_player_stafftold_eq_true_65f3c36eb7"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n“저도 아직 모르겠어요. 확인하고 말씀드릴게요.”"
+    "when":
+      - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_3725f4303a"
+  - "text": "직원은 휴대전화를 붙들고 있다.\n\n“저도 아직 모르겠어요. 확인하고 말씀드릴게요.”\n\n유라가 옆에서 직원의 말을 듣고 있다."
+    "when":
+      - "and_player_stafftold_eq_false_world_staffconfirmed_eq_fa_7b77c51fdd"
+"actions":
+  - "use": "leave_d17f5f6c9f"
+    "id": "leave"
+    "text": "더 기다리지 않고 나간다."
+  - "id": "record"
+    "text": "남은 이용시간 처리를 문의한다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.refundRecorded"
+            "value": false
+          - "op": "EQ"
+            "path": "player.refundAsked"
+            "value": false
+        "op": "AND"
+    "duration": 0.5
+    "outcomes":
+      - "effects":
+          - "path": "player.refundAsked"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "counter_refund"
+  - "use": "wait_4b6b4351ff"
+    "id": "wait"
+    "text": "일단 객실로 돌아가 상황을 지켜본다."

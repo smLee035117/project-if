@@ -1,0 +1,1252 @@
+"id": "outside_refund"
+"description": "직원이 방 번호와 연락처를 남겨 주면 확인 후 연락하겠다고 한다."
+"location": "건물 밖 · 인도"
+"actions":
+  - "id": "record"
+    "text": "방 번호와 연락처를 알려준다."
+    "when": []
+    "duration": 0.5
+    "effects":
+      - "path": "player.refundRecorded"
+        "type": "SET"
+        "value": true
+      - "path": "player.escaped"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_8a48f54ddb"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_cd55edac48"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_8c4f53b527"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_5cdc1c73f0"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_246081a151"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_c8b3d336dc"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_1111cc71d2"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_f9cfbd94bc"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_ea5b16fd0f"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_2922299c4e"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_88ce0242c1"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_dfe53fe242"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_5a6a5c5552"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_a9ee86e432"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_2efd18c363"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_aa4deef56c"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_outsideobserved_eq_false_not_world_firevi_86f3c2cdea"
+        "goto": "outside"
+      - "text": "직원에게 9번 방이라고 알려주고 연락처를 남긴다."
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_outsideobserved_eq_false_not_world_firevi_3b9dcabd0a"
+        "goto": "outside"
+  - "id": "skip"
+    "text": "괜찮다며 통화를 마친다."
+    "when": []
+    "duration": 0.25
+    "effects":
+      - "path": "player.refundDeclined"
+        "type": "SET"
+        "value": true
+      - "path": "player.escaped"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_8a48f54ddb"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_cd55edac48"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_8c4f53b527"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_5cdc1c73f0"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_246081a151"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_c8b3d336dc"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_1111cc71d2"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_f9cfbd94bc"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_ea5b16fd0f"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_2922299c4e"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_88ce0242c1"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_dfe53fe242"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_5a6a5c5552"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_a9ee86e432"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_2efd18c363"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_aa4deef56c"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_outsideobserved_eq_false_not_world_firevi_86f3c2cdea"
+        "goto": "outside"
+      - "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_outsideobserved_eq_false_not_world_firevi_3b9dcabd0a"
+        "goto": "outside"

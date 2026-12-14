@@ -1,0 +1,31 @@
+"id": "arrival_hall"
+"description": "공용홀을 지나 유라와 코인노래방 출입문 쪽으로 향한다. 두 점포 사이 통로 입구에서 누군가 통화하고 있다.\n“어, 다 끝났어? 지금 내려오는 거야?”"
+"location": "2층 · 공용홀"
+"actions":
+  - "id": "watch"
+    "text": "무슨 이야기인지 잠시 귀를 기울인다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "가까이 지나가다 통화 내용이 들린다.\n“문이 안 열린다고? 나 방금 계단으로 올라왔는데?”\n잠시 상대방의 말을 듣던 남자가 다시 입을 연다.\n“아, PC방 쪽 계단? 반대쪽은 열려 있어. 그쪽으로 와.”\n유라와 노래방에 들어가 카운터 앞에 선다."
+        "effects":
+          - "path": "player.northKnown"
+            "type": "SET"
+            "value": true
+          - "path": "player.northSeen"
+            "type": "SET"
+            "value": false
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다는 말을 들었다."
+        "when": []
+        "goto": "door_entry"
+  - "id": "enter"
+    "text": "유라와 노래방으로 들어간다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "유라와 노래방에 들어가 카운터 앞에 선다."
+        "effects": []
+        "when": []
+        "goto": "service"

@@ -1,0 +1,348 @@
+"id": "alarm_room"
+"location": "2층 · 9번 방"
+"fragments":
+  - "text": "반주기가 멈추고 화면이 꺼졌다. 복도 쪽에서 경보음이 들린다.\n유라가 리모컨을 한 번 누른다. “뭐야? 왜 꺼졌어?”"
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "not_and_player_service_eq_true_player_minute_eq_37_7955b64ae6"
+              - "or_not_and_and_player_minute_gte_37_01_player_expired_eq_e55754b912"
+          - "op": "AND"
+            "conditions":
+              - "player_service_eq_true_850cc1b865"
+              - "player_minute_eq_37_455be887a3"
+              - "not_and_player_minute_gte_37_01_player_expired_eq_false_4f6aeccc27"
+  - "text": "이용시간은 아직 남아 있었다."
+    "when":
+      - "conditions":
+          - "not_and_player_service_eq_true_player_minute_eq_37_7955b64ae6"
+          - "not_player_heard_eq_true_032b19a4f6"
+          - "player_minute_gte_37_01_b7fc57eca8"
+          - "player_expired_eq_false_4cab22e735"
+        "op": "AND"
+  - "text": "밖에서 들었던 화재 이야기가 다시 떠오른다."
+    "when":
+      - "not_and_player_service_eq_true_player_minute_eq_37_7955b64ae6"
+      - "player_heard_eq_true_291b782dcd"
+      - "or_not_and_and_player_minute_gte_37_01_player_expired_eq_e55754b912"
+  - "text": "꺼지기 직전 화면에 남은 시간 23:00이 표시되어 있었다."
+    "when":
+      - "player_service_eq_true_850cc1b865"
+      - "player_minute_eq_37_455be887a3"
+      - "not_and_player_minute_gte_37_01_player_expired_eq_false_4f6aeccc27"
+  - "text": "이용시간은 아직 남아 있었다."
+    "when":
+      - "conditions":
+          - "not_and_player_service_eq_true_player_minute_eq_37_7955b64ae6"
+          - "player_heard_eq_true_291b782dcd"
+          - "player_minute_gte_37_01_b7fc57eca8"
+          - "player_expired_eq_false_4cab22e735"
+        "op": "AND"
+  - "text": "밖에서 들었던 화재 이야기가 다시 떠오른다."
+    "when":
+      - "conditions":
+          - "player_service_eq_true_850cc1b865"
+          - "player_minute_eq_37_455be887a3"
+          - "player_heard_eq_true_291b782dcd"
+          - "not_and_player_minute_gte_37_01_player_expired_eq_false_4f6aeccc27"
+        "op": "AND"
+"actions":
+  - "id": "tell"
+    "text": "아까 들은 화재 소식을 유라에게 알리고 함께 복도로 나간다."
+    "when":
+      - "and_player_heard_eq_true_or_player_friendknows_eq_false__5922f229f5"
+    "duration": 0.5
+    "effects":
+      - "path": "player.friendKnows"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "“아까 밖에서 불이 났다는 이야기를 들었어. 무슨 일인지 확인해 보자.” 유라가 일어나 함께 나온다."
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "player_locationheard_eq_false_89befb0c8f"
+                  - "or_world_staffconfirmed_eq_true_player_stafftold_eq_true_9ac2b02d9e"
+                  - "or_player_firesource_eq_none_player_firesource_eq_rumor_864391df93"
+                "op": "AND"
+              - "conditions":
+                  - "player_locationheard_eq_false_89befb0c8f"
+                  - "or_world_staffconfirmed_eq_true_player_stafftold_eq_true_9ac2b02d9e"
+                  - "not_and_or_or_ef93b9b362"
+                  - "player_firesource_eq_none_b67510d194"
+                "op": "AND"
+            "op": "OR"
+        "goto": "alarm_hall"
+      - "text": "“아까 밖에서 불이 났다는 이야기를 들었어. 무슨 일인지 확인해 보자.” 유라가 일어나 함께 나온다."
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "player_locationheard_eq_false_89befb0c8f"
+              - "or_world_staffconfirmed_eq_true_player_stafftold_eq_true_9ac2b02d9e"
+              - "not_and_or_or_ef93b9b362"
+              - "not_player_firesource_eq_none_0063e1c40b"
+            "op": "AND"
+        "goto": "alarm_hall"
+      - "text": "“아까 밖에서 불이 났다는 이야기를 들었어. 무슨 일인지 확인해 보자.” 유라가 일어나 함께 나온다."
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "rumor"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "player_locationheard_eq_false_89befb0c8f"
+              - "not_or_world_staffconfirmed_eq_true_player_stafftold_eq__9b9c76fac1"
+              - "not_and_or_or_ef93b9b362"
+            "op": "AND"
+        "goto": "alarm_hall"
+      - "text": "“아까 1층 카페에 불이 났다는 말을 들었어.” 유라가 일어나 함께 나온다."
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "conditions":
+                  - "player_locationheard_eq_true_b500ef109f"
+                  - "or_world_staffconfirmed_eq_true_player_stafftold_eq_true_9ac2b02d9e"
+                  - "or_player_firesource_eq_none_player_firesource_eq_rumor_864391df93"
+                "op": "AND"
+              - "conditions":
+                  - "player_locationheard_eq_true_b500ef109f"
+                  - "or_world_staffconfirmed_eq_true_player_stafftold_eq_true_9ac2b02d9e"
+                  - "not_and_or_or_ef93b9b362"
+                  - "player_firesource_eq_none_b67510d194"
+                "op": "AND"
+            "op": "OR"
+        "goto": "alarm_hall"
+      - "text": "“아까 1층 카페에 불이 났다는 말을 들었어.” 유라가 일어나 함께 나온다."
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "conditions":
+              - "player_locationheard_eq_true_b500ef109f"
+              - "or_world_staffconfirmed_eq_true_player_stafftold_eq_true_9ac2b02d9e"
+              - "not_and_or_or_ef93b9b362"
+              - "not_player_firesource_eq_none_0063e1c40b"
+            "op": "AND"
+        "goto": "alarm_hall"
+      - "text": "“아까 1층 카페에 불이 났다는 말을 들었어.” 유라가 일어나 함께 나온다."
+        "effects":
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "player_locationheard_eq_true_b500ef109f"
+              - "not_or_world_staffconfirmed_eq_true_player_stafftold_eq__9b9c76fac1"
+              - "not_and_or_or_ef93b9b362"
+            "op": "AND"
+        "goto": "alarm_hall"
+  - "use": "counter_0a3a6780e4"
+    "id": "counter"
+  - "id": "wait"
+    "text": "잠시 기다려 본다."
+    "when": []
+    "duration": 0.75
+    "effects":
+      - "path": "player.knowsAlarm"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "hearsay"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "or_and_or_or_and_or_not_2b8279249b"
+        "goto": "staff_knock"
+      - "effects":
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+        "when":
+          - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
+        "goto": "staff_knock"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffConfirmed"
+            "path": "player.obs_staffConfirmed"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_or_not_and_067ca7d37e"
+        "goto": "staff_knock"
+  - "id": "leave"
+    "text": "유라에게 그만 나가자고 말한다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "유라가 따라 일어난다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.alarm"
+            "path": "player.obs_alarm"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when": []
+        "goto": "escape_hall"
