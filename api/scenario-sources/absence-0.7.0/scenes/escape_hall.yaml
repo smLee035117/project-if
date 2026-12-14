@@ -2124,17 +2124,25 @@
         "narrateEvents":
           - "fireArrival"
   - "id": "observe7"
-    "text": "노래방 복도 쪽으로 돌아가 상황을 확인한다."
+    "text": "지수와 함께 7번 방 손님에게 가 본다."
     "when":
       - "conditions":
           - "player_obs_alarm_eq_true_c432fe2d3c"
-          - "op": "EQ"
-            "path": "player.jeongSeen"
-            "value": false
+          - "player_obs_hallsmoke_eq_false_18ac1a3a28"
+          - "player_separated_eq_false_d54977b804"
+          - "condition":
+              "op": "GTE"
+              "path": "player.minute"
+              "value": 38
+            "op": "NOT"
+          - "player_southobserved_eq_false_04fbc32f0f"
         "op": "AND"
+      - "op": "EQ"
+        "path": "player.jeongSeen"
+        "value": false
     "duration": 0.75
     "outcomes":
-      - "text": "7번 방 앞에 선 손님에게 괜찮은지 묻는다. “저도 뭘 어떻게 해야 할지 모르겠어요.”"
+      - "text": "노래방 출입문을 지나 7번 방 앞으로 간다. 손님에게 괜찮은지 묻는다.\n“저도 뭘 어떻게 해야 할지 모르겠어요.”"
         "effects":
           - "path": "player.jeongSeen"
             "type": "SET"

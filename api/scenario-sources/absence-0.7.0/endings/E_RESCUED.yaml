@@ -6,6 +6,34 @@
 "fragments":
   - "text": "복도로 나오자 안쪽 방에서 직원이 손님 둘과 함께 나온다. 한 손에 아직 휴대전화를 쥐고 있다."
     "when": []
+  - "text": "다른 대원이 7번 방에서 손님을 데리고 나온다."
+    "when":
+      - "op": "EQ"
+        "path": "player.jeongSeen"
+        "value": true
+      - "op": "EQ"
+        "path": "player.jeongTogether"
+        "value": false
+      - "op": "EQ"
+        "path": "player.otherReported"
+        "value": false
+      - "op": "EQ"
+        "path": "player.jeongStay"
+        "value": true
+  - "text": "다른 대원이 7번 방 문을 열고 안을 살핀다."
+    "when":
+      - "op": "EQ"
+        "path": "player.jeongSeen"
+        "value": true
+      - "op": "EQ"
+        "path": "player.jeongTogether"
+        "value": false
+      - "op": "EQ"
+        "path": "player.otherReported"
+        "value": false
+      - "op": "EQ"
+        "path": "player.jeongStay"
+        "value": false
   - "text": "대원을 따라 카운터 앞을 지난다. 아무도 없는데 전화벨이 울리고 있다."
     "when":
       - "op": "EQ"
