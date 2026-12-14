@@ -30,6 +30,9 @@ import { scenarioRegistry } from './scenario-registry-v2.js';
 
 import type { ScenarioV2 } from './types/scenario-v2.js';
 
+// 전체 테스트를 동시에 돌리면 DB 작업이 느려져 기본 제한(테스트 5초, 준비·정리 10초)을 넘을 수 있습니다.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
+
 // 실제 시나리오 파일을 변경하지 않고,
 // 이 테스트에서만 종료 가능한 시나리오를 제공합니다.
 vi.mock('node:fs/promises', async (importOriginal) => {
