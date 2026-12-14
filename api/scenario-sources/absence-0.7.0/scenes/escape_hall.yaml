@@ -57,7 +57,7 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "player_southobserved_eq_true_e222921177"
@@ -114,7 +114,7 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_not_world_hallsmoke_eq_true_not_world_alarm_eq_true_1879b8e755"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -567,7 +567,7 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "player_southobserved_eq_true_e222921177"
@@ -624,7 +624,7 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_not_world_hallsmoke_eq_true_world_alarm_eq_true_941a37bf06"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1077,7 +1077,7 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "player_southobserved_eq_true_e222921177"
@@ -1134,7 +1134,7 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_world_hallsmoke_eq_true_not_world_alarm_eq_true_7ab7af00ad"
       - "not_player_southobserved_eq_true_53dc5d198e"
@@ -1587,7 +1587,7 @@
             - "op": "EQ"
               "path": "player.southObserved"
               "value": true
-  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "남쪽 계단으로는 내려가기 어렵다.\ \n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "player_southobserved_eq_true_e222921177"
@@ -1644,7 +1644,7 @@
             - "op": "EQ"
               "path": "player.jeongSeen"
               "value": false
-  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽에도 나가는 데가 있나 봐.”"
+  - "text": "공용홀에 들어서면 정면에 남쪽 계단문, 오른편에 엘리베이터, 왼편에 화장실이 있다.\n\n계단문 주변과 공용홀에 옅은 연기가 퍼져 있다.\n\n경보음이 계속 들린다.\n\n지수가 천장의 비상구 표지를 올려다본다. “저쪽 문이라도 열어 볼까?”"
     "when":
       - "and_world_hallsmoke_eq_true_world_alarm_eq_true_888d533954"
       - "not_player_southobserved_eq_true_53dc5d198e"

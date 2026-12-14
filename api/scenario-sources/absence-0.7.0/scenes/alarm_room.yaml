@@ -48,6 +48,35 @@
           - "player_heard_eq_true_291b782dcd"
           - "not_and_player_minute_gte_37_01_player_expired_eq_false_4f6aeccc27"
         "op": "AND"
+  - "text": "지수가 나를 돌아본다. “아까 1층에 불났다던 거, 그거 때문 아니야?”"
+    "when":
+      - "op": "EQ"
+        "path": "player.separated"
+        "value": false
+      - "op": "EQ"
+        "path": "player.friendLocation"
+        "value": true
+  - "text": "지수가 나를 돌아본다. “아까 불났다던 거, 여기 아니야?”"
+    "when":
+      - "op": "EQ"
+        "path": "player.separated"
+        "value": false
+      - "op": "EQ"
+        "path": "player.friendLocation"
+        "value": false
+      - "op": "OR"
+        "conditions":
+          - "op": "EQ"
+            "path": "player.friendKnows"
+            "value": true
+          - "op": "AND"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.exitRumorOverheard"
+                "value": true
+              - "op": "EQ"
+                "path": "player.heard"
+                "value": false
 "actions":
   - "id": "tell"
     "text": "아까 들은 화재 소식을 지수에게 알리고 함께 복도로 나간다."
@@ -311,6 +340,9 @@
           - "op": "EQ"
             "path": "player.friendKnows"
             "value": false
+          - "op": "EQ"
+            "path": "player.exitRumorOverheard"
+            "value": false
         "goto": "staff_knock"
       - "text": "지수가 문 쪽과 나를 번갈아 본다. 경보음은 그치지 않는다."
         "effects":
@@ -334,9 +366,14 @@
             "value": "1층 카페 화재에 관한 정보를 들었다."
         "when":
           - "or_and_or_or_and_or_not_2b8279249b"
-          - "op": "EQ"
-            "path": "player.friendKnows"
-            "value": true
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.friendKnows"
+                "value": true
+              - "op": "EQ"
+                "path": "player.exitRumorOverheard"
+                "value": true
         "goto": "staff_knock"
       - "text": "“점검 중이라고 붙어 있던데. 오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
         "effects":
@@ -360,6 +397,9 @@
           - "op": "EQ"
             "path": "player.friendKnows"
             "value": false
+          - "op": "EQ"
+            "path": "player.exitRumorOverheard"
+            "value": false
         "goto": "staff_knock"
       - "text": "지수가 문 쪽과 나를 번갈아 본다. 경보음은 그치지 않는다."
         "effects":
@@ -380,9 +420,14 @@
             "value": "1층 카페 화재에 관한 정보를 들었다."
         "when":
           - "and_or_world_staffconfirmed_eq_true_player_stafftold_eq__d67bd5b303"
-          - "op": "EQ"
-            "path": "player.friendKnows"
-            "value": true
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.friendKnows"
+                "value": true
+              - "op": "EQ"
+                "path": "player.exitRumorOverheard"
+                "value": true
         "goto": "staff_knock"
       - "text": "“점검 중이라고 붙어 있던데. 오작동 아니야?” 지수가 말한다. 경보음은 그치지 않는다."
         "effects":
@@ -397,6 +442,9 @@
           - "op": "EQ"
             "path": "player.friendKnows"
             "value": false
+          - "op": "EQ"
+            "path": "player.exitRumorOverheard"
+            "value": false
         "goto": "staff_knock"
       - "text": "지수가 문 쪽과 나를 번갈아 본다. 경보음은 그치지 않는다."
         "effects":
@@ -408,9 +456,14 @@
             "type": "SET_FROM"
         "when":
           - "and_not_or_not_and_067ca7d37e"
-          - "op": "EQ"
-            "path": "player.friendKnows"
-            "value": true
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.friendKnows"
+                "value": true
+              - "op": "EQ"
+                "path": "player.exitRumorOverheard"
+                "value": true
         "goto": "staff_knock"
   - "id": "leave"
     "text": "지수에게 그만 나가자고 말한다."

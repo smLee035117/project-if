@@ -31,7 +31,7 @@
             "path": "player.separated"
             "value": false
         "goto": "wait9"
-      - "text": "문에서 떨어져 바닥에 앉는다. 휴대전화를 손에 쥔다."
+      - "text": "문에서 떨어져 바닥에 앉는다."
         "effects":
           - "from":
               "at": "ACTION_END"

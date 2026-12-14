@@ -1896,7 +1896,7 @@
   "when": []
   "duration": 1
   "outcomes":
-    - "text": "“금방 다시 켜지겠지.”\n지수는 대답하지 않는다."
+    - "text": "“확인해 본다니까 조금만 기다려 보자.”\n지수는 대답하지 않는다."
       "effects":
         - "path": "player.knowsAlarm"
           "type": "SET"
@@ -2411,9 +2411,185 @@
   "when": []
   "duration": 0.5
   "outcomes":
-    - "text": "대원이 인원을 확인하고 구조한다."
+    - "text": "문을 연다. “두 명이요.”\n“입 막고 제 뒤에 바짝 붙으세요.”"
       "effects": []
-      "when": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": false
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": false
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": false
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “두 명이요. 연기를 좀 마셨어요.”\n“걸을 수 있으세요? 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": false
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": false
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": true
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “세 명이요.”\n“입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": false
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": true
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": false
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “세 명이요. 연기를 좀 마셨어요.”\n“걸을 수 있으세요? 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": false
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": true
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": true
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “한 명이요.”\n“같이 온 친구가 먼저 내려갔는데 연락이 안 돼요.”\n“밖에서 확인해 드릴게요. 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": false
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": false
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": false
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “한 명이요.”\n“입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": false
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": false
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": true
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “한 명이요. 연기를 좀 마셨어요.”\n“같이 온 친구가 먼저 내려갔는데 연락이 안 돼요.”\n“밖에서 확인해 드릴게요. 걸을 수 있으세요? 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": false
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": true
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": false
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “한 명이요. 연기를 좀 마셨어요.”\n“걸을 수 있으세요? 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": false
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": true
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": true
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “두 명이요.”\n“같이 온 친구가 먼저 내려갔는데 연락이 안 돼요.”\n“밖에서 확인해 드릴게요. 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": true
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": false
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": false
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “두 명이요.”\n“입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": true
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": false
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": true
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “두 명이요. 연기를 좀 마셨어요.”\n“같이 온 친구가 먼저 내려갔는데 연락이 안 돼요.”\n“밖에서 확인해 드릴게요. 걸을 수 있으세요? 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": true
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": true
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": false
+      "end": "E_RESCUED"
+    - "text": "문을 연다. “두 명이요. 연기를 좀 마셨어요.”\n“걸을 수 있으세요? 입 막고 제 뒤에 바짝 붙으세요.”"
+      "effects": []
+      "when":
+        - "op": "EQ"
+          "path": "player.separated"
+          "value": true
+        - "op": "EQ"
+          "path": "player.jeongTogether"
+          "value": true
+        - "op": "EQ"
+          "path": "player.exposed"
+          "value": true
+        - "op": "EQ"
+          "path": "player.yuraContact"
+          "value": true
       "end": "E_RESCUED"
 "back_15fdaf4937":
   "id": "back"

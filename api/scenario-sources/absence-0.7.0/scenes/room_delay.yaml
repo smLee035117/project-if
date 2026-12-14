@@ -34,6 +34,23 @@
       - "op": "EQ"
         "path": "player.roomStay"
         "value": false
+      - "op": "EQ"
+        "path": "player.roomLooked"
+        "value": false
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n복도에서 직원이 나오라고 외치는 소리가 들린다.\n\n지수가 문 쪽을 바라본다. “연기 안 보여도 나가야 되는 거 아니야?”"
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "world_staffconfirmed_eq_true_18731ed220"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+      - "op": "EQ"
+        "path": "player.roomStay"
+        "value": false
+      - "op": "EQ"
+        "path": "player.roomLooked"
+        "value": true
   - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n복도에서 직원이 나오라고 외치는 소리가 들린다.\n\n지수가 문손잡이를 잡고 돌아본다. “나오라잖아. 진짜 안 나가?”"
     "when":
       - "conditions":
@@ -44,6 +61,43 @@
         "op": "AND"
       - "op": "EQ"
         "path": "player.roomStay"
+        "value": true
+      - "op": "EQ"
+        "path": "player.roomLooked"
+        "value": false
+      - "op": "LT"
+        "path": "player.minute"
+        "value": 40
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n복도에서 직원이 나오라고 외치는 소리가 들린다.\n\n지수가 문을 조금 열었다가 다시 닫는다. “사람들 다 나가는데.”"
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "world_staffconfirmed_eq_true_18731ed220"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+      - "op": "EQ"
+        "path": "player.roomStay"
+        "value": true
+      - "op": "EQ"
+        "path": "player.roomLooked"
+        "value": false
+      - "op": "GTE"
+        "path": "player.minute"
+        "value": 40
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n복도에서 직원이 나오라고 외치는 소리가 들린다.\n\n지수가 문손잡이를 잡은 채 말한다. “계속 부르잖아. 이제 나가자.”"
+    "when":
+      - "conditions":
+          - "not_world_hallsmoke_eq_true_e4f20fcff0"
+          - "world_staffconfirmed_eq_true_18731ed220"
+          - "world_hallsmoke_eq_false_d4f4abfc5c"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+      - "op": "EQ"
+        "path": "player.roomStay"
+        "value": true
+      - "op": "EQ"
+        "path": "player.roomLooked"
         "value": true
   - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n문 유리창 너머 복도에 연기가 보인다."
     "when":
@@ -59,6 +113,19 @@
           - "not_and_world_staffconfirmed_eq_true_world_hallsmoke_eq__0f1da23644"
           - "player_separated_eq_false_d54977b804"
         "op": "AND"
+      - "op": "LT"
+        "path": "player.minute"
+        "value": 41.5
+  - "text": "반주기는 꺼진 채다. 경보음 사이로 사람들의 말소리가 들린다.\n\n문 유리창 너머 복도에 연기가 보인다.\n\n지수가 문틈을 내려다본다. “연기 들어오면 어떡할 거야?”"
+    "when":
+      - "conditions":
+          - "world_hallsmoke_eq_true_99689a26c4"
+          - "not_and_world_staffconfirmed_eq_true_world_hallsmoke_eq__0f1da23644"
+          - "player_separated_eq_false_d54977b804"
+        "op": "AND"
+      - "op": "GTE"
+        "path": "player.minute"
+        "value": 41.5
 "actions":
   - "use": "leave_d17f5f6c9f"
     "id": "leave"
@@ -121,6 +188,31 @@
           - "op": "EQ"
             "path": "player.separated"
             "value": false
+          - "op": "EQ"
+            "path": "player.roomStay"
+            "value": false
+        "goto": "room_delay"
+      - "text": "“조금만 더.”\n지수는 대답 없이 문 쪽만 본다."
+        "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "path": "player.roomStay"
+            "type": "SET"
+            "value": true
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.roomStay"
+            "value": true
         "goto": "room_delay"
       - "text": "시간이 조금 더 흐른다."
         "effects":

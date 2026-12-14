@@ -2001,6 +2001,76 @@
       - "player_northretried_eq_false_c4fca23c6f"
     "duration": 0.5
     "outcomes":
+      - "text": "“그냥 여기로 내려가면 되잖아.”\n“저쪽 문만 확인해 보고.”\n지수가 열린 계단을 한 번 돌아보고 따라온다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.northKnown"
+            "type": "SET"
+            "value": true
+            "when":
+              - "player_doorreported_eq_true_8846c9d374"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+            "when":
+              - "player_doorreported_eq_true_8846c9d374"
+          - "path": "player.stairCalled"
+            "type": "SET"
+            "value": true
+            "when":
+              - "op": "EQ"
+                "path": "player.southObserved"
+                "value": true
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.obs_southBlocked"
+            "value": false
+          - "op": "EQ"
+            "path": "player.northVisited"
+            "value": false
+        "goto": "north"
+        "narrateEvents":
+          - "fireArrival"
+      - "text": "“아까도 갔다 왔잖아.”\n“손잡이는 안 당겨 봤어.”\n지수가 열린 계단을 한 번 돌아보고 따라온다."
+        "effects":
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": true
+          - "path": "player.northKnown"
+            "type": "SET"
+            "value": true
+            "when":
+              - "player_doorreported_eq_true_8846c9d374"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "북쪽 계단문이 열리지 않는다."
+            "when":
+              - "player_doorreported_eq_true_8846c9d374"
+          - "path": "player.stairCalled"
+            "type": "SET"
+            "value": true
+            "when":
+              - "op": "EQ"
+                "path": "player.southObserved"
+                "value": true
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.obs_southBlocked"
+            "value": false
+          - "op": "EQ"
+            "path": "player.northVisited"
+            "value": true
+        "goto": "north"
+        "narrateEvents":
+          - "fireArrival"
       - "text": "계단문을 닫고 공용홀을 지나 반대편 계단문으로 향한다."
         "effects":
           - "path": "player.southDoorClosed"
@@ -2023,7 +2093,15 @@
               - "op": "EQ"
                 "path": "player.southObserved"
                 "value": true
-        "when": []
+        "when":
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": true
+              - "op": "EQ"
+                "path": "player.obs_southBlocked"
+                "value": true
         "goto": "north"
         "narrateEvents":
           - "fireArrival"
@@ -2074,6 +2152,32 @@
         "value": true
     "duration": 0.5
     "outcomes":
+      - "text": "“여기로 간다고?”\n“한 층이잖아. 금방이야.”\n지수가 소매로 입을 가리고 따라 들어온다.\n연기가 예상보다 짙다. 기침이 터지고 아래가 보이지 않는다."
+        "effects":
+          - "path": "player.exposed"
+            "type": "SET"
+            "value": true
+          - "path": "player.southObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.exposureFrom"
+            "type": "SET"
+            "value": "stairs"
+          - "path": "player.southDoorClosed"
+            "type": "SET"
+            "value": false
+          - "path": "player.stairCalled"
+            "type": "SET"
+            "value": true
+            "when":
+              - "op": "EQ"
+                "path": "player.southObserved"
+                "value": true
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+        "goto": "exposure"
       - "text": "연기가 예상보다 짙다. 기침이 터지고 아래가 보이지 않는다."
         "effects":
           - "path": "player.exposed"
@@ -2095,5 +2199,8 @@
               - "op": "EQ"
                 "path": "player.southObserved"
                 "value": true
-        "when": []
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
         "goto": "exposure"

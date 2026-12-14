@@ -52,6 +52,20 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+      - "op": "EQ"
+        "path": "player.exposureFrom"
+        "value": "stairs"
+  - "text": "지수가 옆에서 숨을 고른다. “괜찮아? 잠깐만 앉아 있자.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+      - "op": "NOT"
+        "condition":
+          "op": "EQ"
+          "path": "player.exposureFrom"
+          "value": "stairs"
   - "text": "계단 쪽에서 들어온 옅은 연기가 공용홀에 남아 있다."
     "when":
       - "player_southdoorclosed_eq_true_d21f4f0964"
@@ -201,12 +215,12 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "“2층 공용홀이에요. 친구랑 둘인데, 둘 다 기침이 계속 나요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 우리를 발견한다."
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 친구랑 둘인데, 둘 다 기침이 계속 나요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 우리를 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"
         "end": "E_INJURY"
-      - "text": "“2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“친구랑 왔는데 떨어졌어요. 어디 있는지 모르겠어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“친구랑 왔는데 떨어졌어요. 어디 있는지 모르겠어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_true_b6009d417c"
@@ -214,7 +228,7 @@
             "path": "player.yuraOutside"
             "value": false
         "end": "E_INJURY"
-      - "text": "“2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“네. 같이 온 친구는 먼저 나갔어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“네. 같이 온 친구는 먼저 나갔어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_true_b6009d417c"
@@ -239,12 +253,12 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "“2층 공용홀이에요. 친구랑 둘인데, 둘 다 기침이 계속 나요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 우리를 발견한다."
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 친구랑 둘인데, 둘 다 기침이 계속 나요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 우리를 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_false_d54977b804"
         "end": "E_INJURY"
-      - "text": "“2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“친구랑 왔는데 떨어졌어요. 어디 있는지 모르겠어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“친구랑 왔는데 떨어졌어요. 어디 있는지 모르겠어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_true_b6009d417c"
@@ -252,7 +266,7 @@
             "path": "player.yuraOutside"
             "value": false
         "end": "E_INJURY"
-      - "text": "“2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“네. 같이 온 친구는 먼저 나갔어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“네. 같이 온 친구는 먼저 나갔어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
         "effects": []
         "when":
           - "player_separated_eq_true_b6009d417c"

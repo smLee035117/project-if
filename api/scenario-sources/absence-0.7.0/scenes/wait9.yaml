@@ -45,7 +45,7 @@
       - "player_separated_eq_true_b6009d417c"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
-  - "text": "휴대전화를 확인한다. 지수에게서 온 연락은 없다."
+  - "text": "지수가 무사히 내려갔는지 알 수 없다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
@@ -124,7 +124,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
       - "or_and_not_player_jeongtogether_eq_true_and_player_repor_7d21b32eae"
-  - "text": "휴대전화를 확인한다. 지수에게서 온 연락은 없다."
+  - "text": "지수가 무사히 내려갔는지 알 수 없다."
     "when":
       - "player_separated_eq_true_b6009d417c"
       - "player_yuraoutside_eq_false_f9510938c5"
@@ -237,7 +237,7 @@
       - "player_separated_eq_true_b6009d417c"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_yuraoutside_eq_true_f23b053209"
-  - "text": "휴대전화를 확인한다. 지수에게서 온 연락은 없다."
+  - "text": "지수가 무사히 내려갔는지 알 수 없다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"

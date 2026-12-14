@@ -52,6 +52,7 @@
   "northReportedOutside": false
   "northRetried": false
   "northSeen": false
+  "northVisited": false
   "obs_alarm": false
   "obs_expired": false
   "obs_fireArrival": false

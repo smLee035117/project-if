@@ -141,6 +141,16 @@
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_37dc3153b5"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
+      - "op": "EQ"
+        "path": "world.alarm"
+        "value": false
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 외투 깃을 여민다.\n\n지수가 카페 쪽을 돌아본다. “진짜 불이었네.”"
+    "when":
+      - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_37dc3153b5"
+      - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
+      - "op": "EQ"
+        "path": "world.alarm"
+        "value": true
   - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_not_world_firearrival_eq_tru_73de007f78"
@@ -211,6 +221,16 @@
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_9ca6359b0b"
       - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
+      - "op": "EQ"
+        "path": "world.alarm"
+        "value": false
+  - "text": "인도에 선다. 차가운 새벽 공기가 느껴진다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 외투 깃을 여민다.\n\n지수가 카페 쪽을 돌아본다. “진짜 불이었네.”"
+    "when":
+      - "and_player_seenfire_eq_true_world_firearrival_eq_true_9ca6359b0b"
+      - "not_or_player_previousscene_eq_outside_player_previoussc_c49b449194"
+      - "op": "EQ"
+        "path": "world.alarm"
+        "value": true
   - "text": "휴대전화를 내려 카페 쪽을 다시 바라본다.\n\n1층 카페에서 연기가 나오는 모습이 보인다.\n\n도로에 소방차가 서 있고 대원들이 움직이고 있다.\n\n지수가 카페 쪽을 바라보고 있다."
     "when":
       - "and_player_seenfire_eq_true_world_firearrival_eq_true_8e4d87cbbd"
@@ -317,7 +337,7 @@
         "type": "SET"
         "value": true
     "outcomes":
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -367,7 +387,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_cd55edac48"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -408,7 +428,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_5cdc1c73f0"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -431,7 +451,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_c8b3d336dc"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -481,7 +501,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_f9cfbd94bc"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -522,7 +542,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_2922299c4e"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -545,7 +565,7 @@
               - "and_player_outsideobserved_eq_false_player_friendlocatio_dfe53fe242"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -589,7 +609,7 @@
               - "and_not_player_outsideobserved_eq_false_world_firevisibl_a9ee86e432"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -624,7 +644,7 @@
               - "and_not_player_outsideobserved_eq_false_world_firevisibl_aa4deef56c"
             "op": "OR"
         "goto": "outside"
-      - "text": "“1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
+      - "text": "건물 이름과 주소를 댄다. “1층 카페에 불이 난 것 같아요. 연기가 밖으로 나오고 있어요.”\n“네, 그 건물은 이미 신고가 들어왔어요. 건물에서 떨어져 계세요.”"
         "effects":
           - "path": "player.outsideGreeting"
             "type": "SET"
@@ -1352,6 +1372,70 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_8a48f54ddb"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_8a48f54ddb"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1399,6 +1483,67 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_cd55edac48"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_cd55edac48"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1440,6 +1585,61 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_8c4f53b527"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_8c4f53b527"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1478,6 +1678,58 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_5cdc1c73f0"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_5cdc1c73f0"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1501,6 +1753,43 @@
             "type": "SET_FROM"
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_246081a151"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_246081a151"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1521,6 +1810,40 @@
             "type": "SET_FROM"
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_c8b3d336dc"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_c8b3d336dc"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1571,6 +1894,70 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_1111cc71d2"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_1111cc71d2"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1618,6 +2005,67 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_f9cfbd94bc"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_f9cfbd94bc"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1659,6 +2107,61 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_ea5b16fd0f"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_ea5b16fd0f"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1697,6 +2200,58 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_2922299c4e"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_2922299c4e"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1720,6 +2275,43 @@
             "type": "SET_FROM"
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_88ce0242c1"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_88ce0242c1"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1740,6 +2332,40 @@
             "type": "SET_FROM"
         "when":
           - "and_player_outsideobserved_eq_false_player_friendlocatio_dfe53fe242"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": true
+          - "path": "player.outsideObserved"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendExpectedLocation"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_outsideobserved_eq_false_player_friendlocatio_dfe53fe242"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1784,6 +2410,64 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_not_player_outsideobserved_eq_false_world_firevisibl_5a6a5c5552"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_5a6a5c5552"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1825,6 +2509,61 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_not_player_outsideobserved_eq_false_world_firevisibl_a9ee86e432"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.friendKnows"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendLocation"
+            "type": "SET"
+            "value": true
+          - "path": "player.friendSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_a9ee86e432"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1860,6 +2599,55 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_not_player_outsideobserved_eq_false_world_firevisibl_2efd18c363"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_2efd18c363"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1892,6 +2680,52 @@
             "value": "1층 카페에서 연기를 직접 보았다."
         "when":
           - "and_not_player_outsideobserved_eq_false_world_firevisibl_aa4deef56c"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.seenFire"
+            "type": "SET"
+            "value": true
+          - "path": "player.heard"
+            "type": "SET"
+            "value": true
+          - "path": "player.locationHeard"
+            "type": "SET"
+            "value": true
+          - "path": "player.fireSource"
+            "type": "SET"
+            "value": "direct"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페 화재에 관한 정보를 들었다."
+          - "path": "knowledge.knownFacts"
+            "type": "APPEND_UNIQUE"
+            "value": "1층 카페에서 연기를 직접 보았다."
+        "when":
+          - "and_not_player_outsideobserved_eq_false_world_firevisibl_aa4deef56c"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1909,6 +2743,37 @@
             "type": "SET_FROM"
         "when":
           - "and_not_player_outsideobserved_eq_false_not_world_firevi_86f3c2cdea"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsReport"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_outsideobserved_eq_false_not_world_firevi_86f3c2cdea"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
       - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다."
         "effects":
@@ -1923,6 +2788,34 @@
             "type": "SET_FROM"
         "when":
           - "and_not_player_outsideobserved_eq_false_not_world_firevi_3b9dcabd0a"
+          - "op": "OR"
+            "conditions":
+              - "op": "EQ"
+                "path": "player.separated"
+                "value": false
+              - "op": "EQ"
+                "path": "player.yuraContact"
+                "value": true
+        "goto": "outside"
+      - "text": "마지막으로 본 위치와 시간을 말하고 현재 위치는 모른다고 덧붙인다. 대원이 방 번호를 다시 확인한다.\n“같이 온 친구도 먼저 내려갔는데 안 보여요.”\n“나오신 분들은 길 건너에 모여 계세요. 거기부터 찾아보세요.”"
+        "effects":
+          - "path": "player.outsideGreeting"
+            "type": "SET"
+            "value": false
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.fireArrival"
+            "path": "player.obs_fireArrival"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_player_outsideobserved_eq_false_not_world_firevi_3b9dcabd0a"
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.yuraContact"
+            "value": false
         "goto": "outside"
   - "id": "find"
     "text": "지수가 있는지 안전한 장소에서 확인한다."

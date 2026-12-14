@@ -27,6 +27,35 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "player_previousscene_eq_north_e446b3f9f6"
       - "or_and_not_or_and_player_northknown_eq_true_player_north_6c6f846493"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_previousscene_eq_north_e446b3f9f6"
+      - "or_and_not_or_and_player_northknown_eq_true_player_north_6c6f846493"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_previousscene_eq_north_e446b3f9f6"
+      - "or_and_not_or_and_player_northknown_eq_true_player_north_6c6f846493"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "not_player_doorreported_eq_true_304902f745"
@@ -63,6 +92,39 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수가 문을 위아래로 훑어본다."
     "when":
       - "player_northretried_eq_false_c4fca23c6f"
@@ -72,6 +134,39 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northknown_eq_true_and_player_doorrepo_2e1181be0f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "문이 열리지 않았던 것이 떠오른다."
     "when":
       - "not_player_doorreported_eq_true_304902f745"
@@ -127,6 +222,43 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_doorreported_eq_true_8846c9d374"
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_northknown_eq_true_9179a6ac8a"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_doorreported_eq_true_8846c9d374"
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_northknown_eq_true_9179a6ac8a"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수가 문을 위아래로 훑어본다."
     "when":
       - "player_doorreported_eq_true_8846c9d374"
@@ -138,6 +270,43 @@
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
       - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_doorreported_eq_true_8846c9d374"
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_northknown_eq_true_9179a6ac8a"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_doorreported_eq_true_8846c9d374"
+      - "player_northretried_eq_false_c4fca23c6f"
+      - "player_northknown_eq_true_9179a6ac8a"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "or_and_not_player_northseen_eq_false_and_player_northsee_67b538989e"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n손잡이를 움직여도 방화문이 열리지 않는다."
     "when":
       - "and_player_doorreported_eq_true_player_northretried_eq_t_392ccfcaa3"
@@ -168,17 +337,96 @@
       - "player_southobserved_eq_true_e222921177"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "남쪽 계단에 연기가 올라오는 것을 이미 확인했다. 반대편 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
+      - "player_southobserved_eq_true_e222921177"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수가 문을 위아래로 훑어본다."
     "when":
       - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
       - "not_player_southobserved_eq_true_53dc5d198e"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "player_northretried_eq_true_90d33c53f5"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "북쪽 계단문 앞에 선다. 문 위에 초록색 비상구 등이 켜져 있다.\n\n손잡이를 움직여도 방화문이 열리지 않는다.\n\n지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "and_player_doorreported_eq_true_player_northretried_eq_t_c214cb630b"
+      - "not_player_southobserved_eq_true_53dc5d198e"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "player_northretried_eq_true_90d33c53f5"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "지수가 문을 위아래로 훑어본다."
     "when":
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "or_and_not_or_and_not_not_0f26011055"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "or_and_not_or_and_not_not_0f26011055"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "or_and_not_or_and_not_not_0f26011055"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "not_player_northretried_eq_true_d861936e87"
@@ -218,6 +466,31 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "or_and_not_or_and_not_player_northretried_eq_true_b3974cdf14"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "or_and_not_or_and_not_player_northretried_eq_true_b3974cdf14"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "or_and_not_or_and_not_player_northretried_eq_true_b3974cdf14"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
   - "text": "북쪽 문이 열리지 않는다고 들었던 것이 떠오른다."
     "when":
       - "player_doorreported_eq_true_8846c9d374"
@@ -253,6 +526,37 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_player_previousscene_eq_north_fd186424ee"
       - "or_and_not_or_and_player_northknown_eq_true_player_north_8877d7584f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": false
+  - "text": "지수가 손잡이를 가리킨다. “한번 당겨 봐.”"
+    "when":
+      - "player_doorreported_eq_true_8846c9d374"
+      - "not_player_northretried_eq_true_d861936e87"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "or_and_not_or_and_player_northknown_eq_true_player_north_8877d7584f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": false
+      - "op": "EQ"
+        "path": "player.northVisited"
+        "value": true
+  - "text": "지수도 손잡이를 당겨 본다. “진짜 안 열리네.”"
+    "when":
+      - "player_doorreported_eq_true_8846c9d374"
+      - "not_player_northretried_eq_true_d861936e87"
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_player_previousscene_eq_north_fd186424ee"
+      - "or_and_not_or_and_player_northknown_eq_true_player_north_8877d7584f"
+      - "op": "EQ"
+        "path": "player.northRetried"
+        "value": true
 "actions":
   - "id": "try"
     "text": "문을 직접 열어본다."
@@ -310,6 +614,9 @@
             "type": "SET_FROM"
             "when":
               - "world_southblocked_eq_true_244110738a"
+          - "path": "player.northVisited"
+            "type": "SET"
+            "value": true
         "when":
           - "op": "EQ"
             "path": "player.separated"
@@ -346,6 +653,9 @@
             "type": "SET_FROM"
             "when":
               - "world_southblocked_eq_true_244110738a"
+          - "path": "player.northVisited"
+            "type": "SET"
+            "value": true
         "when":
           - "op": "EQ"
             "path": "player.separated"
@@ -382,6 +692,9 @@
             "type": "SET_FROM"
             "when":
               - "world_southblocked_eq_true_244110738a"
+          - "path": "player.northVisited"
+            "type": "SET"
+            "value": true
         "when":
           - "op": "EQ"
             "path": "player.separated"

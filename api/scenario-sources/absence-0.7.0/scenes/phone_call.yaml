@@ -1,7 +1,7 @@
 "id": "phone_call"
 "location": "2층 · 공용홀"
 "fragments":
-  - "text": "손을 씻고 나오는데 PC방 앞에서 전화벨이 울린다."
+  - "text": "손을 씻고 나오는데 PC방 앞에서 휴대전화 벨소리가 들린다."
     "when":
       - { "op": "EQ", "path": "player.waitedReply", "value": false }
   - "text": "단톡방에는 답이 없다. 대신 전화벨이 울린다."
