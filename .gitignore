@@ -5,7 +5,6 @@ dist/
 !.env.example
 !.env.docker.example
 *.log
-hello.js
 
 # TypeScript incremental build cache
 *.tsbuildinfo
