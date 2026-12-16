@@ -262,6 +262,51 @@ describe('PlayPage', () => {
     expect(executeAction).toHaveBeenCalledExactlyOnceWith(PLAY_ID, 'tell_later', 0)
   })
 
+  it('사진 없이 읽기를 고르면 사진과 계속 단계 없이 이어서 읽고, 다시 열어도 유지한다', async () => {
+    const user = userEvent.setup()
+    const roomLine = '“아직 시간 남았는데?”'
+    const hallLine = '공용홀로 나오자 PC방에서 사람들이 나온다.'
+    const hallDescription = '남쪽 계단문 앞에서 지수가 멈춘다.'
+    const actionText = '“가방 들어. 나가면서 말할게.”'
+    vi.mocked(getPlay).mockResolvedValue(makeView({
+      scenarioId: 'absence_01', currentSceneId: 'room_call',
+      actions: [{ id: 'tell_later', text: actionText, available: true }],
+    }))
+    vi.mocked(executeAction).mockResolvedValue({
+      view: makeView({
+        scenarioId: 'absence_01', version: 1, currentSceneId: 'stair_door', sceneDescription: hallDescription,
+      }),
+      resultText: `${roomLine}\n${hallLine}`,
+      notice: null,
+    })
+
+    try {
+      const { unmount } = renderPlayPage()
+      expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
+      await user.click(screen.getByText('메뉴'))
+      await user.click(screen.getByRole('button', { name: '사진 없이 읽기' }))
+
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      expect(screen.getByText('2층 · 9번 방')).toBeVisible()
+      await user.click(screen.getByRole('button', { name: actionText }))
+      expect(await screen.findByText(hallDescription)).toBeVisible()
+      expect(screen.getByText(`${roomLine}\n${hallLine}`, { normalizer: (text) => text })).toBeVisible()
+      expect(screen.queryByRole('button', { name: '계속' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+
+      unmount()
+      renderPlayPage()
+      expect(await screen.findByText('2층 · 9번 방')).toBeVisible()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      await user.click(screen.getByText('메뉴'))
+      await user.click(screen.getByRole('button', { name: '사진 다시 보기' }))
+      expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
+      expect(window.localStorage.getItem('project-if:scene-photos')).toBeNull()
+    } finally {
+      window.localStorage.clear()
+    }
+  })
+
   it('행동 실행 후 장면과 결과를 갱신하고 내부 상태는 표시하지 않는다', async () => {
     const user = userEvent.setup()
 

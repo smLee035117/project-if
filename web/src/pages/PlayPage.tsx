@@ -12,6 +12,7 @@ import type { PlayViewV2 } from '../types/play'
 import EndingView from '../components/EndingView'
 import PlayStage from '../components/PlayStage'
 import { getSceneArt, getSceneTransition, showsNorthDoorNotice } from '../features/scene-art'
+import { usePhotosEnabled } from '../features/photo-preference'
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
@@ -54,6 +55,7 @@ function PlaySession({ playId }: { playId: string }) {
   const [lastFromSceneId, setLastFromSceneId] = useState<string>()
   const [readTransitionVersion, setReadTransitionVersion] = useState<number>()
   const [northDoorNoticeSeen, setNorthDoorNoticeSeen] = useState(false)
+  const [photosEnabled, togglePhotos] = usePhotosEnabled()
 
   const requestLock = useRef(false)
 
@@ -210,14 +212,18 @@ function PlaySession({ playId }: { playId: string }) {
     )
   }
 
-  const transition = getSceneTransition(view, resultText, lastActionId, lastFromSceneId)
+  // Transitions only keep a result on the photo of the place it happened; without photos, read straight through.
+  const transition = photosEnabled ? getSceneTransition(view, resultText, lastActionId, lastFromSceneId) : undefined
   const showTransition = transition && readTransitionVersion !== view.version
   const art = showTransition ? transition.art : getSceneArt(view, northDoorNoticeSeen)
   return (
     <PlayStage
-      key={art?.file ?? 'no-art'}
+      key={photosEnabled ? art?.file ?? 'no-art' : 'photos-off'}
       view={view}
-      art={art}
+      art={photosEnabled ? art : undefined}
+      location={art?.location}
+      photosEnabled={photosEnabled}
+      onTogglePhotos={togglePhotos}
       description={showTransition ? transition.description : transition?.arrivalDescription ?? view.sceneDescription}
       result={transition ? (showTransition ? transition.result : transition.arrivalResult ?? null) : resultText}
       busy={busy}

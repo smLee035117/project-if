@@ -7,6 +7,9 @@ import StoryPanel from './StoryPanel'
 interface PlayStageProps {
   view: PlayViewV2
   art: ReturnType<typeof getSceneArt>
+  location?: string
+  photosEnabled: boolean
+  onTogglePhotos: () => void
   description: string
   result: string | null
   busy: boolean
@@ -31,7 +34,7 @@ function loadPaperArt() {
   )).then((parts) => parts.every(Boolean))
 }
 
-export default function PlayStage({ view, art, description, result, busy, error, notice, onAction, onContinue, onGiveUp, onRefresh }: PlayStageProps) {
+export default function PlayStage({ view, art, location, photosEnabled, onTogglePhotos, description, result, busy, error, notice, onAction, onContinue, onGiveUp, onRefresh }: PlayStageProps) {
   const [photo, setPhoto] = useState<'loading' | 'holding' | 'ready' | 'unavailable'>(art ? 'loading' : 'unavailable')
   const [paperReady, setPaperReady] = useState(false)
   const [backgroundOnly, setBackgroundOnly] = useState(false)
@@ -72,7 +75,7 @@ export default function PlayStage({ view, art, description, result, busy, error,
   return (
     <main className={`play-screen${paperReady ? ' play-paper-ready' : ''}`} onDragStart={(event) => event.preventDefault()}>
       <header className="play-header">
-        <span>{art?.location ?? view.scenarioTitle}</span>
+        <span>{location ?? view.scenarioTitle}</span>
         <div className="play-tools">
           {hasPhoto && (
             <button className="play-eye" type="button" aria-label={eyeLabel} title={eyeLabel}
@@ -95,6 +98,9 @@ export default function PlayStage({ view, art, description, result, busy, error,
             <summary>메뉴</summary>
             <div>
               <Link to="/">시작 화면</Link>
+              <button type="button" onClick={onTogglePhotos}>
+                {photosEnabled ? '사진 없이 읽기' : '사진 다시 보기'}
+              </button>
               <button type="button" disabled={busy || Boolean(error)} onClick={onGiveUp}>플레이 포기</button>
             </div>
           </details>
