@@ -1682,9 +1682,40 @@
         "goto": "late_hall"
         "narrateEvents":
           - "fireArrival"
+  - "id": "go_room"
+    "text": "직원에게 묻지 않고 객실로 향한다."
+    "when":
+      - "conditions":
+          - "op": "EQ"
+            "path": "player.obs_staffEvacuated"
+            "value": false
+          - "player_askedshelter_eq_false_6d6bc7e9cd"
+          - "player_southobserved_eq_true_e222921177"
+        "op": "AND"
+    "duration": 0
+    "effects":
+      - "path": "player.askedShelter"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "직원에게는 묻지 않고 안쪽 복도를 본다."
+        "effects": []
+        "when": []
+        "goto": "late_hall"
   - "id": "own"
     "text": "이용하던 9번 방으로 돌아가 문을 닫는다."
-    "when": []
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "EQ"
+            "path": "player.askedShelter"
+            "value": true
+          - "op": "EQ"
+            "path": "player.obs_staffEvacuated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.southObserved"
+            "value": false
     "duration": 0.25
     "outcomes":
       - "text": "복도를 지나 9번 방까지 간다. 지수가 문을 열고 나를 먼저 들여보낸다."
@@ -1845,7 +1876,18 @@
         "goto": "shelter9"
   - "id": "near"
     "text": "가까운 7번 방으로 간다."
-    "when": []
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "EQ"
+            "path": "player.askedShelter"
+            "value": true
+          - "op": "EQ"
+            "path": "player.obs_staffEvacuated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.southObserved"
+            "value": false
     "duration": 0.25
     "effects":
       - "path": "player.room"

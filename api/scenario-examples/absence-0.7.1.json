@@ -214948,6 +214948,50 @@
           ]
         },
         {
+          "durationMinutes": 0,
+          "id": "go_room",
+          "outcomes": [
+            {
+              "effects": [
+                {
+                  "path": "player.askedShelter",
+                  "type": "SET",
+                  "value": true
+                }
+              ],
+              "resultText": "직원에게는 묻지 않고 안쪽 복도를 본다.",
+              "transition": {
+                "sceneId": "late_hall",
+                "type": "GOTO"
+              },
+              "when": []
+            }
+          ],
+          "text": "직원에게 묻지 않고 객실로 향한다.",
+          "when": [
+            {
+              "conditions": [
+                {
+                  "op": "EQ",
+                  "path": "player.obs_staffEvacuated",
+                  "value": false
+                },
+                {
+                  "op": "EQ",
+                  "path": "player.askedShelter",
+                  "value": false
+                },
+                {
+                  "op": "EQ",
+                  "path": "player.southObserved",
+                  "value": true
+                }
+              ],
+              "op": "AND"
+            }
+          ]
+        },
+        {
           "durationMinutes": 0.25,
           "id": "own",
           "outcomes": [
@@ -215245,7 +215289,28 @@
             }
           ],
           "text": "이용하던 9번 방으로 돌아가 문을 닫는다.",
-          "when": []
+          "when": [
+            {
+              "conditions": [
+                {
+                  "op": "EQ",
+                  "path": "player.askedShelter",
+                  "value": true
+                },
+                {
+                  "op": "EQ",
+                  "path": "player.obs_staffEvacuated",
+                  "value": true
+                },
+                {
+                  "op": "EQ",
+                  "path": "player.southObserved",
+                  "value": false
+                }
+              ],
+              "op": "OR"
+            }
+          ]
         },
         {
           "durationMinutes": 0.25,
@@ -216079,7 +216144,28 @@
             }
           ],
           "text": "가까운 7번 방으로 간다.",
-          "when": []
+          "when": [
+            {
+              "conditions": [
+                {
+                  "op": "EQ",
+                  "path": "player.askedShelter",
+                  "value": true
+                },
+                {
+                  "op": "EQ",
+                  "path": "player.obs_staffEvacuated",
+                  "value": true
+                },
+                {
+                  "op": "EQ",
+                  "path": "player.southObserved",
+                  "value": false
+                }
+              ],
+              "op": "OR"
+            }
+          ]
         },
         {
           "durationMinutes": 0.25,
@@ -249708,7 +249794,7 @@
           ]
         },
         {
-          "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”",
+          "text": "지수가 문 쪽을 바라본다. “방 번호 말했으니까 이리로 오겠지?”",
           "when": [
             {
               "op": "EQ",
@@ -250825,7 +250911,7 @@
           ]
         },
         {
-          "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”",
+          "text": "지수가 문 쪽을 바라본다. “방 번호 말했으니까 이리로 오겠지?”",
           "when": [
             {
               "op": "EQ",
@@ -266086,7 +266172,7 @@
           ]
         },
         {
-          "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”",
+          "text": "지수가 문 쪽을 바라본다. “방 번호 말했으니까 이리로 오겠지?”",
           "when": [
             {
               "op": "EQ",
@@ -267203,7 +267289,7 @@
           ]
         },
         {
-          "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”",
+          "text": "지수가 문 쪽을 바라본다. “방 번호 말했으니까 이리로 오겠지?”",
           "when": [
             {
               "op": "EQ",
@@ -319784,7 +319870,7 @@
           "when": []
         }
       ],
-      "description": "금요일 새벽. 지수와 건물 앞에서 만났다.\n“현서야, 몇 곡만 부르고 갈까?”\n코인노래방은 2층이다.",
+      "description": "금요일 새벽. 지수와 건물 앞에서 만났다.\n“몇 곡만 부르고 갈까?”\n코인노래방은 2층이다.",
       "id": "building_entry",
       "location": "건물 앞"
     },
@@ -359578,5 +359664,5 @@
     }
   ],
   "title": "부재중",
-  "version": "0.7.0"
+  "version": "0.7.1"
 }

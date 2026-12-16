@@ -1,13 +1,13 @@
-"id": "wait7"
-"location": "2층 · 7번 방"
+"id": "wait9"
+"location": "2층 · 9번 방"
 "fragments":
   - "text": "경보음이 계속 들린다. 복도에서는 다른 소리가 나지 않는다."
     "when":
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_298a2973fa"
   - "text": "경보음 사이로 문 앞을 지나가는 발소리가 들렸다가 멀어진다. 방 안도 처음보다 답답하게 느껴진다."
     "when":
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
       - "op": "OR"
         "conditions":
           - "op": "AND"
@@ -24,7 +24,7 @@
                             "conditions":
                               - "player_reportcomplete_eq_true_dc876ad0e1"
                               - "player_separated_eq_false_d54977b804"
-                              - "or_player_previousscene_eq_wait7_not_and_113d9eb67a"
+                              - "or_player_previousscene_eq_wait9_not_and_61df38d97a"
                           - "or_not_player_separated_eq_false_not_player_reportcomple_7514886b7d"
                   - "and_player_separated_eq_true_player_yuraoutside_eq_true_32bd10a2bb"
           - "and_player_separated_eq_true_player_yuraoutside_eq_false_e2d453f99e"
@@ -32,12 +32,12 @@
     "when":
       - "and_not_player_reportcomplete_eq_true_not_player_jeongto_c0fd4b42d1"
       - "player_exposed_eq_true_1d420d28b1"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
   - "text": "연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "and_not_player_reportcomplete_eq_true_not_player_jeongto_c0fd4b42d1"
       - "player_exposed_eq_true_1d420d28b1"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
   - "text": "지수가 밖으로 나갔다는 연락을 받았다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
@@ -54,7 +54,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "op": "NEQ"
         "path": "player.previousScene"
-        "value": "wait7"
+        "value": "wait9"
   - "text": "지수가 문 쪽에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
@@ -62,7 +62,7 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
   - "text": "지수가 경보음 사이로 들려오는 소리에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
@@ -70,18 +70,18 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
   - "text": "손님도 조용히 문 쪽을 살핀다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "player_jeongtogether_eq_true_549e488bac"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_298a2973fa"
   - "text": "손님이 마른기침을 하며 “소방관 온 거 아닙니까?”라고 묻는다. 복도의 발소리가 누구의 것인지는 아직 알 수 없다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
       - "player_jeongtogether_eq_true_549e488bac"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_298a2973fa"
   - "text": "상황요원에게 객실 번호와 인원을 전달했다."
     "when":
@@ -98,25 +98,25 @@
                       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
                       - "op": "OR"
                         "conditions":
-                          - "player_previousscene_eq_wait7_4e258f449d"
+                          - "player_previousscene_eq_wait9_e6d25396da"
                           - "op": "OR"
                             "conditions":
                               - "not_player_separated_eq_false_e670209e1a"
                               - "op": "AND"
                                 "conditions":
                                   - "player_separated_eq_false_d54977b804"
-                                  - "not_and_player_previousscene_eq_wait7_player_reportcompl_0a569a7da5"
+                                  - "not_and_player_previousscene_eq_wait9_player_reportcompl_0098e0d6f6"
                   - "and_player_separated_eq_true_player_yuraoutside_eq_true_32bd10a2bb"
           - "and_player_separated_eq_true_player_yuraoutside_eq_false_e2d453f99e"
   - "text": "기침이 아직 가라앉지 않는다."
     "when":
       - "player_exposed_eq_true_1d420d28b1"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
       - "or_and_not_or_and_player_reportcomplete_eq_true_not_50ba6e254a"
   - "text": "연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "player_exposed_eq_true_1d420d28b1"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
       - "or_and_not_or_and_player_reportcomplete_eq_true_not_50ba6e254a"
   - "text": "지수가 밖으로 나갔다는 연락을 받았다."
     "when":
@@ -132,7 +132,7 @@
       - "or_and_not_player_jeongtogether_eq_true_and_player_repor_7d21b32eae"
       - "op": "NEQ"
         "path": "player.previousScene"
-        "value": "wait7"
+        "value": "wait9"
   - "text": "지수가 문 쪽에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
@@ -140,7 +140,7 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
   - "text": "지수가 경보음 사이로 들려오는 소리에 귀를 기울인다."
     "when":
       - "not_player_reportcomplete_eq_true_7ef2369366"
@@ -148,7 +148,7 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
   - "text": "지수가 내 쪽을 바라본다. 함께 문 밖의 소리를 기다린다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
@@ -156,26 +156,26 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”"
+      - "player_previousscene_eq_wait9_e6d25396da"
+  - "text": "지수가 문 쪽을 바라본다. “방 번호 말했으니까 이리로 오겠지?”"
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "not_player_jeongtogether_eq_true_8b109bbe5c"
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "not_and_player_previousscene_eq_wait7_player_reportcompl_0a569a7da5"
+      - "not_and_player_previousscene_eq_wait9_player_reportcompl_0098e0d6f6"
   - "text": "손님도 조용히 문 쪽을 살핀다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_298a2973fa"
   - "text": "손님이 마른기침을 하며 “소방관 온 거 아닙니까?”라고 묻는다. 복도의 발소리가 누구의 것인지는 아직 알 수 없다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
       - "op": "OR"
         "conditions":
           - "op": "AND"
@@ -191,19 +191,19 @@
                           - "op": "AND"
                             "conditions":
                               - "player_separated_eq_false_d54977b804"
-                              - "or_player_previousscene_eq_wait7_not_and_113d9eb67a"
+                              - "or_player_previousscene_eq_wait9_not_and_61df38d97a"
                           - "not_player_separated_eq_false_e670209e1a"
                   - "and_player_separated_eq_true_player_yuraoutside_eq_true_32bd10a2bb"
           - "and_player_separated_eq_true_player_yuraoutside_eq_false_e2d453f99e"
   - "text": "기침이 아직 가라앉지 않는다."
     "when":
       - "player_exposed_eq_true_1d420d28b1"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_9aeae67d1a"
   - "text": "연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "player_exposed_eq_true_1d420d28b1"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
       - "op": "OR"
         "conditions":
           - "op": "AND"
@@ -225,7 +225,7 @@
                                     "conditions":
                                       - "player_reportcomplete_eq_true_dc876ad0e1"
                                       - "not_player_jeongtogether_eq_true_8b109bbe5c"
-                                      - "or_player_previousscene_eq_wait7_not_and_113d9eb67a"
+                                      - "or_player_previousscene_eq_wait9_not_and_61df38d97a"
                                   - "and_not_player_reportcomplete_eq_true_player_jeongtogeth_511ee5813a"
                           - "and_player_reportcomplete_eq_true_player_jeongtogether_e_fded90a64b"
                   - "and_player_separated_eq_true_player_yuraoutside_eq_true_7f58816e82"
@@ -246,7 +246,7 @@
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
       - "op": "NEQ"
         "path": "player.previousScene"
-        "value": "wait7"
+        "value": "wait9"
   - "text": "지수가 내 쪽을 바라본다. 함께 문 밖의 소리를 기다린다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
@@ -254,28 +254,28 @@
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "player_previousscene_eq_wait7_4e258f449d"
-  - "text": "지수가 문 쪽을 바라본다. “우리 방 번호도 말했지?”"
+      - "player_previousscene_eq_wait9_e6d25396da"
+  - "text": "지수가 문 쪽을 바라본다. “방 번호 말했으니까 이리로 오겠지?”"
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
       - "player_separated_eq_false_d54977b804"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-      - "not_and_player_previousscene_eq_wait7_player_reportcompl_0a569a7da5"
+      - "not_and_player_previousscene_eq_wait9_player_reportcompl_0098e0d6f6"
   - "text": "기침이 아직 가라앉지 않는다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
       - "player_exposed_eq_true_1d420d28b1"
-      - "player_previousscene_eq_wait7_4e258f449d"
+      - "player_previousscene_eq_wait9_e6d25396da"
       - "or_and_not_or_and_player_separated_eq_true_player_yuraou_7350f54871"
   - "text": "연기를 마신 탓에 목이 따갑고 기침이 난다."
     "when":
       - "player_reportcomplete_eq_true_dc876ad0e1"
       - "player_jeongtogether_eq_true_549e488bac"
       - "player_exposed_eq_true_1d420d28b1"
-      - "not_player_previousscene_eq_wait7_88b77320b7"
+      - "not_player_previousscene_eq_wait9_1285a30d66"
       - "op": "OR"
         "conditions":
           - "op": "AND"
@@ -287,7 +287,7 @@
                     "conditions":
                       - "player_separated_eq_false_d54977b804"
                       - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
-                      - "or_player_previousscene_eq_wait7_not_and_113d9eb67a"
+                      - "or_player_previousscene_eq_wait9_not_and_61df38d97a"
                   - "and_player_separated_eq_true_player_yuraoutside_eq_true_32bd10a2bb"
           - "and_player_separated_eq_true_player_yuraoutside_eq_false_e2d453f99e"
 "actions":
@@ -298,7 +298,84 @@
         "path": "player.reportComplete"
         "value": false
     "duration": 1.25
-    "outcomes": "call_for_rescue_from_7"
+    "outcomes": "call_for_rescue_from_9"
+  - "id": "other"
+    "text": "119에 다시 전화해 7번 방에도 손님이 있었다고 알린다."
+    "when":
+      - "conditions":
+          - "player_jeongseen_eq_true_4b4fa1fcf2"
+          - "player_jeongtogether_eq_false_d1efad0263"
+          - "player_reportcomplete_eq_true_dc876ad0e1"
+          - "player_otherreported_eq_false_033f059cac"
+        "op": "AND"
+    "duration": 0.5
+    "effects":
+      - "path": "player.otherReported"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방에도 한 분 남아 있어요.”\n“네, 같이 전달할게요.”"
+        "effects": []
+        "when":
+          - "conditions":
+              - "end_minute_gte_42_5_229a8a58f8"
+              - "conditions":
+                  - "not_end_minute_gte_42_5_4c7baf38cf"
+                  - "world_rescuesearch_eq_true_21a3574aae"
+                "op": "AND"
+            "op": "OR"
+          - "op": "EQ"
+            "path": "player.jeongStay"
+            "value": true
+        "goto": "rescue9"
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방 앞에서도 손님 한 분을 봤어요. 지금은 어디 계신지 모르겠어요.”\n“네, 같이 전달할게요.”"
+        "effects": []
+        "when":
+          - "conditions":
+              - "end_minute_gte_42_5_229a8a58f8"
+              - "conditions":
+                  - "not_end_minute_gte_42_5_4c7baf38cf"
+                  - "world_rescuesearch_eq_true_21a3574aae"
+                "op": "AND"
+            "op": "OR"
+          - "op": "EQ"
+            "path": "player.jeongStay"
+            "value": false
+        "goto": "rescue9"
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방에도 한 분 남아 있어요.”\n“네, 같이 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_end_minute_gte_42_5_4c7baf38cf"
+              - "not_world_rescuesearch_eq_true_6f3b88cf68"
+            "op": "AND"
+          - "op": "EQ"
+            "path": "player.jeongStay"
+            "value": true
+        "goto": "wait9"
+      - "text": "“아까 9번 방에서 신고한 사람인데요. 7번 방 앞에서도 손님 한 분을 봤어요. 지금은 어디 계신지 모르겠어요.”\n“네, 같이 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "conditions":
+              - "not_end_minute_gte_42_5_4c7baf38cf"
+              - "not_world_rescuesearch_eq_true_6f3b88cf68"
+            "op": "AND"
+          - "op": "EQ"
+            "path": "player.jeongStay"
+            "value": false
+        "goto": "wait9"
   - "id": "answer"
     "text": "문을 닫은 상태에서 안에 사람이 있다고 소리친다."
     "when":
@@ -315,7 +392,7 @@
         "effects": []
         "when":
           - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
-        "goto": "rescue7"
+        "goto": "rescue9"
       - "text": "문은 닫아 둔 채 복도를 향해 “여기 사람 있어요!”라고 외친다. 잠시 귀를 기울이지만 대답은 들리지 않는다."
         "effects":
           - "from":
@@ -326,7 +403,7 @@
             "type": "SET_FROM"
         "when":
           - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
-        "goto": "wait7"
+        "goto": "wait9"
   - "id": "wait"
     "text": "현재 위치에서 구조를 기다린다."
     "when": []
@@ -336,7 +413,7 @@
         "effects": []
         "when":
           - "or_and_player_reportcomplete_eq_true_end_minute_gte_42_5_01146496db"
-        "goto": "rescue7"
+        "goto": "rescue9"
       - "text": "시간이 조금 더 흐른다."
         "effects":
           - "from":
@@ -347,14 +424,14 @@
             "type": "SET_FROM"
         "when":
           - "and_not_and_not_world_rescuesearch_eq_true_a28c04bd63"
-        "goto": "wait7"
+        "goto": "wait9"
   - "id": "risk"
     "text": "문을 열고 복도로 나가 누가 있는지 확인한다."
     "when":
       - "player_obs_hallsmoke_eq_true_5c39eb6cde"
     "duration": 0.5
     "outcomes":
-      - "text": "7번 방 손님이 말한다. “저는 여기 있을게요.” 문을 열자 복도에 연기가 퍼져 있다. 사람은 보이지 않는다. 목이 따갑고 기침이 난다."
+      - "text": "문을 열자 복도에 연기가 퍼져 있다. 사람은 보이지 않는다. 목이 따갑고 기침이 난다."
         "effects":
           - "path": "player.exposed"
             "type": "SET"
@@ -362,8 +439,5 @@
           - "path": "player.exposureFrom"
             "type": "SET"
             "value": "room"
-          - "path": "player.jeongTogether"
-            "type": "SET"
-            "value": false
         "when": []
         "goto": "exposure"
