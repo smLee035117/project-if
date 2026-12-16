@@ -337,6 +337,22 @@ export class RedisService
       await this.client.del(key);
   }
 
+  async scanPlayIdsV2(): Promise<string[]> {
+      const prefix = 'play:v2:';
+      const playIds = new Set<string>();
+
+      for await (const keys of this.client.scanIterator({
+          MATCH: `${prefix}*`,
+          COUNT: 100,
+      })) {
+          for (const key of keys) {
+              playIds.add(key.slice(prefix.length));
+          }
+      }
+
+      return [...playIds];
+  }
+
   async scanPendingPlayIdsV2(): Promise<string[]> {
       const prefix = 'pending:v2:play-result:';
       const playIds = new Set<string>();

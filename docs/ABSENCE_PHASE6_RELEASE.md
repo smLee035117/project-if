@@ -1,18 +1,20 @@
 # 부재중 Phase 6 공개 버전 전환
 
-개발 브랜치의 `absence_01.currentVersion`은 `0.7.0`이다. 레지스트리는 세 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
+개발 브랜치의 `absence_01.currentVersion`은 `0.7.1`이다. 레지스트리는 세 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
 
 | 버전 | 등록 파일 | SHA-256 |
 | --- | --- | --- |
 | `0.6.0-candidate.8.1` | `data/absence_01.json` | `3d7bb68cdacde579fdcafdee250bc2897047ee4773980d0a1d78657823a68add` |
 | `0.6.0` | `data/versions/absence_01/0.6.0.json` | `2bc0a772667ca59ac28bd0296f4c8f5a4aa48b5855a500bb6175e19536db60f8` |
-| `0.7.0` | `data/versions/absence_01/0.7.0.json` | `11bd44ccb271bcb1a3ca95d883ea5ab668b75b85990940a2d1658e8f0764e525` |
+| `0.7.1` | `data/versions/absence_01/0.7.1.json` | `94c72777e44df0f9d684f4583a17b7a8016f9acdaae3582a1978d6cc31bb9eb2` |
 
-`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. `0.7.0` 파일은 `api/scenario-sources/absence-0.7.0/`에서 생성한 `api/scenario-examples/absence-0.7.0.json`과 같다. `scenario:check-absence`는 현재 버전인 `0.7.0`을 검사한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
+`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. `0.7.1` 파일은 `api/scenario-sources/absence-0.7.1/`에서 생성한 `api/scenario-examples/absence-0.7.1.json`과 같다. `scenario:check-absence`는 현재 버전인 `0.7.1`을 검사한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
+
+`0.7.0`은 레지스트리와 파일에서 제거했다. 출시 뒤 `0.7.0` 파일을 같은 이름으로 고쳐 온 수정을 `0.7.1`로 분리했다. `0.7.0`으로 시작해 Redis에 남은 진행 중 플레이는 만료로 처리된다. 서버가 포기로 정리하고 조회는 `404`가 되며, 같은 게스트는 바로 새 플레이를 시작할 수 있다. 정리는 두 겹이다. 서버가 시작할 때 pending 복구와 같은 작업에서 Redis의 `play:v2:*`를 한 번 훑어, 내린 버전의 진행 중 플레이를 포기로 정리한다. 주기 작업에는 넣지 않는다. 롤링 배포 중 아직 교체되지 않은 인스턴스가 그 뒤에 만든 플레이는 조회·행동·시작 시점의 검사가 같은 방식으로 정리한다. MySQL의 완료 결과는 유지된다. 진행 상태의 TTL이 1시간이라, 영향은 배포 시점에 진행 중이던 플레이로 한정된다.
 
 ## 버전별 플레이 처리
 
-공개 목록과 새 플레이는 시나리오의 `currentVersion`을 사용한다. 활성 조회, ID 조회, 행동 제출, 포기는 Redis `scenarioVersion`에 해당하는 파일을 읽는다. 로더는 요청한 ID와 버전이 JSON의 헤더와 일치하는지 확인한다. 저장된 버전이 등록에 없거나 파일이 없으면 `409`로 응답하며 플레이와 활성 인덱스를 보존한다. 디스크의 JSON 헤더가 잘못됐거나 콘텐츠가 손상된 경우에는 서버 오류로 처리한다.
+공개 목록과 새 플레이는 시나리오의 `currentVersion`을 사용한다. 활성 조회, ID 조회, 행동 제출, 포기는 Redis `scenarioVersion`에 해당하는 파일을 읽는다. 로더는 요청한 ID와 버전이 JSON의 헤더와 일치하는지 확인한다. 저장된 버전을 레지스트리에서 내렸으면 진행 중 플레이를 포기로 정리하고 `404`로 응답한다. 등록된 버전의 파일이 없으면 배포 오류로 보고 `409`로 응답하며 플레이와 활성 인덱스를 보존한다. 디스크의 JSON 헤더가 잘못됐거나 콘텐츠가 손상된 경우에는 서버 오류로 처리한다.
 
 Redis 키와 MySQL 스키마는 기존 구조를 사용한다. 동시성에 쓰이는 플레이 리비전인 `view.version`과 콘텐츠 버전은 별개다. 기존 ID와 이력은 해당 콘텐츠 버전으로 실행하고 저장한다. 종료 결과 복구는 pending에 이미 확정된 콘텐츠 버전과 이력을 MySQL에 저장하므로 파일을 다시 해석할 필요가 없다. 같은 게스트·시나리오의 활성 플레이 제한은 버전을 건너 유지된다.
 
