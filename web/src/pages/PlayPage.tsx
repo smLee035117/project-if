@@ -10,6 +10,8 @@ import {
 import type { PlayUpdate } from '../features/play-session'
 import type { PlayViewV2 } from '../types/play'
 import EndingView from '../components/EndingView'
+import PlayStage from '../components/PlayStage'
+import { getSceneArt, getSceneTransition, showsNorthDoorNotice } from '../features/scene-art'
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
@@ -19,7 +21,7 @@ function getErrorMessage(error: unknown): string {
       case 401:
         return '게스트 세션이 없거나 만료되었습니다.'
       case 404:
-        return '플레이가 존재하지 않거나 만료되었습니다.'
+        return '플레이가 만료되었거나 이야기가 업데이트되어 이어할 수 없습니다. 목록에서 새로 시작해 주세요.'
     }
   }
 
@@ -48,6 +50,10 @@ function PlaySession({ playId }: { playId: string }) {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [resultText, setResultText] = useState<string | null>(null)
+  const [lastActionId, setLastActionId] = useState<string>()
+  const [lastFromSceneId, setLastFromSceneId] = useState<string>()
+  const [readTransitionVersion, setReadTransitionVersion] = useState<number>()
+  const [northDoorNoticeSeen, setNorthDoorNoticeSeen] = useState(false)
 
   const requestLock = useRef(false)
 
@@ -58,6 +64,7 @@ function PlaySession({ playId }: { playId: string }) {
       .then((data) => {
         if (!cancelled) {
           setView(data)
+          if (showsNorthDoorNotice(data)) setNorthDoorNoticeSeen(true)
         }
       })
       .catch((error: unknown) => {
@@ -78,6 +85,8 @@ function PlaySession({ playId }: { playId: string }) {
 
   async function runUpdate(
     task: () => Promise<PlayUpdate>,
+    actionId?: string,
+    fromSceneId?: string,
   ) {
     if (requestLock.current) return
 
@@ -90,7 +99,10 @@ function PlaySession({ playId }: { playId: string }) {
       const update = await task()
 
       setView(update.view)
+      if (showsNorthDoorNotice(update.view, update.resultText)) setNorthDoorNoticeSeen(true)
       setResultText(update.resultText)
+      setLastActionId(actionId)
+      setLastFromSceneId(fromSceneId)
       setNotice(update.notice)
     } catch (error) {
       setError(getErrorMessage(error))
@@ -111,12 +123,10 @@ function PlaySession({ playId }: { playId: string }) {
       return
     }
 
-    void runUpdate(() =>
-      executeAction(
-        playId,
-        actionId,
-        view.version,
-      ),
+    void runUpdate(
+      () => executeAction(playId, actionId, view.version),
+      actionId,
+      view.currentSceneId,
     )
   }
 
@@ -149,10 +159,13 @@ function PlaySession({ playId }: { playId: string }) {
     setError(null)
     setNotice(null)
     setResultText(null)
+    setLastActionId(undefined)
+    setLastFromSceneId(undefined)
 
     try {
       const latest = await getPlay(playId)
       setView(latest)
+      if (showsNorthDoorNotice(latest)) setNorthDoorNoticeSeen(true)
       setNotice('현재 진행 상태를 확인했습니다.')
     } catch (error) {
       setError(getErrorMessage(error))
@@ -187,82 +200,33 @@ function PlaySession({ playId }: { playId: string }) {
     )
   }
 
-  return (
-    <main>
-      <h1>{view.scenarioTitle}</h1>
-
-      <p>상태: {view.state}</p>
-      <p>버전: {view.version}</p>
-      <p>경과 시간: {view.storyTimeMinutes}분</p>
-
-      <hr />
-
-      {resultText && (
-        <section aria-live="polite">
-          <h2>행동 결과</h2>
-          <p className="story-text">{resultText}</p>
-        </section>
-      )}
-
-      {notice && (
-        <p role="status">{notice}</p>
-      )}
-
-      {error && (
-        <section>
-          <p role="alert">{error}</p>
-
-          <button
-            disabled={busy}
-            onClick={() => void refreshPlay()}
-          >
-            현재 상태 다시 조회
-          </button>
-        </section>
-      )}
-
-      {view.state === 'PLAYING' ? (
-        <>
-          <section>
-            <h2>현재 상황</h2>
-            <p className="story-text">{view.sceneDescription}</p>
-          </section>
-
-          <section>
-            <h2>선택지</h2>
-
-            {view.actions
-              .filter((action) => action.available)
-              .map((action) => (
-                <p key={action.id}>
-                  <button
-                    disabled={busy || Boolean(error)}
-                    onClick={() => handleAction(action.id)}
-                  >
-                    {action.text}
-                  </button>
-                </p>
-              ))}
-          </section>
-
-          {busy && <p>요청을 처리하는 중입니다.</p>}
-
-          <hr />
-
-          <button
-            disabled={busy || Boolean(error)}
-            onClick={handleGiveUp}
-          >
-            플레이 포기
-          </button>
-
-          <p>
-            <Link to="/">시나리오 목록으로 돌아가기</Link>
-          </p>
-        </>
-      ) : (
+  if (view.state !== 'PLAYING') {
+    return (
+      <main className="ending-screen" onDragStart={(event) => event.preventDefault()}>
+        <h1>{view.scenarioTitle}</h1>
+        {resultText && <p className="story-text story-result">{resultText}</p>}
         <EndingView view={view} />
-      )}
-    </main>
+      </main>
+    )
+  }
+
+  const transition = getSceneTransition(view, resultText, lastActionId, lastFromSceneId)
+  const showTransition = transition && readTransitionVersion !== view.version
+  const art = showTransition ? transition.art : getSceneArt(view, northDoorNoticeSeen)
+  return (
+    <PlayStage
+      key={art?.file ?? 'no-art'}
+      view={view}
+      art={art}
+      description={showTransition ? transition.description : transition?.arrivalDescription ?? view.sceneDescription}
+      result={transition ? (showTransition ? transition.result : transition.arrivalResult ?? null) : resultText}
+      busy={busy}
+      error={error}
+      notice={notice}
+      onAction={handleAction}
+      onContinue={showTransition ? () => setReadTransitionVersion(view.version) : undefined}
+      onGiveUp={handleGiveUp}
+      onRefresh={() => void refreshPlay()}
+    />
   )
 }

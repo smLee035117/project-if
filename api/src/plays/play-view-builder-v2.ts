@@ -91,6 +91,10 @@ export function buildPlayViewV2(
         };
     }
 
+    const sceneArtVariant = scenario.scenarioId === 'absence_01'
+        ? resolveAbsenceSceneArtVariant(scene.id, playData.scenarioState)
+        : undefined;
+
     return {
         scenarioId: scenario.scenarioId,
         scenarioTitle: scenario.title,
@@ -101,6 +105,7 @@ export function buildPlayViewV2(
             scene,
             playData.scenarioState,
             ),
+        ...(sceneArtVariant ? { sceneArtVariant } : {}),
         storyTimeMinutes: playData.storyTimeMinutes,
         knownFacts: [...playData.scenarioState.knowledge.knownFacts],
         actions,
@@ -115,6 +120,30 @@ export function buildPlayViewV2(
     };
 }
 
+
+function resolveAbsenceSceneArtVariant(
+    sceneId: string,
+    { player, world }: ScenarioState,
+): PlayViewV2['sceneArtVariant'] {
+    switch (sceneId) {
+        case 'door_mid':
+        case 'north':
+            return player.doorReported === true ? 'north-door-notice' : 'north-door-plain';
+        case 'escape_hall':
+            return world.hallSmoke === true ? 'smoky-hall' : undefined;
+        case 'injury':
+            return world.hallSmoke === true
+                || (player.southDoorClosed === true && player.southObserved === true)
+                ? 'smoky-hall'
+                : undefined;
+        case 'south':
+            return world.southBlocked === true ? 'smoky-stairs' : undefined;
+        case 'exposure':
+            return player.exposureFrom === 'stairs' ? 'smoky-stairs' : 'smoky-corridor';
+        default:
+            return undefined;
+    }
+}
 
 export function resolveSceneDescription(
   scene: SceneV2,
