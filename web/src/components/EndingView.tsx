@@ -1,9 +1,13 @@
-
 import { Link } from 'react-router-dom'
 import type { PlayViewV2 } from '../types/play'
 
 interface EndingViewProps {
   view: PlayViewV2
+}
+
+// Navigation stays a link (new tab, screen readers); it only looks like a button.
+function BackToList() {
+  return <Link className="ending-back" to="/">시나리오 목록으로 돌아가기</Link>
 }
 
 export default function EndingView({
@@ -17,10 +21,12 @@ export default function EndingView({
     return (
       <section>
         <h2>플레이를 포기했습니다.</h2>
-        <Link to="/">시나리오 목록으로 돌아가기</Link>
+        <BackToList />
       </section>
     )
   }
+
+  const history = view.actionHistory ?? []
 
   return (
     <section>
@@ -36,33 +42,36 @@ export default function EndingView({
 
       <p className="story-text">{view.ending?.description}</p>
 
-      <h3>플레이 기록</h3>
+      <details className="ending-history">
+        <summary>
+          <span>플레이 기록</span>
+          <span className="ending-history-meta">
+            행동 {history.length}개 · 총 {view.storyTimeMinutes}분
+          </span>
+        </summary>
 
-      <p>
-        총 경과 시간: {view.storyTimeMinutes}분
-      </p>
+        <ol>
+          {history.map((entry) => (
+            <li key={entry.sequence}>
+              <p>
+                <strong>{entry.actionText}</strong>
+              </p>
 
-      <ol>
-        {(view.actionHistory ?? []).map((entry) => (
-          <li key={entry.sequence}>
-            <p>
-              <strong>{entry.actionText}</strong>
-            </p>
+              <p>
+                {entry.startedAtMinute}분
+                {' → '}
+                {entry.endedAtMinute}분
+              </p>
 
-            <p>
-              {entry.startedAtMinute}분
-              {' → '}
-              {entry.endedAtMinute}분
-            </p>
+              {entry.resultText && (
+                <p className="story-text">{entry.resultText}</p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </details>
 
-            {entry.resultText && (
-              <p className="story-text">{entry.resultText}</p>
-            )}
-          </li>
-        ))}
-      </ol>
-
-      <Link to="/">시나리오 목록으로 돌아가기</Link>
+      <BackToList />
     </section>
   )
 }

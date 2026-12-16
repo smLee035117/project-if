@@ -45,12 +45,14 @@ export default function PlayStage({ view, art, location, photosEnabled, onToggle
   const revealed = photo === 'ready' || photo === 'unavailable'
 
   useEffect(() => {
+    // Text-only reading downloads no paper texture at all.
+    if (!photosEnabled) return
     let mounted = true
     void loadPaperArt().then((ready) => {
       if (mounted) setPaperReady(ready)
     })
     return () => { mounted = false }
-  }, [])
+  }, [photosEnabled])
 
   useEffect(() => {
     if (photo !== 'loading' && photo !== 'holding') return
@@ -73,7 +75,7 @@ export default function PlayStage({ view, art, location, photosEnabled, onToggle
   const eyeLabel = backgroundOnly ? '지문과 선택지 표시' : '배경만 보기'
 
   return (
-    <main className={`play-screen${paperReady ? ' play-paper-ready' : ''}`} onDragStart={(event) => event.preventDefault()}>
+    <main className={`play-screen${photosEnabled && paperReady ? ' play-paper-ready' : ''}`} onDragStart={(event) => event.preventDefault()}>
       <header className="play-header">
         <span>{location ?? view.scenarioTitle}</span>
         <div className="play-tools">
@@ -99,7 +101,7 @@ export default function PlayStage({ view, art, location, photosEnabled, onToggle
             <div>
               <Link to="/">시작 화면</Link>
               <button type="button" onClick={onTogglePhotos}>
-                {photosEnabled ? '사진 없이 읽기' : '사진 다시 보기'}
+                {photosEnabled ? '글로만 읽기' : '사진과 함께 읽기'}
               </button>
               <button type="button" disabled={busy || Boolean(error)} onClick={onGiveUp}>플레이 포기</button>
             </div>

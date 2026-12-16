@@ -262,7 +262,7 @@ describe('PlayPage', () => {
     expect(executeAction).toHaveBeenCalledExactlyOnceWith(PLAY_ID, 'tell_later', 0)
   })
 
-  it('사진 없이 읽기를 고르면 사진과 계속 단계 없이 이어서 읽고, 다시 열어도 유지한다', async () => {
+  it('글로만 읽기를 고르면 사진과 계속 단계 없이 이어서 읽고, 다시 열어도 유지한다', async () => {
     const user = userEvent.setup()
     const roomLine = '“아직 시간 남았는데?”'
     const hallLine = '공용홀로 나오자 PC방에서 사람들이 나온다.'
@@ -284,7 +284,7 @@ describe('PlayPage', () => {
       const { unmount } = renderPlayPage()
       expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
       await user.click(screen.getByText('메뉴'))
-      await user.click(screen.getByRole('button', { name: '사진 없이 읽기' }))
+      await user.click(screen.getByRole('button', { name: '글로만 읽기' }))
 
       expect(screen.queryByRole('img')).not.toBeInTheDocument()
       expect(screen.getByText('2층 · 9번 방')).toBeVisible()
@@ -299,10 +299,30 @@ describe('PlayPage', () => {
       expect(await screen.findByText('2층 · 9번 방')).toBeVisible()
       expect(screen.queryByRole('img')).not.toBeInTheDocument()
       await user.click(screen.getByText('메뉴'))
-      await user.click(screen.getByRole('button', { name: '사진 다시 보기' }))
+      await user.click(screen.getByRole('button', { name: '사진과 함께 읽기' }))
       expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
-      expect(window.localStorage.getItem('project-if:scene-photos')).toBeNull()
+      expect(window.localStorage.getItem('project-if:scene-photos')).toBe('on')
     } finally {
+      window.localStorage.clear()
+    }
+  })
+
+  it('데이터 절약 모드에서는 글로만 읽기로 시작하고, 사용자가 고른 값이 우선한다', async () => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true })
+    vi.mocked(getPlay).mockResolvedValue(makeView({ scenarioId: 'absence_01', currentSceneId: 'room_call' }))
+
+    try {
+      const { unmount, container } = renderPlayPage()
+      expect(await screen.findByText('2층 · 9번 방')).toBeVisible()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      expect(container.querySelector('.play-paper-ready')).toBeNull()
+      unmount()
+
+      window.localStorage.setItem('project-if:scene-photos', 'on')
+      renderPlayPage()
+      expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
+    } finally {
+      Reflect.deleteProperty(navigator, 'connection')
       window.localStorage.clear()
     }
   })
@@ -682,6 +702,30 @@ describe('PlayPage', () => {
       await screen.findByText('플레이 기록')
       expectLineBreaksPreserved('엔딩 첫 문단\n\n엔딩 둘째 문단')
       expectLineBreaksPreserved('이력 첫 문단\n\n이력 둘째 문단')
+    })
+
+    it('엔딩의 플레이 기록은 접힌 채 요약만 보이고, 눌러서 펼칠 수 있다', async () => {
+      const user = userEvent.setup()
+      vi.mocked(getPlay).mockResolvedValue(makeView({
+        state: 'CLEARED',
+        storyTimeMinutes: 34,
+        ending: { id: 'ENDING', title: '새벽의 귀갓길', description: '엔딩 본문' },
+        actionHistory: [{
+          sequence: 1, fromSceneId: 'FROM', toSceneId: 'TO', actionId: 'ACTION', actionText: '계단으로 올라간다.',
+          startedAtMinute: 0, endedAtMinute: 1, resultText: '',
+        }],
+      }))
+
+      renderPlayPage()
+      const summary = await screen.findByText('플레이 기록')
+      const history = summary.closest('details')!
+      expect(screen.getByText('행동 1개 · 총 34분')).toBeVisible()
+      expect(history).not.toHaveAttribute('open')
+
+      await user.click(summary)
+      expect(history).toHaveAttribute('open')
+      expect(screen.getByText('계단으로 올라간다.')).toBeVisible()
+      expect(screen.getByRole('link', { name: '시나리오 목록으로 돌아가기' })).toHaveAttribute('href', '/')
     })
   })
 })
