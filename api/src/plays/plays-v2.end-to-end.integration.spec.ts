@@ -395,11 +395,15 @@ test('공개 버전 전환과 롤백 이후에도 각 플레이는 저장된 버
     }
 });
 
-test('저장된 버전이 사라지면 조회·행동·포기가 409로 실패하고 저장 데이터는 유지된다', async () => {
+test('등록된 버전의 파일이 없으면 조회·행동·포기가 409로 실패하고 저장 데이터는 유지된다', async () => {
     const { playId, cookie } = await startTestPlay();
     const original = await redisService.getPlayV2(playId);
     const registration = scenarioRegistry.e4_api_test_01;
-    scenarioRegistry.e4_api_test_01 = { ...registration, currentVersion: '2.0.0', versions: { '2.0.0': 'e4-v2.json' } };
+    scenarioRegistry.e4_api_test_01 = {
+        ...registration,
+        currentVersion: '2.0.0',
+        versions: { ...registration.versions, '1.0.0': 'e4-missing-v1.json' },
+    };
     try {
         const server = app.getHttpServer();
         await request(server).get(`/v2/plays/${playId}`).set('Cookie', cookie).expect(409);
@@ -415,6 +419,45 @@ test('저장된 버전이 사라지면 조회·행동·포기가 409로 실패�
         await cleanupClient.set(key, missingVersion);
         await request(server).get(`/v2/plays/${playId}`).set('Cookie', cookie).expect(409);
         expect(await cleanupClient.get(key)).toBe(missingVersion);
+    } finally {
+        scenarioRegistry.e4_api_test_01 = registration;
+    }
+});
+
+test('저장된 버전을 레지스트리에서 내리면 진행 중 플레이가 만료되고 같은 게스트가 새로 시작할 수 있다', async () => {
+    const { playId, cookie } = await startTestPlay();
+    const registration = scenarioRegistry.e4_api_test_01;
+    scenarioRegistry.e4_api_test_01 = {
+        ...registration,
+        currentVersion: '2.0.0',
+        versions: { '2.0.0': 'e4-v2.json' },
+    };
+    try {
+        const server = app.getHttpServer();
+        await request(server).get(`/v2/plays/${playId}`).set('Cookie', cookie).expect(404);
+        await request(server).post(`/v2/plays/${playId}/actions`).set('Cookie', cookie)
+            .send({ actionId: 'CLEAR', expectedVersion: 0 }).expect(404);
+        await request(server).post(`/v2/plays/${playId}/give-up`).set('Cookie', cookie)
+            .send({ expectedVersion: 0 }).expect(404);
+
+        const active = await request(server).get('/v2/plays/active/e4_api_test_01').set('Cookie', cookie).expect(200);
+        expect(active.body).toEqual({ activePlay: null });
+        expect(await redisService.getPlayV2(playId)).toMatchObject({
+            scenarioVersion: '1.0.0',
+            state: 'GIVEN_UP',
+            version: 1,
+        });
+        expect(await getSavedResults(playId)).toEqual([]);
+
+        const fresh = await request(server).post('/v2/plays').set('Cookie', cookie)
+            .send({ scenarioId: 'e4_api_test_01' }).expect(201);
+        const freshPlayId: string = fresh.body.playId;
+        playIds.push(freshPlayId);
+        expect(freshPlayId).not.toBe(playId);
+        expect(await redisService.getPlayV2(freshPlayId)).toMatchObject({
+            scenarioVersion: '2.0.0',
+            state: 'PLAYING',
+        });
     } finally {
         scenarioRegistry.e4_api_test_01 = registration;
     }
