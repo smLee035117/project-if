@@ -1,0 +1,150 @@
+"id": "witness_info"
+"description": "옆에서 듣던 지수가 나를 본다. “우리 바로 밑이잖아.”"
+"location": "2층 · 공용홀"
+"actions":
+  - "use": "leave_d17f5f6c9f"
+    "id": "leave"
+    "text": "지수와 함께 나갈 길을 정한다."
+  - "id": "back"
+    "text": "객실로 돌아간다."
+    "when":
+      - "player_expired_eq_false_4cab22e735"
+    "duration": 0.25
+    "outcomes":
+      - "effects":
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when":
+          - "world_alarm_eq_true_a5170fbe86"
+        "goto": "alarm_room"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "effects":
+          - "path": "player.movementSeen"
+            "type": "SET"
+            "value": true
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_cf1da40f83"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
+        "goto": "normal_exit"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+          - "op": "EQ"
+            "path": "player.service"
+            "value": false
+          - "op": "EQ"
+            "path": "player.expired"
+            "value": true
+          - "op": "EQ"
+            "path": "player.heard"
+            "value": false
+          - "op": "EQ"
+            "path": "player.extraPaid"
+            "value": false
+        "goto": "time_up"
+      - "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.rumorAvailable"
+            "path": "player.obs_rumorAvailable"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "player.expired"
+            "path": "player.finishedRegularSession"
+            "type": "SET_FROM"
+        "when":
+          - "and_not_world_alarm_eq_true_player_expired_eq_true_e5317c32c3"
+          - "op": "NOT"
+            "condition":
+              "op": "AND"
+              "conditions":
+                - "op": "EQ"
+                  "path": "player.service"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.expired"
+                  "value": true
+                - "op": "EQ"
+                  "path": "player.heard"
+                  "value": false
+                - "op": "EQ"
+                  "path": "player.extraPaid"
+                  "value": false
+        "goto": "normal_exit"
+      - "effects": []
+        "when":
+          - "and_not_world_alarm_eq_true_not_player_expired_eq_true_3116c1ffb6"
+        "goto": "sing_loop"

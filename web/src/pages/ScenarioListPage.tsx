@@ -22,7 +22,6 @@ export default function ScenarioListPage() {
   const [entryError, setEntryError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  const [selected, setSelected] = useState<ScenarioSummary | null>(null)
   const [activePlay, setActivePlay] = useState<PlayResponse | null>(null)
 
   const requestLock = useRef(false)
@@ -33,7 +32,7 @@ export default function ScenarioListPage() {
     getScenarios()
       .then((data) => {
         if (!cancelled) {
-          setScenarios(data)
+          setScenarios(data.filter((scenario) => scenario.scenarioId === "absence_01"))
         }
       })
       .catch(() => {
@@ -62,7 +61,6 @@ export default function ScenarioListPage() {
     try {
       await task()
     } catch (error) {
-      setSelected(null)
       setActivePlay(null)
       setEntryError(
         error instanceof ApiError && error.status === 429
@@ -79,26 +77,15 @@ export default function ScenarioListPage() {
     navigate(`/plays/${encodeURIComponent(play.playId)}`)
   }
 
-  function selectScenario(scenario: ScenarioSummary) {
+  function startScenario(scenario: ScenarioSummary) {
     void runRequest(async () => {
-      setSelected(null)
-      setActivePlay(null)
-
       const active = await findActivePlay(scenario.scenarioId)
+      if (active) {
+        setActivePlay(active)
+        return
+      }
 
-      setSelected(scenario)
-      setActivePlay(active)
-    })
-  }
-
-  function handleStart() {
-    if (!selected) return
-
-    const scenarioId = selected.scenarioId
-
-    void runRequest(async () => {
-      const result = await createPlay(scenarioId)
-
+      const result = await createPlay(scenario.scenarioId)
       if (result.kind === 'existing') {
         setActivePlay(result.play)
         return
@@ -140,66 +127,25 @@ export default function ScenarioListPage() {
   }
 
   return (
-    <main>
+    <main className="start-screen">
       <h1>Project IF</h1>
-      <h2>시나리오 선택</h2>
-
-      {scenarios.length === 0 && (
-        <p>공개된 시나리오가 없습니다.</p>
-      )}
-
+      {scenarios.length === 0 && <p>공개된 시나리오가 없습니다.</p>}
       {scenarios.map((scenario) => (
-        <article key={scenario.scenarioId}>
-          <h3>{scenario.title}</h3>
-          <p>Version: {scenario.version}</p>
-
-          <button
-            disabled={busy}
-            onClick={() => selectScenario(scenario)}
-          >
-            시나리오 선택
-          </button>
+        <article className="start-scenario" key={scenario.scenarioId}>
+          <h2>{scenario.title}</h2>
+          <p className="story-text">금요일 새벽. 친구와 상가 건물 앞에서 만난다. 코인노래방은 2층이다.</p>
+          {activePlay ? (
+            <div className="start-actions">
+              <button disabled={busy} onClick={() => enterPlay(activePlay)}>이어하기</button>
+              <button disabled={busy} onClick={handleRestart}>새로 시작</button>
+            </div>
+          ) : (
+            <button disabled={busy} onClick={() => startScenario(scenario)}>게임 시작</button>
+          )}
         </article>
       ))}
-
-      {selected && (
-        <section>
-          <h2>{selected.title}</h2>
-
-          {activePlay ? (
-            <>
-              <p>진행 중인 플레이가 있습니다.</p>
-
-              <button
-                disabled={busy}
-                onClick={() => enterPlay(activePlay)}
-              >
-                이어하기
-              </button>
-
-              <button
-                disabled={busy}
-                onClick={handleRestart}
-              >
-                새로 시작
-              </button>
-            </>
-          ) : (
-            <button
-              disabled={busy}
-              onClick={handleStart}
-            >
-              게임 시작
-            </button>
-          )}
-        </section>
-      )}
-
-      {busy && <p>요청을 처리하는 중입니다.</p>}
-
-      {entryError && (
-        <p role="alert">{entryError}</p>
-      )}
+      {busy && <p role="status">요청을 처리하는 중입니다.</p>}
+      {entryError && <p role="alert">{entryError}</p>}
     </main>
   )
 }

@@ -21,6 +21,7 @@ test('개발 환경에서 복구 메서드를 한 번 실행한다', async () =>
     vi.stubEnv('NODE_ENV', 'development');
   // 2. recoverPendingPlayResults Mock 생성
     const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(0),
         recoverPendingPlayResults: vi.fn().mockResolvedValue(undefined),
         recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
     };
@@ -43,6 +44,7 @@ test('테스트 환경에서 자동 복구를 실행하지 않는다', async () 
     vi.stubEnv('NODE_ENV', 'test');
   // 2. recoverPendingPlayResults Mock 생성
     const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(0),
         recoverPendingPlayResults: vi.fn().mockResolvedValue(undefined),
         recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
     };
@@ -57,6 +59,7 @@ test('테스트 환경에서 자동 복구를 실행하지 않는다', async () 
 
   // 5. 복구 메서드가 호출되지 않았는지 검증
   expect(playsMock.recoverPendingPlayResults).not.toHaveBeenCalled();
+  expect(playsMock.retirePlaysOfRemovedVersionsV2).not.toHaveBeenCalled();
   expect(playsMock.recoverPendingPlayResultsV2).not.toHaveBeenCalled();
 
 });
@@ -67,6 +70,7 @@ test('복구 실패 시에도 서버 초기화를 중단하지 않는다', async
     vi.stubEnv('NODE_ENV', 'development');
   // 2. 복구 메서드가 Error를 발생시키도록 Mock 설정
     const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(0),
         recoverPendingPlayResults: vi.fn().mockRejectedValue(
             new Error('Redis SCAN 실패'),
         ),
@@ -98,6 +102,7 @@ test('NestJS 모듈 초기화 시 자동 복구를 한 번 실행한다', async 
 
     // 2. PlaysService Mock 생성
     const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(0),
         recoverPendingPlayResults: vi.fn().mockResolvedValue(undefined),
         recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
     };
@@ -136,6 +141,7 @@ test('서버 실행 중 60초마다 V1과 V2 복구를 재시도한다', async (
     vi.useFakeTimers();
 
     const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(0),
         recoverPendingPlayResults:
             vi.fn().mockResolvedValue(undefined),
 
@@ -193,6 +199,7 @@ test('최초 복구 중에 종료하면 복구를 기다리고 이후 작업을 
 
     let finishRecovery!: () => void;
     const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(0),
         recoverPendingPlayResults: vi.fn((_signal: AbortSignal) =>
             new Promise<void>((resolve) => { finishRecovery = resolve; })),
         recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
@@ -280,4 +287,75 @@ test('Nest 종료는 진행 중인 두 작업이 끝난 뒤 DB와 Redis를 닫�
 
     expect(databaseShutdown).toHaveBeenCalledOnce();
     expect(redisShutdown).toHaveBeenCalledOnce();
+});
+
+test('내린 시나리오 버전의 플레이는 서버 시작 시 한 번만 정리한다', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.useFakeTimers();
+
+    const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockResolvedValue(2),
+        recoverPendingPlayResults: vi.fn().mockResolvedValue(undefined),
+        recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
+    };
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const bootstrapService = new PlayRecoveryBootstrapService(playsMock as unknown as PlaysService);
+
+    try {
+        await bootstrapService.onApplicationBootstrap();
+        expect(playsMock.retirePlaysOfRemovedVersionsV2).toHaveBeenCalledOnce();
+        expect(playsMock.retirePlaysOfRemovedVersionsV2).toHaveBeenCalledWith(expect.any(AbortSignal));
+
+        await vi.advanceTimersByTimeAsync(120_000);
+        expect(playsMock.recoverPendingPlayResultsV2).toHaveBeenCalledTimes(3);
+        expect(playsMock.retirePlaysOfRemovedVersionsV2).toHaveBeenCalledOnce();
+    } finally {
+        await bootstrapService.onModuleDestroy();
+        vi.useRealTimers();
+    }
+});
+
+test('내린 버전 정리에 실패해도 pending 복구는 실행한다', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+
+    const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn().mockRejectedValue(new Error('Redis SCAN 실패')),
+        recoverPendingPlayResults: vi.fn().mockResolvedValue(undefined),
+        recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
+    };
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const bootstrapService = new PlayRecoveryBootstrapService(playsMock as unknown as PlaysService);
+
+    try {
+        await expect(bootstrapService.onApplicationBootstrap()).resolves.toBeUndefined();
+        expect(errorLog).toHaveBeenCalledWith('내린 시나리오 버전 플레이 정리 실패:', expect.any(Error));
+        expect(playsMock.recoverPendingPlayResultsV2).toHaveBeenCalledOnce();
+    } finally {
+        await bootstrapService.onModuleDestroy();
+    }
+});
+
+test('내린 버전 정리 중에 종료하면 정리가 끝난 뒤에 연결을 닫는다', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+
+    let finishSweep!: (count: number) => void;
+    const playsMock = {
+        retirePlaysOfRemovedVersionsV2: vi.fn((_signal: AbortSignal) =>
+            new Promise<number>((resolve) => { finishSweep = resolve; })),
+        recoverPendingPlayResults: vi.fn().mockResolvedValue(undefined),
+        recoverPendingPlayResultsV2: vi.fn().mockResolvedValue(undefined),
+    };
+    const bootstrapService = new PlayRecoveryBootstrapService(playsMock as unknown as PlaysService);
+
+    const starting = bootstrapService.onApplicationBootstrap();
+    let closed = false;
+    const closing = bootstrapService.onModuleDestroy().then(() => { closed = true; });
+    await Promise.resolve();
+
+    expect(closed).toBe(false);
+    expect(playsMock.retirePlaysOfRemovedVersionsV2.mock.calls[0][0].aborted).toBe(true);
+
+    finishSweep(0);
+    await Promise.all([starting, closing]);
+    expect(closed).toBe(true);
 });

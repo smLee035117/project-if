@@ -1,0 +1,185 @@
+"description": "소방대원의 안내에 따라 건물 밖으로 나온다. 구급대원이 호흡 상태를 확인한다. 방 안에서 들리던 경보음은 이제 멀리 있다."
+"id": "E_RESCUED"
+"requirements": []
+"state": "CLEARED"
+"title": "문 너머의 목소리"
+"fragments":
+  - "text": "복도로 나오자 안쪽 방에서 직원이 손님 둘과 함께 나온다. 한 손에 아직 휴대전화를 쥐고 있다."
+    "when": []
+  - "text": "다른 대원이 7번 방에서 손님을 데리고 나온다."
+    "when":
+      - "op": "EQ"
+        "path": "player.jeongSeen"
+        "value": true
+      - "op": "EQ"
+        "path": "player.jeongTogether"
+        "value": false
+      - "op": "EQ"
+        "path": "player.otherReported"
+        "value": false
+      - "op": "EQ"
+        "path": "player.jeongStay"
+        "value": true
+  - "text": "다른 대원이 7번 방 문을 열고 안을 살핀다."
+    "when":
+      - "op": "EQ"
+        "path": "player.jeongSeen"
+        "value": true
+      - "op": "EQ"
+        "path": "player.jeongTogether"
+        "value": false
+      - "op": "EQ"
+        "path": "player.otherReported"
+        "value": false
+      - "op": "EQ"
+        "path": "player.jeongStay"
+        "value": false
+  - "text": "대원을 따라 카운터 앞을 지난다. 아무도 없는데 전화벨이 울리고 있다."
+    "when":
+      - "op": "EQ"
+        "path": "player.separated"
+        "value": false
+      - "op": "EQ"
+        "path": "player.staffTold"
+        "value": false
+  - "text": "대원을 따라 카운터 앞을 지난다. ‘잠시 자리 비움’ 팻말이 그대로 서 있다. 아무도 없는데 전화벨이 울리고 있다."
+    "when":
+      - "op": "EQ"
+        "path": "player.separated"
+        "value": false
+      - "op": "EQ"
+        "path": "player.staffTold"
+        "value": true
+  - "text": "소방대원의 안내에 따라 건물 밖으로 나온다. 구급대원이 호흡 상태를 확인한다. 방 안에서 들리던 경보음은 이제 멀리 있다."
+    "when": []
+  - "text": "7번 방 손님이 구급차 앞에서 이쪽을 돌아본다. “같이 있어서 다행이었어요.”"
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_true_549e488bac"
+  - "text": "“7번 방 손님은 나왔어요?”\n“지금 확인하고 있어요.” 대원이 무전기를 든 채 대답한다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_otherreported_eq_true_127ed83755"
+  - "text": "7번 방 손님이 구급차 앞에서 이쪽을 돌아본다. “같이 있어서 다행이었어요.”"
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+  - "text": "“7번 방 손님은 나왔어요?”\n“지금 확인하고 있어요.” 대원이 무전기를 든 채 대답한다."
+    "when":
+      - "player_otherreported_eq_true_127ed83755"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "“7번 방 손님은 나왔어요?”\n“지금 확인하고 있어요.” 대원이 무전기를 든 채 대답한다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_otherreported_eq_true_127ed83755"
+  - "text": "지수가 곁에서 숨을 고르며 2층을 올려다본다.\n“카운터 전화, 계속 울리더라.”\n“받을 사람이 없었잖아.”"
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_false_d54977b804"
+  - "text": "휴대전화를 꺼낸다. 119와 통화하는 사이 모르는 번호로 전화가 세 통 와 있었다. 다시 건다. 신호가 한 번 울리기도 전에 지수가 받는다.\n“너 어디야!”\n“방금 나왔어. 건물 앞이야.”\n“거기 있어. 내가 갈게.”"
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "op": "EQ"
+        "path": "player.reportComplete"
+        "value": true
+  - "text": "휴대전화를 꺼낸다. 모르는 번호로 부재중 전화가 세 통 와 있다. 경보음 때문에 못 들었다. 다시 건다. 신호가 한 번 울리기도 전에 지수가 받는다.\n“너 어디야!”\n“방금 나왔어. 건물 앞이야.”\n“거기 있어. 내가 갈게.”"
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "op": "EQ"
+        "path": "player.reportComplete"
+        "value": false
+  - "text": "지수와 통화했던 기록을 확인한다. 지금 어디에 있는지 다시 확인해야 한다."
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_false_f9510938c5"
+  - "text": "지수가 걸어왔던 번호로 다시 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
+    "when":
+      - "player_exposed_eq_false_55ad026b8d"
+      - "player_jeongtogether_eq_false_d1efad0263"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"
+  - "text": "“연기 마셨어요?” 구급대원이 묻는다. 기침이 나서 고개만 끄덕인다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+  - "text": "지수가 곁에서 숨을 고르며 2층을 올려다본다.\n“카운터 전화, 계속 울리더라.”\n“받을 사람이 없었잖아.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "휴대전화를 꺼낸다. 119와 통화하는 사이 모르는 번호로 전화가 세 통 와 있었다. 다시 건다. 신호가 한 번 울리기도 전에 지수가 받는다.\n“너 어디야!”\n“방금 나왔어. 건물 앞이야.”\n“거기 있어. 내가 갈게.”"
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+      - "op": "EQ"
+        "path": "player.reportComplete"
+        "value": true
+  - "text": "휴대전화를 꺼낸다. 모르는 번호로 부재중 전화가 세 통 와 있다. 경보음 때문에 못 들었다. 다시 건다. 신호가 한 번 울리기도 전에 지수가 받는다.\n“너 어디야!”\n“방금 나왔어. 건물 앞이야.”\n“거기 있어. 내가 갈게.”"
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+      - "op": "EQ"
+        "path": "player.reportComplete"
+        "value": false
+  - "text": "지수와 통화했던 기록을 확인한다. 지금 어디에 있는지 다시 확인해야 한다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_false_f9510938c5"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "지수가 걸어왔던 번호로 다시 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"
+      - "or_and_player_exposed_eq_false_player_jeongtogether_eq_t_b1437b7e8e"
+  - "text": "지수가 곁에서 숨을 고르며 2층을 올려다본다.\n“카운터 전화, 계속 울리더라.”\n“받을 사람이 없었잖아.”"
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_false_d54977b804"
+  - "text": "휴대전화를 꺼낸다. 119와 통화하는 사이 모르는 번호로 전화가 세 통 와 있었다. 다시 건다. 신호가 한 번 울리기도 전에 지수가 받는다.\n“너 어디야!”\n“방금 나왔어. 건물 앞이야.”\n“거기 있어. 내가 갈게.”"
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "op": "EQ"
+        "path": "player.reportComplete"
+        "value": true
+  - "text": "휴대전화를 꺼낸다. 모르는 번호로 부재중 전화가 세 통 와 있다. 경보음 때문에 못 들었다. 다시 건다. 신호가 한 번 울리기도 전에 지수가 받는다.\n“너 어디야!”\n“방금 나왔어. 건물 앞이야.”\n“거기 있어. 내가 갈게.”"
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_false_a50f570fc0"
+      - "op": "EQ"
+        "path": "player.reportComplete"
+        "value": false
+  - "text": "지수와 통화했던 기록을 확인한다. 지금 어디에 있는지 다시 확인해야 한다."
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_false_f9510938c5"
+  - "text": "지수가 걸어왔던 번호로 다시 전화한다. 모르는 사람이 받는다.\n“전화 빌려 간 분이요? 방금 건물 쪽으로 뛰어가셨는데요.”"
+    "when":
+      - "player_exposed_eq_true_1d420d28b1"
+      - "player_jeongtogether_eq_true_549e488bac"
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuracontact_eq_true_7d0b45d1bd"
+      - "player_yuraoutside_eq_true_f23b053209"

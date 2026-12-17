@@ -1,0 +1,302 @@
+"id": "injury"
+"location": "2층 · 공용홀"
+"fragments":
+  - "text": "2층 공용홀 벽에 기대어 주저앉는다. 숨을 고르려 하지만 계속 기침이 난다."
+    "when":
+      - "op": "OR"
+        "conditions":
+          - "op": "AND"
+            "conditions":
+              - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+              - "op": "OR"
+                "conditions":
+                  - "op": "AND"
+                    "conditions":
+                      - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+                      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+                  - "op": "AND"
+                    "conditions":
+                      - "player_separated_eq_true_b6009d417c"
+                      - "player_yuraoutside_eq_true_f23b053209"
+                      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+          - "op": "AND"
+            "conditions":
+              - "player_separated_eq_true_b6009d417c"
+              - "player_yuraoutside_eq_false_f9510938c5"
+              - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+              - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+  - "text": "계단 쪽에서 들어온 옅은 연기가 공용홀에 남아 있다."
+    "when":
+      - "conditions":
+          - "not_player_separated_eq_false_e670209e1a"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+          - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+          - "player_southdoorclosed_eq_true_d21f4f0964"
+          - "player_southobserved_eq_true_e222921177"
+        "op": "AND"
+  - "text": "지수가 밖으로 나갔다는 연락을 받았다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "player_yuraoutside_eq_true_f23b053209"
+      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+  - "text": "지수와 떨어져 있다. 어디에 있는지 확인하지 못했다."
+    "when":
+      - "player_separated_eq_true_b6009d417c"
+      - "player_yuraoutside_eq_false_f9510938c5"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+  - "text": "지수가 옆에서 숨을 고른다. “괜찮아? 아래로는 못 내려가겠는데…”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+      - "op": "EQ"
+        "path": "player.exposureFrom"
+        "value": "stairs"
+  - "text": "지수가 옆에서 숨을 고른다. “괜찮아? 잠깐만 앉아 있자.”"
+    "when":
+      - "player_separated_eq_false_d54977b804"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_f_52685404de"
+      - "not_and_player_separated_eq_true_player_yuraoutside_eq_t_ecf6f7a9e1"
+      - "or_not_and_and_player_southdoorclosed_eq_true_player_sou_277a07be49"
+      - "op": "NOT"
+        "condition":
+          "op": "EQ"
+          "path": "player.exposureFrom"
+          "value": "stairs"
+  - "text": "계단 쪽에서 들어온 옅은 연기가 공용홀에 남아 있다."
+    "when":
+      - "player_southdoorclosed_eq_true_d21f4f0964"
+      - "player_southobserved_eq_true_e222921177"
+      - "or_and_player_separated_eq_true_or_and_player_separated__02c1a2a0da"
+"actions":
+  - "use": "north_66ad7b466f"
+    "id": "north"
+    "text": "반대편 계단문을 확인한다."
+  - "id": "room"
+    "text": "노래방으로 돌아간다."
+    "when": []
+    "duration": 0.25
+    "outcomes":
+      - "text": "“여기 계속 서 있을 순 없어.” 지수가 노래방 쪽을 가리킨다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": false
+        "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
+      - "text": "지수가 내 팔을 부축한다. 둘 다 기침을 하며 노래방 쪽으로 간다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": false
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": true
+        "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
+      - "text": "벽을 짚고 노래방 쪽으로 간다. 기침이 자꾸 난다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": true
+        "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
+      - "text": "한 번 더 주위를 둘러본다. 지수는 보이지 않는다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.southBlocked"
+            "path": "player.obs_southBlocked"
+            "type": "SET_FROM"
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.staffEvacuated"
+            "path": "player.obs_staffEvacuated"
+            "type": "SET_FROM"
+        "when":
+          - "op": "EQ"
+            "path": "player.separated"
+            "value": true
+          - "op": "EQ"
+            "path": "player.exposed"
+            "value": false
+        "goto": "late_hall"
+        "narrateEvents":
+          - "fireArrival"
+  - "id": "call_full"
+    "text": "119에 현재 위치와 인원, 증상을 알린다."
+    "when":
+      - "op": "GTE"
+        "path": "player.minute"
+        "value": 43
+    "duration": 1
+    "effects":
+      - "path": "player.reported"
+        "type": "SET"
+        "value": true
+      - "path": "player.reportComplete"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 친구랑 둘인데, 둘 다 기침이 계속 나요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 우리를 발견한다."
+        "effects": []
+        "when":
+          - "player_separated_eq_false_d54977b804"
+        "end": "E_INJURY"
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“친구랑 왔는데 떨어졌어요. 어디 있는지 모르겠어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+        "effects": []
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "op": "EQ"
+            "path": "player.yuraOutside"
+            "value": false
+        "end": "E_INJURY"
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“네. 같이 온 친구는 먼저 나갔어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+        "effects": []
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "op": "EQ"
+            "path": "player.yuraOutside"
+            "value": true
+        "end": "E_INJURY"
+  - "id": "call"
+    "text": "119에 현재 위치와 인원, 증상을 알린다."
+    "when":
+      - "or_player_minute_eq_42_75_player_minute_eq_42_5_30df819d1b"
+    "duration":
+      "until":
+        - "minute": 44
+          "when":
+            - "or_player_minute_eq_42_75_player_minute_eq_42_5_30df819d1b"
+    "effects":
+      - "path": "player.reported"
+        "type": "SET"
+        "value": true
+      - "path": "player.reportComplete"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 친구랑 둘인데, 둘 다 기침이 계속 나요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 우리를 발견한다."
+        "effects": []
+        "when":
+          - "player_separated_eq_false_d54977b804"
+        "end": "E_INJURY"
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“친구랑 왔는데 떨어졌어요. 어디 있는지 모르겠어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+        "effects": []
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "op": "EQ"
+            "path": "player.yuraOutside"
+            "value": false
+        "end": "E_INJURY"
+      - "text": "건물 이름과 주소를 댄다. “2층 공용홀이에요. 기침이 계속 나요.”\n“혼자 계세요?”\n“네. 같이 온 친구는 먼저 나갔어요.”\n“움직이지 말고 벽 쪽에 낮게 앉아 계세요. 대원들한테 바로 전달할게요.”\n잠시 뒤 수색하던 대원이 나를 발견한다."
+        "effects": []
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "op": "EQ"
+            "path": "player.yuraOutside"
+            "value": true
+        "end": "E_INJURY"
+  - "id": "shout_full"
+    "text": "여기 사람이 있다고 외치고 구조를 기다린다."
+    "when":
+      - "op": "GTE"
+        "path": "player.minute"
+        "value": 43
+    "duration": 1
+    "outcomes":
+      - "text": "수색 중인 소방대원이 나를 발견한다."
+        "effects": []
+        "when": []
+        "end": "E_INJURY"
+  - "id": "shout"
+    "text": "여기 사람이 있다고 외치고 구조를 기다린다."
+    "when":
+      - "or_player_minute_eq_42_75_player_minute_eq_42_5_30df819d1b"
+    "duration":
+      "until":
+        - "minute": 44
+          "when":
+            - "or_player_minute_eq_42_75_player_minute_eq_42_5_30df819d1b"
+    "outcomes":
+      - "text": "수색 중인 소방대원이 나를 발견한다."
+        "effects": []
+        "when": []
+        "end": "E_INJURY"

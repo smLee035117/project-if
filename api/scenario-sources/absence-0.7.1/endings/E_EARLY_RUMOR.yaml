@@ -1,0 +1,20 @@
+"description": "지수와 함께 새벽 길을 걷는다."
+"id": "E_EARLY_RUMOR"
+"requirements": []
+"state": "CLEARED"
+"title": "새벽의 귀갓길"
+"fragments":
+  - "text": "“그 노래 결국 못 불렀네.” 지수가 말한다.\n“다음엔 그것부터 부르자.”"
+    "when":
+      - "op": "EQ"
+        "path": "player.lastSong"
+        "value": "missed"
+  - "text": "“안 나와.” 지수가 휴대전화를 주머니에 넣는다.\n몇 걸음 가다가 다시 말한다. “다음엔 그 노래부터 넣자.”"
+    "when":
+      - "op": "EQ"
+        "path": "player.lastSong"
+        "value": "told"
+  - "text": "큰길 횡단보도 앞에 선다. 멀리서 사이렌이 울린다. 지수가 고개를 든다.\n“아까 그건가?”\n“그 사람들, 답은 왔으려나.”"
+    "when": []
+  - "text": "어느 쪽에서 나는 소리인지 모르겠다. 신호가 바뀌고, 지수와 길을 건넌다."
+    "when": []

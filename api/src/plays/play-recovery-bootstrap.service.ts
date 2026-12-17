@@ -25,8 +25,9 @@ export class PlayRecoveryBootstrapService
             return;
         }
 
-        // 서버 시작 시 즉시 한 번 복구
-        await this.recoverOnce();
+        // 서버 시작 시 즉시 한 번 복구. 배포로 내린 시나리오 버전의 진행 중 플레이도
+        // 이때 한 번 정리한다. 이후 생기는 경합은 접속 시점 검사가 처리하므로 주기 작업에는 넣지 않는다.
+        await this.recoverOnce({ retireRemovedVersions: true });
 
         // 중복 타이머 생성 방지. 최초 복구 중에 종료가 시작됐다면 예약하지 않음
         if (this.recoveryTimer !== null || this.shutdown.signal.aborted) {
@@ -53,18 +54,32 @@ export class PlayRecoveryBootstrapService
         await this.running;
     }
 
-    private async recoverOnce(): Promise<void> {
+    private async recoverOnce({ retireRemovedVersions = false } = {}): Promise<void> {
         // 동일 인스턴스에서 복구 작업 중복 실행 방지
         if (this.running !== null || this.shutdown.signal.aborted) {
             return;
         }
 
-        this.running = this.recover();
+        this.running = (async () => {
+            if (retireRemovedVersions) await this.retireRemovedVersions();
+            await this.recover();
+        })();
 
         try {
             await this.running;
         } finally {
             this.running = null;
+        }
+    }
+
+    private async retireRemovedVersions(): Promise<void> {
+        try {
+            const retired = await this.playsService.retirePlaysOfRemovedVersionsV2(this.shutdown.signal);
+            if (retired > 0) {
+                console.log(`내린 시나리오 버전의 진행 중 플레이 ${retired}건을 정리했습니다.`);
+            }
+        } catch (error: unknown) {
+            console.error('내린 시나리오 버전 플레이 정리 실패:', error);
         }
     }
 

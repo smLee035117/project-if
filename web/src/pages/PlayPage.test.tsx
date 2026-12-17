@@ -135,7 +135,199 @@ describe('PlayPage', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('행동 실행 후 장면과 버전 및 결과를 갱신한다', async () => {
+  it('배경을 불러오지 못하면 사진을 숨기고 선택지를 바로 사용할 수 있다', async () => {
+    vi.mocked(getPlay).mockResolvedValue(makeView({
+      scenarioId: 'absence_01',
+      currentSceneId: 'building_entry',
+      sceneDescription: '건물 앞에 선다.',
+    }))
+
+    renderPlayPage()
+    const photo = await screen.findByAltText('새벽의 상가 입구')
+    fireEvent.error(photo)
+
+    expect(photo).not.toBeInTheDocument()
+    expect(screen.getByText('건물 앞에 선다.')).toBeVisible()
+    expect(screen.getByRole('button', { name: '바로 퇴근한다' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: '배경만 보기' })).not.toBeInTheDocument()
+  })
+
+  it('9번 방에서 계단을 거쳐 나갈 때 지문과 함께 배경을 바꾼다', async () => {
+    const user = userEvent.setup()
+    const hallDescription = '남쪽 계단문 앞에서 지수가 멈춘다.'
+    const stairsDescription = '남쪽 계단을 내려간다.'
+    const streetDescription = '공동 출입구를 지나 밖으로 나온다. 새벽 공기가 차다.'
+    const roomResult = '지수가 마이크를 내려놓고 외투를 집는다.'
+    const stairsResult = '문을 조금 연다. 아래 계단참까지 훤히 보인다.'
+    vi.mocked(getPlay).mockResolvedValue(makeView({
+      scenarioId: 'absence_01',
+      currentSceneId: 'room_call',
+      actions: [{ id: 'tell_now', text: '1층 카페에 불이 났대.', available: true }],
+    }))
+    vi.mocked(executeAction)
+      .mockResolvedValueOnce({
+        view: makeView({
+          scenarioId: 'absence_01', version: 1, currentSceneId: 'stair_door',
+          sceneDescription: hallDescription,
+          actions: [{ id: 'look_first', text: '문부터 열어 보자.', available: true }],
+        }),
+        resultText: roomResult,
+        notice: null,
+      })
+      .mockResolvedValueOnce({
+        view: makeView({
+          scenarioId: 'absence_01', version: 2, currentSceneId: 'street_exit',
+          sceneDescription: `${stairsDescription}\n\n${streetDescription}`,
+          actions: [{ id: 'cross', text: '지수와 길 건너로 간다.', available: true }],
+        }),
+        resultText: stairsResult,
+        notice: null,
+      })
+
+    async function showPhoto(alt: string, file: string) {
+      const photo = await screen.findByAltText(alt)
+      expect(photo).toHaveAttribute('src', `/scenarios/absence_01/${file}.jpg`)
+      vi.useFakeTimers()
+      try {
+        fireEvent.load(photo)
+        await act(() => vi.advanceTimersByTimeAsync(1100))
+      } finally {
+        vi.useRealTimers()
+      }
+      return photo
+    }
+
+    renderPlayPage()
+    const roomPhoto = await showPhoto('반주기와 청회색 문이 있는 노래방', 'room')
+    await user.click(screen.getByRole('button', { name: '1층 카페에 불이 났대.' }))
+    expect(await screen.findByText(roomResult)).toBeVisible()
+    expect(roomPhoto).toBeVisible()
+    expect(screen.queryByText(hallDescription)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '계속' }))
+    await showPhoto('화장실과 계단문, 엘리베이터가 있는 공용홀', 'hall')
+    expect(screen.getByText(hallDescription)).toBeVisible()
+    expect(screen.queryByText(roomResult)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '문부터 열어 보자.' }))
+    const stairsPhoto = await screen.findByAltText('방화문 너머로 이어지는 계단')
+    expect(stairsPhoto).toHaveAttribute('src', '/scenarios/absence_01/stairs.jpg')
+    fireEvent.error(stairsPhoto)
+    expect(screen.getByText(stairsResult)).toBeVisible()
+    expect(screen.getByText(stairsDescription)).toBeVisible()
+    expect(screen.queryByText(streetDescription)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '지수와 길 건너로 간다.' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '계속' }))
+    await showPhoto('새벽의 상가 입구', 'entrance')
+    expect(screen.getByText('건물 밖 · 인도')).toBeVisible()
+    expect(screen.getByText(streetDescription)).toBeVisible()
+    expect(screen.queryByText(stairsResult)).not.toBeInTheDocument()
+    expect(screen.queryByText(stairsDescription)).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '지수와 길 건너로 간다.' })).toBeEnabled()
+    expect(vi.mocked(executeAction).mock.calls).toEqual([
+      [PLAY_ID, 'tell_now', 0],
+      [PLAY_ID, 'look_first', 1],
+    ])
+  })
+
+  it('나가면서 알리는 분기에서 9번 방과 공용홀의 대사를 나눠 보여준다', async () => {
+    const user = userEvent.setup()
+    const roomLine = '“아직 시간 남았는데?”'
+    const hallLine = '공용홀로 나오자 PC방에서 사람들이 나온다.'
+    const actionText = '“가방 들어. 나가면서 말할게.”'
+    vi.mocked(getPlay).mockResolvedValue(makeView({
+      scenarioId: 'absence_01', currentSceneId: 'room_call',
+      actions: [{ id: 'tell_later', text: actionText, available: true }],
+    }))
+    vi.mocked(executeAction).mockResolvedValue({
+      view: makeView({
+        scenarioId: 'absence_01', version: 1, currentSceneId: 'stair_door',
+        sceneDescription: '남쪽 계단문 앞에서 지수가 멈춘다.',
+      }),
+      resultText: `${roomLine}\n${hallLine}`,
+      notice: null,
+    })
+
+    renderPlayPage()
+    fireEvent.error(await screen.findByAltText('반주기와 청회색 문이 있는 노래방'))
+    await user.click(screen.getByRole('button', { name: actionText }))
+    expect(await screen.findByText(roomLine)).toBeVisible()
+    expect(screen.queryByText(hallLine)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '계속' }))
+    fireEvent.error(await screen.findByAltText('화장실과 계단문, 엘리베이터가 있는 공용홀'))
+    expect(screen.getByText(hallLine)).toBeVisible()
+    expect(screen.queryByText(roomLine)).not.toBeInTheDocument()
+    expect(executeAction).toHaveBeenCalledExactlyOnceWith(PLAY_ID, 'tell_later', 0)
+  })
+
+  it('글로만 읽기를 고르면 사진과 계속 단계 없이 이어서 읽고, 다시 열어도 유지한다', async () => {
+    const user = userEvent.setup()
+    const roomLine = '“아직 시간 남았는데?”'
+    const hallLine = '공용홀로 나오자 PC방에서 사람들이 나온다.'
+    const hallDescription = '남쪽 계단문 앞에서 지수가 멈춘다.'
+    const actionText = '“가방 들어. 나가면서 말할게.”'
+    vi.mocked(getPlay).mockResolvedValue(makeView({
+      scenarioId: 'absence_01', currentSceneId: 'room_call',
+      actions: [{ id: 'tell_later', text: actionText, available: true }],
+    }))
+    vi.mocked(executeAction).mockResolvedValue({
+      view: makeView({
+        scenarioId: 'absence_01', version: 1, currentSceneId: 'stair_door', sceneDescription: hallDescription,
+      }),
+      resultText: `${roomLine}\n${hallLine}`,
+      notice: null,
+    })
+
+    try {
+      const { unmount } = renderPlayPage()
+      expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
+      await user.click(screen.getByText('메뉴'))
+      await user.click(screen.getByRole('button', { name: '글로만 읽기' }))
+
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      expect(screen.getByText('2층 · 9번 방')).toBeVisible()
+      await user.click(screen.getByRole('button', { name: actionText }))
+      expect(await screen.findByText(hallDescription)).toBeVisible()
+      expect(screen.getByText(`${roomLine}\n${hallLine}`, { normalizer: (text) => text })).toBeVisible()
+      expect(screen.queryByRole('button', { name: '계속' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+
+      unmount()
+      renderPlayPage()
+      expect(await screen.findByText('2층 · 9번 방')).toBeVisible()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      await user.click(screen.getByText('메뉴'))
+      await user.click(screen.getByRole('button', { name: '사진과 함께 읽기' }))
+      expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
+      expect(window.localStorage.getItem('project-if:scene-photos')).toBe('on')
+    } finally {
+      window.localStorage.clear()
+    }
+  })
+
+  it('데이터 절약 모드에서는 글로만 읽기로 시작하고, 사용자가 고른 값이 우선한다', async () => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true })
+    vi.mocked(getPlay).mockResolvedValue(makeView({ scenarioId: 'absence_01', currentSceneId: 'room_call' }))
+
+    try {
+      const { unmount, container } = renderPlayPage()
+      expect(await screen.findByText('2층 · 9번 방')).toBeVisible()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      expect(container.querySelector('.play-paper-ready')).toBeNull()
+      unmount()
+
+      window.localStorage.setItem('project-if:scene-photos', 'on')
+      renderPlayPage()
+      expect(await screen.findByAltText('반주기와 청회색 문이 있는 노래방')).toBeInTheDocument()
+    } finally {
+      Reflect.deleteProperty(navigator, 'connection')
+      window.localStorage.clear()
+    }
+  })
+
+  it('행동 실행 후 장면과 결과를 갱신하고 내부 상태는 표시하지 않는다', async () => {
     const user = userEvent.setup()
 
     vi.mocked(getPlay).mockResolvedValue(
@@ -175,12 +367,12 @@ describe('PlayPage', () => {
     ).toBeInTheDocument()
 
     expect(
-      screen.getByText('버전: 1'),
-    ).toBeInTheDocument()
+      screen.queryByText('버전: 1'),
+    ).not.toBeInTheDocument()
 
     expect(
-      screen.getByText('경과 시간: 1분'),
-    ).toBeInTheDocument()
+      screen.queryByText('경과 시간: 1분'),
+    ).not.toBeInTheDocument()
   })
 
   it('요청 처리 중 연속 클릭과 다른 행동 실행을 차단한다', async () => {
@@ -243,7 +435,7 @@ describe('PlayPage', () => {
     })
 
     expect(
-      screen.getByText('버전: 1'),
+      screen.getByText('행동 완료'),
     ).toBeInTheDocument()
 
     expect(
@@ -330,7 +522,7 @@ describe('PlayPage', () => {
     expect(
       await screen.findByRole('alert'),
     ).toHaveTextContent(
-      '플레이가 존재하지 않거나 만료되었습니다.',
+      '플레이가 만료되었거나 이야기가 업데이트되어 이어할 수 없습니다. 목록에서 새로 시작해 주세요.',
     )
   })
 
@@ -385,6 +577,7 @@ describe('PlayPage', () => {
 
     renderPlayPage()
 
+    await user.click(await screen.findByText('메뉴'))
     await user.click(
       await screen.findByRole('button', {
         name: '플레이 포기',
@@ -416,6 +609,7 @@ describe('PlayPage', () => {
 
     renderPlayPage()
 
+    await user.click(await screen.findByText('메뉴'))
     await user.click(
       await screen.findByRole('button', {
         name: '플레이 포기',
@@ -469,12 +663,12 @@ describe('PlayPage', () => {
 
       renderPlayPage()
 
-      await screen.findByText('현재 상황')
+      await screen.findByRole('region', { name: '지문과 선택지' })
       expectLineBreaksPreserved('장면 첫 문단\n\n장면 둘째 문단')
 
       await user.click(screen.getByRole('button', { name: '바로 퇴근한다' }))
 
-      await screen.findByText('행동 결과')
+      await screen.findByText(/결과 첫 문단/)
       expectLineBreaksPreserved('결과 첫 문단\n\n결과 둘째 문단')
       expectLineBreaksPreserved('다음 장면\n\n다음 문단')
     })
@@ -508,6 +702,30 @@ describe('PlayPage', () => {
       await screen.findByText('플레이 기록')
       expectLineBreaksPreserved('엔딩 첫 문단\n\n엔딩 둘째 문단')
       expectLineBreaksPreserved('이력 첫 문단\n\n이력 둘째 문단')
+    })
+
+    it('엔딩의 플레이 기록은 접힌 채 요약만 보이고, 눌러서 펼칠 수 있다', async () => {
+      const user = userEvent.setup()
+      vi.mocked(getPlay).mockResolvedValue(makeView({
+        state: 'CLEARED',
+        storyTimeMinutes: 34,
+        ending: { id: 'ENDING', title: '새벽의 귀갓길', description: '엔딩 본문' },
+        actionHistory: [{
+          sequence: 1, fromSceneId: 'FROM', toSceneId: 'TO', actionId: 'ACTION', actionText: '계단으로 올라간다.',
+          startedAtMinute: 0, endedAtMinute: 1, resultText: '',
+        }],
+      }))
+
+      renderPlayPage()
+      const summary = await screen.findByText('플레이 기록')
+      const history = summary.closest('details')!
+      expect(screen.getByText('행동 1개 · 총 34분')).toBeVisible()
+      expect(history).not.toHaveAttribute('open')
+
+      await user.click(summary)
+      expect(history).toHaveAttribute('open')
+      expect(screen.getByText('계단으로 올라간다.')).toBeVisible()
+      expect(screen.getByRole('link', { name: '시나리오 목록으로 돌아가기' })).toHaveAttribute('href', '/')
     })
   })
 })

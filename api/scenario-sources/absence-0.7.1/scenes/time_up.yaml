@@ -1,0 +1,36 @@
+"id": "time_up"
+"location": "2층 · 9번 방"
+"description": "화면에 ‘이용시간이 종료되었습니다.’가 떠 있다. 지수가 가방을 들다 말고 지폐 투입구를 본다.\n“천 원만 더 넣을까?”"
+"actions":
+  - "id": "pay"
+    "text": "천 원을 더 넣고 부른다."
+    "when": []
+    "duration":
+      "until":
+        - "minute": 37
+          "when": []
+    "outcomes":
+      - "text": "“좋아. 조금만 더 하자.”\n지수가 천 원을 넣는다. 번갈아 두 곡을 더 부르고, 같이 부르자던 노래를 튼다. 첫 소절이 끝나고 후렴이 막 시작된다."
+        "effects":
+          - "path": "player.expired"
+            "type": "SET"
+            "value": false
+          - "path": "player.extraPaid"
+            "type": "SET"
+            "value": true
+          - "path": "player.finishedRegularSession"
+            "type": "SET"
+            "value": false
+          - "path": "player.knowsAlarm"
+            "type": "SET"
+            "value": true
+        "when": []
+        "goto": "alarm_room"
+  - "id": "done"
+    "text": "오늘은 그만 부르고 나간다."
+    "when": []
+    "duration": 0
+    "outcomes":
+      - "text": "“아니, 오늘은 여기까지.”\n지수가 마이크를 꽂는다."
+        "when": []
+        "goto": "normal_exit"

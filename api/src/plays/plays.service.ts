@@ -22,6 +22,7 @@ import type { PlayDataV2 } from './types/play-v2.js';
 import type { PlayViewV2 } from './types/play-view-v2.js';
 
 import { executeActionV2 } from './action-engine-v2.js';
+import { scenarioRegistry } from './scenario-registry-v2.js';
 
 
 @Injectable()
@@ -133,6 +134,39 @@ export class PlaysService {
     }
   }
 
+  /** A content version that was taken out of the registry on purpose. A registered version whose file is missing is not retired. */
+  private isRetiredVersionV2({ scenarioId, scenarioVersion }: PlayDataV2): boolean {
+    if (!Object.hasOwn(scenarioRegistry, scenarioId)) return false;
+    if (typeof scenarioVersion !== 'string' || scenarioVersion.length === 0) return false;
+    return !Object.hasOwn(scenarioRegistry[scenarioId].versions, scenarioVersion);
+  }
+
+  /** Ends an in-progress play of a retired version so it no longer blocks a new one. Gives up leave no result record. */
+  private async retirePlayV2(playId: string, playData: PlayDataV2): Promise<void> {
+    if (playData.state !== 'PLAYING') return;
+    await this.redisService.updatePlayV2IfVersion(playId, playData.version, {
+      ...playData,
+      version: playData.version + 1,
+      state: 'GIVEN_UP',
+    });
+  }
+
+  /**
+   * Startup sweep: ends every in-progress play whose content version was taken out of the registry.
+   * Plays that another instance creates later are still caught when they are next accessed.
+   */
+  async retirePlaysOfRemovedVersionsV2(signal?: AbortSignal): Promise<number> {
+    let retired = 0;
+    for (const playId of await this.redisService.scanPlayIdsV2()) {
+      if (signal?.aborted) break;
+      const playData = await this.redisService.getPlayV2(playId);
+      if (playData === null || playData.state !== 'PLAYING' || !this.isRetiredVersionV2(playData)) continue;
+      await this.retirePlayV2(playId, playData);
+      retired++;
+    }
+    return retired;
+  }
+
   private loadStoredScenarioV2({ scenarioId, scenarioVersion }: PlayDataV2): Promise<ScenarioV2> {
     if (typeof scenarioVersion !== 'string' || scenarioVersion.length === 0) {
       throw new ConflictException('저장된 시나리오 버전을 사용할 수 없습니다.');
@@ -170,10 +204,19 @@ export class PlaysService {
     // Redis에 V2 데이터 저장
     const playId = createPlayId();
 
-    const saveResult = await this.redisService.savePlayV2(
+    let saveResult = await this.redisService.savePlayV2(
       playId,
       playData,
     );
+
+    if (saveResult === 'ACTIVE_PLAY_EXISTS') {
+      const activePlayId = await this.redisService.getActivePlayIdV2(userId, scenarioId);
+      const active = activePlayId === null ? null : await this.redisService.getPlayV2(activePlayId);
+      if (activePlayId !== null && active !== null && active.userId === userId && this.isRetiredVersionV2(active)) {
+        await this.retirePlayV2(activePlayId, active);
+        saveResult = await this.redisService.savePlayV2(playId, playData);
+      }
+    }
 
 
 
@@ -244,6 +287,11 @@ export class PlaysService {
             return null;
         }
 
+        if (this.isRetiredVersionV2(playData)) {
+            await this.retirePlayV2(playId, playData);
+            return null;
+        }
+
 
 
         const scenario = await this.loadStoredScenarioV2(playData);
@@ -282,6 +330,13 @@ export class PlaysService {
         ) {
             throw new NotFoundException(
                 '플레이를 찾을 수 없습니다.',
+            );
+        }
+
+        if (this.isRetiredVersionV2(playData)) {
+            await this.retirePlayV2(playId, playData);
+            throw new NotFoundException(
+                '시나리오가 업데이트되어 이 플레이는 만료되었습니다.',
             );
         }
 

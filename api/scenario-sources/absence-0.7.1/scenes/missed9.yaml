@@ -1,0 +1,306 @@
+"id": "missed9"
+"description": "신호가 한 번 울리기도 전에 지수가 받는다. “왜 안 받았어! 나 밖이야. 배터리 나가서 전화 빌렸어. 너 어디 있어?”"
+"location": "2층 · 9번 방"
+"actions":
+  - "id": "relay"
+    "text": "방 번호를 알려 주고 소방대에 전해 달라고 한다."
+    "when": []
+    "duration": 0.5
+    "effects":
+      - "path": "player.reported"
+        "type": "SET"
+        "value": true
+      - "path": "player.yuraContact"
+        "type": "SET"
+        "value": true
+      - "path": "player.room"
+        "type": "SET"
+        "value": "9"
+      - "path": "player.yuraOutside"
+        "type": "SET"
+        "value": true
+      - "path": "player.reportComplete"
+        "type": "SET"
+        "value": false
+    "outcomes":
+      - "text": "“2층 9번 방이야. 나 혼자 있어. 소방대에 좀 전해 줘.”\n“알았어. 지금 바로 말할게.” 지수가 대원을 부르는 소리가 들린다."
+        "effects": []
+        "when":
+          - "world_rescuesearch_eq_true_21a3574aae"
+        "goto": "rescue9"
+      - "text": "“2층 9번 방이야. 나 혼자 있어. 소방대에 좀 전해 줘.”\n“알았어. 지금 바로 말할게.” 지수가 대원을 부르는 소리가 들린다."
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+        "goto": "wait9"
+  - "id": "call"
+    "text": "방 번호를 알려 주고 끊은 뒤 119에 신고한다."
+    "when": []
+    "duration": 1.25
+    "effects":
+      - "path": "player.reported"
+        "type": "SET"
+        "value": true
+      - "path": "player.yuraContact"
+        "type": "SET"
+        "value": true
+      - "path": "player.room"
+        "type": "SET"
+        "value": "9"
+      - "path": "player.yuraOutside"
+        "type": "SET"
+        "value": true
+      - "path": "player.reportComplete"
+        "type": "SET"
+        "value": true
+    "outcomes":
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“연기 마신 분 있으세요?”\n“친구가 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요. 친구도 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_88da1d8c71"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“연기 마신 분 있으세요?”\n“친구가 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 둘이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요. 친구도 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_fa_ea1e84c4be"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“연기 마신 분 있으세요?”\n“친구가 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요. 친구도 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_false_player_jeongtogether_eq_c4020249b6"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_false_1acc5ef098"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“연기 마신 분 있으세요?”\n“친구가 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“친구랑 다른 손님까지 셋이요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요. 친구도 목이 따갑대요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "and_player_separated_eq_false_player_jeongtogether_eq_tr_ea8f24215c"
+          - "player_checkedfriend_eq_true_3053b6387f"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“저 혼자요. 같이 온 친구는 먼저 나갔어요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__79eab39fbf"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“저 혼자요. 같이 온 친구는 먼저 나갔어요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__79eab39fbf"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“저 혼자요. 같이 온 친구는 먼저 나갔어요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_false_d1efad0263"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“저 혼자요. 같이 온 친구는 먼저 나갔어요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_false_d1efad0263"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“다른 손님이랑 둘이요. 같이 온 친구는 먼저 나갔어요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__ff8fe245c4"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "rescue9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“다른 손님이랑 둘이요. 같이 온 친구는 먼저 나갔어요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”\n전화를 끊으려는데 복도에서 사람을 찾는 목소리가 가까워진다."
+        "effects": []
+        "when":
+          - "or_and_player_separated_eq_true_player_jeongtogether_eq__ff8fe245c4"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "rescue9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“다른 손님이랑 둘이요. 같이 온 친구는 먼저 나갔어요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_true_549e488bac"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_false_55ad026b8d"
+        "goto": "wait9"
+      - "text": "“2층 9번 방이야. 지금 119에 전화할게.” 지수와의 전화를 끊는다.\n“119입니다. 위치부터 말씀해 주세요.”\n건물 이름과 주소를 댄다. “2층 코인노래방 9번 방이에요. 불이 난 것 같은데 밖으로 못 나가고 있어요.”\n“안에 몇 분 계세요?”\n“다른 손님이랑 둘이요. 같이 온 친구는 먼저 나갔어요.”\n“연기 마신 분 있으세요?”\n“저요. 목이 따갑고 기침이 나요.”\n“문은 열지 마시고 자세를 낮추고 계세요. 대원들한테 방 번호 전달할게요.”"
+        "effects":
+          - "from":
+              "at": "ACTION_END"
+              "kind": "STATE"
+              "path": "world.hallSmoke"
+            "path": "player.obs_hallSmoke"
+            "type": "SET_FROM"
+        "when":
+          - "player_separated_eq_true_b6009d417c"
+          - "player_jeongtogether_eq_true_549e488bac"
+          - "not_end_minute_gte_42_5_4c7baf38cf"
+          - "not_world_rescuesearch_eq_true_6f3b88cf68"
+          - "player_exposed_eq_true_1d420d28b1"
+        "goto": "wait9"

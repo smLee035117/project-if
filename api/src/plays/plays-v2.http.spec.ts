@@ -613,6 +613,71 @@ describe('Plays V2 HTTP', () => {
         expect(redisMock.updatePlayV2IfVersion).not.toHaveBeenCalled();
     });
 
+    describe('레지스트리에서 내린 콘텐츠 버전', () => {
+        const cookie = `guest_token=${validToken}`;
+
+        async function prepareRetiredPlay(scenarioVersion = '0.7.0') {
+            const play = await prepareOwnedV2Play();
+            play.scenarioId = 'absence_01';
+            play.scenarioVersion = scenarioVersion;
+            play.version = 5;
+            return play;
+        }
+
+        const givenUp = (play: { version: number }) => expect.objectContaining({
+            state: 'GIVEN_UP', version: play.version + 1, scenarioVersion: '0.7.0',
+        });
+
+        it('플레이 조회는 만료로 404를 반환하고 진행 중 플레이를 포기로 정리한다', async () => {
+            const play = await prepareRetiredPlay();
+
+            await request(app.getHttpServer()).get('/v2/plays/test-play').set('Cookie', cookie).expect(404);
+
+            expect(redisMock.updatePlayV2IfVersion).toHaveBeenCalledWith('test-play', 5, givenUp(play));
+        });
+
+        it('활성 조회는 이어할 플레이가 없다고 응답한다', async () => {
+            const play = await prepareRetiredPlay();
+            redisMock.getActivePlayIdV2.mockResolvedValue('test-play');
+
+            const response = await request(app.getHttpServer())
+                .get('/v2/plays/active/absence_01').set('Cookie', cookie).expect(200);
+
+            expect(response.body.activePlay).toBeNull();
+            expect(redisMock.updatePlayV2IfVersion).toHaveBeenCalledWith('test-play', 5, givenUp(play));
+        });
+
+        it('남아 있는 플레이가 새 플레이 시작을 막지 않는다', async () => {
+            const play = await prepareRetiredPlay();
+            redisMock.getActivePlayIdV2.mockResolvedValue('old-play');
+            redisMock.savePlayV2.mockResolvedValueOnce('ACTIVE_PLAY_EXISTS').mockResolvedValueOnce('CREATED');
+
+            const response = await request(app.getHttpServer())
+                .post('/v2/plays').set('Cookie', cookie).send({ scenarioId: 'absence_01' });
+
+            expect(response.status).toBe(201);
+            expect(redisMock.savePlayV2).toHaveBeenLastCalledWith(expect.any(String), expect.objectContaining({
+                scenarioVersion: scenarioRegistry.absence_01.currentVersion,
+            }));
+            expect(redisMock.updatePlayV2IfVersion).toHaveBeenCalledWith('old-play', 5, givenUp(play));
+            expect(redisMock.savePlayV2).toHaveBeenCalledTimes(2);
+        });
+
+        it('등록된 버전의 파일이 없을 때는 플레이를 보존하고 409를 반환한다', async () => {
+            scenarioRegistry.absence_01.versions = {
+                ...scenarioRegistry.absence_01.versions, '9.9.9': 'versions/absence_01/missing.json',
+            };
+            try {
+                await prepareRetiredPlay('9.9.9');
+                await request(app.getHttpServer()).get('/v2/plays/test-play').set('Cookie', cookie).expect(409);
+                expect(redisMock.updatePlayV2IfVersion).not.toHaveBeenCalled();
+            } finally {
+                const { '9.9.9': _missing, ...versions } = scenarioRegistry.absence_01.versions;
+                scenarioRegistry.absence_01.versions = versions;
+            }
+        });
+    });
+
     it('V2 활성 플레이 조회 시 기존 playId와 공개 view를 반환한다', async () => {
         const playData = await prepareOwnedV2Play();
 

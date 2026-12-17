@@ -110,9 +110,11 @@ describe('부재중 ScenarioV2 candidate.8.1', () => {
   it('allows a direct north door attempt even when already known', () => {
     let p=walk([...base,'back','tell','explain','leave','north']);
     expect(ids(p)).toContain('try');
+    expect(view(p).sceneArtVariant).toBe('north-door-notice');
     p=walk(['try'],p);
     expect(p.scenarioState.player.northRetried).toBe(true);
     expect(ids(p)).not.toContain('try');
+    expect(view(p).sceneArtVariant).toBe('north-door-notice');
   });
   it('does not force another corridor check before continuing to sing',()=>{
     let p=walk(['stairs','enter','yes','solo','drink']);
@@ -125,11 +127,13 @@ describe('부재중 ScenarioV2 candidate.8.1', () => {
   it('retreats along the stairs to the second-floor hall and preserves Yura through rescue',()=>{
     let p=walk(exposed);
     expect(p.currentStageId).toBe('exposure');
+    expect(view(p).sceneArtVariant).toBe('smoky-stairs');
     expect(view(p).sceneDescription).toContain('유라가 곁에서 기침');
     expect(available(p).find(x=>x.id==='retreat')?.text).toBe('연기를 피해 왔던 길을 되돌아가 2층으로 올라간다.');
     expect(ids(p)).not.toContain('retreat_room');
     p=walk(['retreat'],p);
     expect(p.currentStageId).toBe('injury');
+    expect(view(p).sceneArtVariant).toBe('smoky-hall');
     expect(p.scenarioState.player.location).toBe('2층 · 공용홀');
     expect(last(p)).toContain('유라와 왔던 길');
     expect(view(p).sceneDescription).toContain('유라가 옆에서');
@@ -364,6 +368,7 @@ describe('부재중 ScenarioV2 candidate.8.1', () => {
   it('c7: checking a failed north door gives its result in the scene without duplicate result text', () => {
     const p=walk(['stairs','enter','yes','solo','stay','leave','north','try']);
     expect(p.currentStageId).toBe('north');expect(last(p)).toBe('');
+    expect(view(p).sceneArtVariant).toBe('north-door-plain');
     expect(view(p).sceneDescription).toContain('열리지 않는다');
     expect(ids(p)).not.toContain('try');
   });

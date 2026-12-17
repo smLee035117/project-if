@@ -1,0 +1,45 @@
+"id": "street_exit"
+"location": "건물 밖 · 인도"
+"fragments":
+  - "text": "남쪽 계단을 내려간다."
+    "when": []
+  - "text": "지수가 한 칸 앞서 내려가며 못 부른 노래를 흥얼거린다."
+    "when":
+      - { "op": "EQ", "path": "player.lastSong", "value": "missed" }
+  - "text": "지수가 내려가면서 휴대전화로 동네 이름과 ‘화재’를 검색한다."
+    "when":
+      - { "op": "EQ", "path": "player.lastSong", "value": "told" }
+  - "text": "지수는 난간을 잡고 아래만 보며 내려간다. 1층에 닿을 때까지 둘 다 말이 없다."
+    "when":
+      - { "op": "EQ", "path": "player.locationHeard", "value": true }
+  - "text": "공동 출입구를 지나 밖으로 나온다. 새벽 공기가 차다."
+    "when": []
+"actions":
+  - "id": "walk"
+    "text": "지수와 큰길 쪽으로 걷는다."
+    "when":
+      - { "op": "EQ", "path": "player.locationHeard", "value": false }
+    "duration": 2
+    "outcomes":
+      - "text": "지수와 큰길 쪽으로 걷는다."
+        "effects": []
+        "when": []
+        "end": "E_EARLY_RUMOR"
+  - "id": "cross"
+    "text": "지수와 길 건너로 간다."
+    "when":
+      - { "op": "EQ", "path": "player.locationHeard", "value": true }
+    "duration": 0.5
+    "outcomes":
+      - "text": "지수와 길을 건넌다."
+        "effects":
+          - { "path": "player.seenFire", "type": "SET", "value": true }
+          - { "path": "player.fireSource", "type": "SET", "value": "direct" }
+          - { "path": "player.friendSource", "type": "SET", "value": "direct" }
+          - { "path": "player.knewLocationBeforeExit", "type": "SET", "value": true }
+          - { "path": "player.outsideObserved", "type": "SET", "value": true }
+          - { "path": "player.knowsReport", "type": "SET", "value": true }
+          - { "path": "player.obs_fireArrival", "type": "SET_FROM", "from": { "at": "ACTION_END", "kind": "STATE", "path": "world.fireArrival" } }
+          - { "path": "knowledge.knownFacts", "type": "APPEND_UNIQUE", "value": "1층 카페에서 연기를 직접 보았다." }
+        "when": []
+        "end": "E_EARLY_CALL"

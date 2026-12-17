@@ -11,7 +11,6 @@ import ScenarioListPage from './ScenarioListPage'
 import { getScenarios } from '../api/plays'
 import { ApiError } from '../api/http'
 import { createPlay, findActivePlay } from '../features/scenario-entry'
-import { SCENARIO_ID } from '../test/fixtures'
 
 vi.mock('../api/plays', () => ({
   getScenarios: vi.fn(),
@@ -26,7 +25,8 @@ vi.mock('../features/scenario-entry', () => ({
 beforeEach(() => {
   vi.resetAllMocks()
   vi.mocked(getScenarios).mockResolvedValue([
-    { scenarioId: SCENARIO_ID, title: '퇴근하겠습니다', version: '1' },
+    { scenarioId: 'office_fire_01', title: '퇴근하겠습니다', version: '1' },
+    { scenarioId: 'absence_01', title: '부재중', version: '1' },
   ])
   vi.mocked(findActivePlay).mockResolvedValue(null)
 })
@@ -48,8 +48,8 @@ it.each([
     </MemoryRouter>,
   )
 
-  await user.click(await screen.findByRole('button', { name: '시나리오 선택' }))
   await user.click(await screen.findByRole('button', { name: '게임 시작' }))
-
+  expect(screen.queryByText('퇴근하겠습니다')).not.toBeInTheDocument()
+  expect(createPlay).toHaveBeenCalledWith('absence_01')
   expect(await screen.findByRole('alert')).toHaveTextContent(message)
 })

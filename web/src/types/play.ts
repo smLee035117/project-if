@@ -41,6 +41,7 @@ export interface PlayViewV2 {
     version: number
     currentSceneId: string
     sceneDescription: string
+    sceneArtVariant?: 'north-door-plain' | 'north-door-notice' | 'smoky-hall' | 'smoky-stairs' | 'smoky-corridor'
     storyTimeMinutes: number
     knownFacts: string[]
     actions: PlayAction[]

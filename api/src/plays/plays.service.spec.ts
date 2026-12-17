@@ -9,6 +9,7 @@ import { describe, beforeEach, expect, test, vi } from 'vitest';
 
 
 import { createInitialPlayData } from './initial-play-data.js';
+import { scenarioRegistry } from './scenario-registry-v2.js';
 
 
 describe('PlaysService', () => {
@@ -150,3 +151,56 @@ describe('PlaysService', () => {
 
 
 
+
+describe('PlaysService 내린 시나리오 버전 정리', () => {
+    const redisMock = {
+        scanPlayIdsV2: vi.fn(),
+        getPlayV2: vi.fn(),
+        updatePlayV2IfVersion: vi.fn(),
+    };
+    let service: PlaysService;
+
+    beforeEach(async () => {
+        vi.clearAllMocks();
+        const module = await Test.createTestingModule({
+            providers: [
+                PlaysService,
+                { provide: DatabaseService, useValue: {} },
+                { provide: RedisService, useValue: redisMock },
+            ],
+        }).compile();
+        service = module.get(PlaysService);
+    });
+
+    const play = (scenarioVersion: string, state = 'PLAYING') =>
+        ({ scenarioId: 'absence_01', scenarioVersion, state, version: 4, userId: 7 });
+
+    test('레지스트리에 없는 버전의 진행 중 플레이만 포기로 정리한다', async () => {
+        const plays: Record<string, unknown> = {
+            retired: play('0.7.0'),
+            current: play(scenarioRegistry.absence_01.currentVersion),
+            finished: play('0.7.0', 'CLEARED'),
+            otherScenario: { ...play('0.0.1'), scenarioId: 'unregistered_01' },
+            gone: null,
+        };
+        redisMock.scanPlayIdsV2.mockResolvedValue(Object.keys(plays));
+        redisMock.getPlayV2.mockImplementation((id: string) => Promise.resolve(plays[id]));
+        redisMock.updatePlayV2IfVersion.mockResolvedValue(true);
+
+        await expect(service.retirePlaysOfRemovedVersionsV2()).resolves.toBe(1);
+
+        expect(redisMock.updatePlayV2IfVersion).toHaveBeenCalledOnce();
+        expect(redisMock.updatePlayV2IfVersion).toHaveBeenCalledWith('retired', 4, expect.objectContaining({
+            state: 'GIVEN_UP', version: 5, scenarioVersion: '0.7.0',
+        }));
+    });
+
+    test('종료 신호를 받으면 남은 플레이를 건너뛴다', async () => {
+        const controller = new AbortController();
+        controller.abort();
+        redisMock.scanPlayIdsV2.mockResolvedValue(['retired']);
+
+        await expect(service.retirePlaysOfRemovedVersionsV2(controller.signal)).resolves.toBe(0);
+        expect(redisMock.getPlayV2).not.toHaveBeenCalled();
+    });
+});
