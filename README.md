@@ -62,7 +62,7 @@ Vite가 같은 출처의 `/v2` 요청을 `http://localhost:3000`으로 프록시
 
 ## 자동 검증과 최종 통합 결과
 
-`main`의 `a9dbfa0` 커밋에서 **API 654개 · E2E 2개 · Web 70개** 테스트가 통과했습니다. GitHub Actions는 웹 빌드와 API 이미지 빌드, 《부재중》 실행용 JSON의 재생성 비교와 제한된 경로 탐색도 수행합니다. [CI 실행 결과](https://github.com/smLee035117/project-if/actions/runs/50754939700) · [CI 설정](.github/workflows/ci.yml)
+GitHub Actions에서 `main`의 `a9dbfa0` 커밋을 검증한 결과, Docker 환경에서 **API 테스트 654개(43개 파일)**와 **E2E 테스트 2개**, 프런트엔드 작업에서 **Web 테스트 70개**가 통과했습니다. CI는 웹 빌드와 API 이미지 빌드, 《부재중》 실행용 JSON의 재생성 비교와 제한된 경로 탐색도 수행합니다. [CI 실행 결과](https://github.com/smLee035117/project-if/actions/runs/50754939700) · [CI 설정](.github/workflows/ci.yml)
 
 《부재중》 `0.7.1`의 경로 탐색은 5,000개 상태 한도에 도달했습니다. 탐색한 경로에서 실행 오류는 발견되지 않았으며, 미탐색 경로와 정적 분석에서 판단을 보류한 진단 35건이 남아 있습니다. [콘텐츠 검증 범위](docs/ABSENCE_PHASE6_RELEASE.md#ci와-검증-범위)
 
