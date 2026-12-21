@@ -4,12 +4,7 @@ Project IF는 재난·생존 상황에서 선택에 따라 다음 장면과 결�
 
 《부재중》의 두 플레이 경로를 비교하며, 앞선 선택이 같은 행동의 결과를 어떻게 바꾸는지 보여줍니다. **[32초 플레이 시연 (MP4)](https://github.com/smLee035117/project-if/releases/download/portfolio-demo/project_demo.mp4)** · [릴리스 페이지](https://github.com/smLee035117/project-if/releases/tag/portfolio-demo)
 
-React 웹에서 시나리오 선택, 게스트 플레이 시작, 이어하기, 행동 제출, 포기, 엔딩과 행동 이력 조회가 가능합니다. 시나리오 레지스트리에는 다음 두 작품이 공개 등록돼 있습니다. 외부 서비스 배포는 별도 단계입니다.
-
-| 시나리오 | ID | 새 플레이의 콘텐츠 버전 |
-| --- | --- | --- |
-| 퇴근하겠습니다 | `office_fire_01` | `0.6.4-v2-candidate.1` |
-| 부재중 | `absence_01` | `0.7.1` |
+React 웹에서 시나리오 선택, 게스트 플레이 시작, 이어하기, 행동 제출, 포기, 엔딩과 행동 이력 조회가 가능합니다. 외부 서비스 배포는 별도 단계입니다.
 
 ## 시스템 구성
 
