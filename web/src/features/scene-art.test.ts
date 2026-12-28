@@ -32,6 +32,16 @@ describe('부재중 장면 배경', () => {
     })
   })
 
+  it('방에서 바로 알리면 복도를 거쳐 공용홀에 닿는다', () => {
+    const view = makeView({ scenarioId: 'absence_01', currentSceneId: 'stair_door' })
+    const result = '그냥 가방을 든다.\n방을 나와 문을 닫자 반주가 작아진다.\n둘이 복도를 지나 공용홀로 간다.'
+    expect(getSceneTransition(view, result, 'tell_now', 'room_call')).toMatchObject({
+      art: { file: 'room' },
+      result: '그냥 가방을 든다.',
+      passage: { art: { file: 'corridor' }, result: '방을 나와 문을 닫자 반주가 작아진다.\n둘이 복도를 지나 공용홀로 간다.' },
+    })
+  })
+
   it('같은 배경이거나 도착한 곳에서 벌어지는 결과에는 전환을 넣지 않는다', () => {
     const exposure = makeView({ scenarioId: 'absence_01', currentSceneId: 'exposure' })
     expect(getSceneTransition(exposure, '문을 열자 복도에 연기가 퍼져 있다.', 'risk', 'wait9')).toBeUndefined()

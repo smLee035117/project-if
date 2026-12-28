@@ -53,7 +53,7 @@ function PlaySession({ playId }: { playId: string }) {
   const [resultText, setResultText] = useState<string | null>(null)
   const [lastActionId, setLastActionId] = useState<string>()
   const [lastFromSceneId, setLastFromSceneId] = useState<string>()
-  const [readTransitionVersion, setReadTransitionVersion] = useState<number>()
+  const [readTransition, setReadTransition] = useState({ version: -1, steps: 0 })
   const [northDoorNoticeSeen, setNorthDoorNoticeSeen] = useState(false)
   const [photosEnabled, togglePhotos] = usePhotosEnabled()
 
@@ -214,8 +214,13 @@ function PlaySession({ playId }: { playId: string }) {
 
   // Transitions only keep a result on the photo of the place it happened; without photos, read straight through.
   const transition = photosEnabled ? getSceneTransition(view, resultText, lastActionId, lastFromSceneId) : undefined
-  const showTransition = transition && readTransitionVersion !== view.version
-  const art = showTransition ? transition.art : getSceneArt(view, northDoorNoticeSeen)
+  const stepsRead = readTransition.version === view.version ? readTransition.steps : 0
+  // The place left behind, then any place walked through, before arriving.
+  const step = transition && [
+    { art: transition.art, description: transition.description, result: transition.result },
+    ...(transition.passage ? [{ ...transition.passage, description: '' }] : []),
+  ][stepsRead]
+  const art = step ? step.art : getSceneArt(view, northDoorNoticeSeen)
   return (
     <PlayStage
       key={photosEnabled ? art?.file ?? 'no-art' : 'photos-off'}
@@ -224,13 +229,13 @@ function PlaySession({ playId }: { playId: string }) {
       location={art?.location}
       photosEnabled={photosEnabled}
       onTogglePhotos={togglePhotos}
-      description={showTransition ? transition.description : transition?.arrivalDescription ?? view.sceneDescription}
-      result={transition ? (showTransition ? transition.result : transition.arrivalResult ?? null) : resultText}
+      description={step ? step.description : transition?.arrivalDescription ?? view.sceneDescription}
+      result={step ? step.result : transition ? transition.arrivalResult ?? null : resultText}
       busy={busy}
       error={error}
       notice={notice}
       onAction={handleAction}
-      onContinue={showTransition ? () => setReadTransitionVersion(view.version) : undefined}
+      onContinue={step ? () => setReadTransition({ version: view.version, steps: stepsRead + 1 }) : undefined}
       onGiveUp={handleGiveUp}
       onRefresh={() => void refreshPlay()}
     />

@@ -114,6 +114,8 @@ interface SceneTransition {
   result: string | null
   arrivalDescription: string
   arrivalResult?: string
+  // A place walked through between the two, shown as its own step.
+  passage?: { art: NonNullable<ReturnType<typeof getSceneArt>>; result: string }
 }
 
 export function getSceneTransition(
@@ -143,15 +145,28 @@ export function getSceneTransition(
   if (!result) return
 
   if (currentSceneId === 'stair_door') {
-    if (actionId === 'tell_now') return { ...departure, art: artwork.room }
+    if (actionId === 'tell_now') {
+      const corridorStart = result.indexOf('\n방을 나와')
+      if (corridorStart < 0) return { ...departure, art: artwork.room }
+      return {
+        ...departure,
+        art: artwork.room,
+        result: result.slice(0, corridorStart),
+        passage: { art: artwork.corridor, result: result.slice(corridorStart).trimStart() },
+      }
+    }
 
     if (actionId === 'tell_later') {
       const hallStart = result.indexOf('\n공용홀로 나오자')
       if (hallStart > 0) {
+        const before = result.slice(0, hallStart).trimEnd()
+        const leaving = '전주가 나오는 방을 두고 나온다.'
+        const walks = before.endsWith(leaving)
         return {
           ...departure,
           art: artwork.room,
-          result: result.slice(0, hallStart).trimEnd(),
+          result: walks ? before.slice(0, -leaving.length).trimEnd() : before,
+          passage: walks ? { art: artwork.corridor, result: leaving } : undefined,
           arrivalResult: result.slice(hallStart).trimStart(),
         }
       }
