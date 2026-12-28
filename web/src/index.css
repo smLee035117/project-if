@@ -64,16 +64,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f3
 .story-result{color:#c8bfb3}
 .story-choices{display:grid;gap:8px;margin-top:14px}
 .story-choice{
-  --paper:url('/ui/paper/0.png');
+  --paper:url('/ui/paper/1.png');
   min-height:48px;padding:9px 18px;border:0;
   background:#e7dcc9;border-radius:3px;
   color:#221d18;text-align:left;font:700 18px/1.32 var(--story);
   word-break:keep-all;overflow-wrap:break-word;
 }
-.play-paper-ready .story-choice{background:transparent var(--paper) center / 100% 250% no-repeat;border-radius:0}
-.story-choice:nth-child(4n+2){--paper:url('/ui/paper/1.png')}
-.story-choice:nth-child(4n+3){--paper:url('/ui/paper/2.png')}
-.story-choice:nth-child(4n){--paper:url('/ui/paper/3.png')}
+.play-paper-ready .story-choice{background:transparent var(--paper) center / 100% 225% no-repeat;border-radius:0}
+.story-choice:nth-child(4n+2){--paper:url('/ui/paper/2.png')}
+.story-choice:nth-child(4n+3){--paper:url('/ui/paper/3.png')}
+.story-choice:nth-child(4n){--paper:url('/ui/paper/0.png')}
 .story-choice:hover:enabled{filter:brightness(1.12)}
 .story-choice:disabled{opacity:.65}
 @media(min-width:760px),(orientation:landscape) and (max-height:490px){
@@ -85,6 +85,22 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f3
   .story-panel{--panel-inset:12px;padding-block:10px 14px;font-size:17px;line-height:1.45}
   .story-choices{gap:4px;margin-top:8px}
   .story-choice{min-height:44px;padding:5px 12px;font-size:16px;line-height:1.28}
+}
+/* Upright phones have height to spare: photo on top, text below it, choices near the thumb. */
+@media(max-width:759px) and (orientation:portrait){
+  .play-screen{padding:0 0 12px;--photo-open:calc(100vw * 2 / 3)}
+  .play-header{padding-inline:14px}
+  .play-stage{border-radius:0}
+  .play-stage-plain{--photo-open:0px}
+  .story-panel{--panel-inset:14px}
+  .play-stage:not(.play-stage-plain) .story-panel{
+    display:flex;flex-direction:column;
+    /* 56px: header and bottom padding, matching what StoryPanel subtracts. */
+    min-height:calc(100dvh - 56px - var(--photo-open));
+    background:var(--surface);
+  }
+  .play-stage:not(.play-stage-plain) .story-choices{margin-top:auto;padding-top:12px}
+  .play-stage:not(.play-stage-plain) .story-measure{position:absolute}
 }
 .ending-screen{font-family:var(--story)}
 .ending-screen h1{font:400 17px var(--system);color:#c8bfb3}
