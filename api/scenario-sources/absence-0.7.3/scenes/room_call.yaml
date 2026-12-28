@@ -17,7 +17,7 @@
     "when": []
     "duration": 1
     "outcomes":
-      - "text": "“우리 밑에?”\n지수가 마이크를 내려놓고 외투를 집는다. 전주가 시작된다. 리모컨으로 손을 뻗다가 그냥 가방을 든다.\n문을 닫자 반주가 작아진다."
+      - "text": "“우리 밑에?”\n지수가 마이크를 내려놓고 외투를 집는다. 전주가 시작된다. 리모컨으로 손을 뻗다가 그냥 가방을 든다.\n방을 나와 문을 닫자 반주가 작아진다.\n둘이 복도를 지나 공용홀로 간다."
         "effects":
           - { "path": "player.friendKnows", "type": "SET", "value": true }
           - { "path": "player.friendLocation", "type": "SET", "value": true }

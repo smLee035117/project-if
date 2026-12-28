@@ -28,7 +28,7 @@
   {
     "scenarioId": "absence_01",
     "title": "부재중",
-    "version": "0.7.2"
+    "version": "0.7.3"
   }
 ]
 ```

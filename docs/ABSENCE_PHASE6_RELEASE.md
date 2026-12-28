@@ -1,6 +1,6 @@
 # 부재중 Phase 6 공개 버전 전환
 
-개발 브랜치의 `absence_01.currentVersion`은 `0.7.2`이다. 레지스트리는 네 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
+개발 브랜치의 `absence_01.currentVersion`은 `0.7.3`이다. 레지스트리는 다섯 버전을 유지한다. 실제 서비스의 배포는 별도 작업이다. [버전 레지스트리](../api/src/plays/scenario-registry-v2.ts)
 
 | 버전 | 등록 파일 | SHA-256 |
 | --- | --- | --- |
@@ -8,10 +8,13 @@
 | `0.6.0` | `data/versions/absence_01/0.6.0.json` | `2bc0a772667ca59ac28bd0296f4c8f5a4aa48b5855a500bb6175e19536db60f8` |
 | `0.7.1` | `data/versions/absence_01/0.7.1.json` | `94c72777e44df0f9d684f4583a17b7a8016f9acdaae3582a1978d6cc31bb9eb2` |
 | `0.7.2` | `data/versions/absence_01/0.7.2.json` | `d41238d25a9f859418c952e64f5ea315ce0ca284420c4ddbfbfef10b5f356d95` |
+| `0.7.3` | `data/versions/absence_01/0.7.3.json` | `7d67100b8cbc5a20b4dd05f8be9bb190cb6e03adf39de722fbe4161474875582` |
 
-`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. `0.7.2` 파일은 `api/scenario-sources/absence-0.7.2/`에서 생성한 `api/scenario-examples/absence-0.7.2.json`과 같다. `scenario:check-absence`는 현재 버전인 `0.7.2`를 검사한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
+`0.6.0` 파일은 검증한 `api/scenario-examples/absence-release.json`의 바이트를 그대로 사용한다. `0.7.3` 파일은 `api/scenario-sources/absence-0.7.3/`에서 생성한 `api/scenario-examples/absence-0.7.3.json`과 같다. `scenario:check-absence`는 현재 버전인 `0.7.3`을 검사한다. 릴리스 파일에는 LF 체크아웃을 지정했다. [시나리오 매니페스트](../api/scenario-sources/absence/manifest.yaml)
 
 `0.7.2`는 객실 문 두드림 장면에서, 직원이 아직 모른다고 말한 직후 이유를 되묻는 선택지를 뺀 버전이다. `0.7.1`로 시작한 플레이는 그대로 이어간다.
+
+`0.7.3`은 객실에서 바로 불 소식을 알리고 나올 때 복도를 지나는 문장을 더한 버전이다. 앞선 버전으로 시작한 플레이는 그대로 이어간다.
 
 `0.7.0`은 레지스트리와 파일에서 제거했다. 출시 뒤 `0.7.0` 파일을 같은 이름으로 고쳐 온 수정을 `0.7.1`로 분리했다. `0.7.0`으로 시작해 Redis에 남은 진행 중 플레이는 만료로 처리된다. 서버가 포기로 정리하고 조회는 `404`가 되며, 같은 게스트는 바로 새 플레이를 시작할 수 있다. 정리는 두 겹이다. 서버가 시작할 때 pending 복구와 같은 작업에서 Redis의 `play:v2:*`를 한 번 훑어, 내린 버전의 진행 중 플레이를 포기로 정리한다. 주기 작업에는 넣지 않는다. 롤링 배포 중 아직 교체되지 않은 인스턴스가 그 뒤에 만든 플레이는 조회·행동·시작 시점의 검사가 같은 방식으로 정리한다. MySQL의 완료 결과는 유지된다. 진행 상태의 TTL이 1시간이라, 영향은 배포 시점에 진행 중이던 플레이로 한정된다.
 

@@ -234,6 +234,7 @@ describe('PlayPage', () => {
   it('나가면서 알리는 분기에서 9번 방과 공용홀의 대사를 나눠 보여준다', async () => {
     const user = userEvent.setup()
     const roomLine = '“아직 시간 남았는데?”'
+    const leavingLine = '전주가 나오는 방을 두고 나온다.'
     const hallLine = '공용홀로 나오자 PC방에서 사람들이 나온다.'
     const actionText = '“가방 들어. 나가면서 말할게.”'
     vi.mocked(getPlay).mockResolvedValue(makeView({
@@ -245,7 +246,7 @@ describe('PlayPage', () => {
         scenarioId: 'absence_01', version: 1, currentSceneId: 'stair_door',
         sceneDescription: '남쪽 계단문 앞에서 지수가 멈춘다.',
       }),
-      resultText: `${roomLine}\n${hallLine}`,
+      resultText: `${roomLine} ${leavingLine}\n${hallLine}`,
       notice: null,
     })
 
@@ -253,6 +254,12 @@ describe('PlayPage', () => {
     fireEvent.error(await screen.findByAltText('반주기와 청회색 문이 있는 노래방'))
     await user.click(screen.getByRole('button', { name: actionText }))
     expect(await screen.findByText(roomLine)).toBeVisible()
+    expect(screen.queryByText(hallLine)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '계속' }))
+    fireEvent.error(await screen.findByAltText('노래방 객실 앞 복도'))
+    expect(screen.getByText(leavingLine)).toBeVisible()
+    expect(screen.queryByText(roomLine)).not.toBeInTheDocument()
     expect(screen.queryByText(hallLine)).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: '계속' }))
