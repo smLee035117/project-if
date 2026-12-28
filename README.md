@@ -1,8 +1,14 @@
 # Project IF
 
-Project IF는 재난 상황을 다룬 선택형 웹 게임입니다. 플레이어가 얻은 정보, 현재 위치, 행동 시점에 따라 장면과 결말이 달라집니다. 작성 도구는 YAML 시나리오를 실행용 JSON으로 컴파일하고 검증합니다. 백엔드는 행동 결과를 판정하고 플레이 상태와 완료 기록을 저장합니다.
+Project IF는 선택형 웹 게임과 그 시나리오를 만들고 실행하는 도구입니다. 같은 행동이라도 플레이어가 아는 정보, 있는 곳, 행동하는 시점에 따라 장면과 결말이 달라집니다.
 
-《부재중》의 두 플레이 경로를 비교하며, 앞선 선택이 같은 행동의 결과를 어떻게 바꾸는지 보여줍니다. **[32초 플레이 시연 (MP4)](https://github.com/smLee035117/project-if/releases/download/portfolio-demo/project_demo.mp4)** · [릴리스 페이지](https://github.com/smLee035117/project-if/releases/tag/portfolio-demo)
+대표 시나리오 《부재중》은 금요일 새벽, 친구 지수와 2층 코인노래방에 들르면서 시작합니다. 도트 그림과 글로 진행하며, 결말마다 ‘부재중’이라는 제목과 이어지는 순간이 남습니다. 재난 대응 시뮬레이션에서 출발했지만, 지금은 평범한 밤의 선택과 그 뒤에 남는 것을 다루는 이야기에 무게를 둡니다.
+
+![《부재중》의 노래방 장면](web/public/scenarios/absence_01/room.jpg)
+
+작성 도구는 YAML 시나리오를 실행용 JSON으로 컴파일하고 검증합니다. 백엔드는 행동 결과를 판정하고 플레이 상태와 완료 기록을 저장합니다.
+
+《부재중》의 두 플레이 경로를 비교하며, 앞선 선택이 같은 행동의 결과를 어떻게 바꾸는지 보여줍니다. **[32초 플레이 시연 (MP4)](https://github.com/smLee035117/project-if/releases/download/portfolio-demo/project_demo.mp4)** · [릴리스 페이지](https://github.com/smLee035117/project-if/releases/tag/portfolio-demo) (영상은 도트 그림을 적용하기 전 화면입니다.)
 
 React 웹에서 시나리오를 선택하고 게스트로 플레이를 시작하거나 이어갈 수 있습니다. 엔딩에서는 선택한 행동과 그 결과를 확인할 수 있습니다.
 
@@ -62,7 +68,7 @@ Vite가 같은 출처의 `/v2` 요청을 `http://localhost:3000`으로 프록시
 
 ## 자동 검증과 최종 통합 결과
 
-GitHub Actions에서 `main`의 `a9dbfa0` 커밋을 검증한 결과, Docker 환경에서 **API 테스트 654개(43개 파일)**와 **E2E 테스트 2개**, 프런트엔드 작업에서 **Web 테스트 70개**가 통과했습니다. CI는 웹 빌드와 API 이미지 빌드, 《부재중》 실행용 JSON의 재생성 비교와 제한된 경로 탐색도 수행합니다. [CI 실행 결과](https://github.com/smLee035117/project-if/actions/runs/50754939700) · [CI 설정](.github/workflows/ci.yml)
+GitHub Actions에서 `main`의 `237df36` 커밋 검증이 통과했습니다. 같은 코드 기준으로 **API 테스트 655개(44개 파일)**, **E2E 테스트 2개**, **Web 테스트 71개**입니다. CI는 웹 빌드와 API 이미지 빌드, 《부재중》 실행용 JSON의 재생성 비교와 제한된 경로 탐색도 수행합니다. [CI 실행 결과](https://github.com/smLee035117/project-if/actions/runs/52298331306) · [CI 설정](.github/workflows/ci.yml)
 
 《부재중》 `0.7.3`의 경로 탐색은 5,000개 상태 한도에 도달했습니다. 탐색한 경로에서 실행 오류는 발견되지 않았으며, 미탐색 경로와 정적 분석에서 판단을 보류한 진단 35건이 남아 있습니다. [콘텐츠 검증 범위](docs/ABSENCE_PHASE6_RELEASE.md#ci와-검증-범위)
 
@@ -74,6 +80,6 @@ GitHub Actions에서 `main`의 `a9dbfa0` 커밋을 검증한 결과, Docker 환�
 - 실서비스의 HTTPS·프록시·쿠키 설정, 데이터 백업·복구를 배포 환경에서 확인합니다.
 - 사용자와 완료 결과의 장기 보관 정책, Web 개발 의존성 감사 항목은 별도 유지보수 범위입니다. [백엔드](docs/BACKEND_RELEASE_CHECKLIST.md) · [프런트엔드](docs/FRONTEND_RELEASE_CHECKLIST.md) 체크리스트
 - V1 HTTP와 실행기는 제거했습니다. 운영 V1 쓰기 중단과 남은 pending의 복구를 확인할 때까지 V1 복구와 결과 테이블을 유지합니다.
-- 웹의 모바일 화면과 시각 표현을 다듬고 추가 시나리오를 제작합니다.
+- 추가 시나리오를 만들기 쉽도록, 화면 코드에 고정한 장면별 그림 연결을 시나리오 데이터로 옮깁니다.
 
 [기능별 구현 대조표](docs/IMPLEMENTATION_MATRIX.md) · [백엔드 배포 체크리스트](docs/BACKEND_RELEASE_CHECKLIST.md) · [프런트엔드 배포 체크리스트](docs/FRONTEND_RELEASE_CHECKLIST.md)
